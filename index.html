@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#f2efe7" />
+<meta name="description" content="2027 考研英语一作文 · 万能骨架 + 13 套主题词块 + 拼装器 + 近十年真题套用示范（图画 / 图表 / 图文 / 书信 / 通知）" />
+<title>考研英语一 · 作文骨架与拼装器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3121b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E文%3C/text%3E%3C/svg%3E" />
+<style>
+﻿<style>
+:root{
+  --ink:#14161a; --ink-2:#1d2026; --paper:#f2efe7; --surface:#fffdf8; --surface-2:#f8f5ec;
+  --red:#b3121b; --red-2:#d0231f; --red-soft:#f7e9e6;
+  --gold:#a8853c; --gold-soft:#f3ead6;
+  --green:#2f6b4f; --green-soft:#e8f0e9;
+  --muted:#6e675c; --faint:#9c9484; --line:#d9d3c5; --line-mid:#c5bda9; --line-hard:#14161a;
+  --serif:"Kaiti SC","KaiTi","楷体","STKaiti","AR PL UKai CN","Songti SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --shadow:6px 6px 0 rgba(20,22,26,.06);
+  --shadow-hover:8px 10px 0 rgba(20,22,26,.08);
+  --maxw:1180px;
+  --accent:var(--red);
+}
+/* 各科目主色：只用于左侧色条、编号、小面积点缀 */
+[data-acc="mayuan"]{--accent:#b3121b}
+[data-acc="maozhongte"]{--accent:#9a4a1c}
+[data-acc="xinsixiang"]{--accent:#a8853c}
+[data-acc="shigang"]{--accent:#2f6b4f}
+[data-acc="sixiu"]{--accent:#6b4f7a}
+[data-acc="dangdai"]{--accent:#1f5d7a}
+[data-acc="zhang"]{--accent:#8a3b12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;background:
+  radial-gradient(900px 520px at 78% -8%, rgba(179,18,27,.045), transparent 62%),
+  radial-gradient(700px 460px at -6% 34%, rgba(47,107,79,.035), transparent 60%),
+  repeating-linear-gradient(0deg, rgba(20,22,26,.014) 0 1px, transparent 1px 26px),
+  var(--paper);
+  color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+a{color:inherit;text-decoration:none}
+em.k{font-style:normal;font-weight:700;color:var(--red);background:linear-gradient(180deg,transparent 70%,rgba(179,18,27,.14) 70%);padding:0 1px}
+em.k.blank{color:transparent;background:var(--red-soft);border-bottom:1px dashed var(--red);padding:0 4px;cursor:pointer;user-select:none}
+em.k.blank.on{color:var(--red);background:none;border-bottom:0;padding:0 1px}
+
+/* ---------- app bar ---------- */
+.appbar{position:sticky;top:0;z-index:60;background:var(--ink);color:#f6f3ea;border-bottom:1px solid rgba(255,255,255,.12);transition:box-shadow .2s}
+.appbar.lift{box-shadow:0 4px 20px rgba(20,22,26,.28)}
+.appbar-in{max-width:var(--maxw);margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.seal{width:34px;height:34px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:700;border-radius:2px;flex:none}
+.brand-txt{display:flex;flex-direction:column;gap:2px;line-height:1}
+.brand-title{font-size:15px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.brand-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(246,243,234,.45);white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:8px 13px;font-size:13px;color:rgba(246,243,234,.62);border-radius:2px;white-space:nowrap;transition:.15s}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-btn.on{color:var(--ink);background:#f6f3ea;font-weight:700}
+.nav-badge{display:inline-block;min-width:16px;margin-left:5px;padding:0 4px;background:var(--red);color:#fff;font-family:var(--mono);font-size:10px;border-radius:9px;line-height:16px;text-align:center;vertical-align:1px}
+
+/* ---------- shell ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+  radial-gradient(1200px 400px at 88% -20%, rgba(179,18,27,.06), transparent 60%),
+  var(--paper)}
+.hero-in{max-width:var(--maxw);margin:0 auto;padding:34px 22px 26px;display:grid;grid-template-columns:1fr 200px;gap:26px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--red)}
+h1{margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.2;letter-spacing:.02em}
+h1 .thin{display:block;font-size:.38em;font-weight:400;letter-spacing:.16em;color:var(--muted);margin-top:10px;font-family:var(--mono)}
+.hero-desc{max-width:600px;margin:14px 0 0;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.hero-desc b{color:var(--ink);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:22px 0 0;background:var(--line);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat{background:var(--surface);padding:11px 14px;position:relative;transition:background .18s}
+.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--red);opacity:0;transition:opacity .18s}
+.stat:hover{background:var(--surface-2)}
+.stat:hover::before{opacity:1}
+.stat .n{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1}
+.stat .n i{font-style:normal;font-size:11px;font-family:var(--mono);color:var(--faint);margin-left:3px}
+.stat .l{margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.hero-art{position:relative;justify-self:center;width:150px;height:150px;display:grid;place-items:center}
+.hero-art .ring{position:absolute;inset:0;border:1px solid var(--line-mid);border-radius:50%}
+.hero-art .ring2{position:absolute;inset:12px;border:1px dashed var(--line-mid);border-radius:50%}
+.hero-art .big{font-family:var(--serif);font-size:72px;color:var(--red);opacity:.85;line-height:1;transform:translateY(-2px)}
+.hero-art .cap{position:absolute;bottom:-2px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--faint)}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:64px;z-index:50;background:rgba(242,239,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+.toolbar.lift{box-shadow:0 8px 20px rgba(20,22,26,.07)}
+.toolbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line-mid);background:var(--surface);border-radius:2px;overflow:hidden}
+.seg button{padding:7px 13px;font-size:12.5px;color:var(--muted);border-right:1px solid var(--line);transition:.15s}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink);background:var(--surface-2)}
+.seg button.on{background:var(--ink);color:#f6f3ea;font-weight:700}
+.tb-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint)}
+.grow{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font-size:12.5px;border:1px solid var(--line-mid);background:var(--surface);border-radius:2px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--ink);background:var(--surface-2)}
+.btn.primary{background:var(--ink);color:#f6f3ea;border-color:var(--ink)}
+.btn.primary:hover{background:var(--red);border-color:var(--red)}
+.btn.red{color:var(--red);border-color:rgba(179,18,27,.4)}
+.btn.red:hover{background:var(--red-soft);border-color:var(--red)}
+.bar{position:relative;width:150px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar > i{position:absolute;inset:0;width:0;background:var(--red);transition:width .3s}
+.bar-txt{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.filters{max-width:var(--maxw);margin:0 auto;padding:0 22px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;padding:5px 11px;font-size:12px;border:1px solid var(--line-mid);background:var(--surface);color:var(--muted);border-radius:2px;white-space:nowrap;transition:.15s}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button.on{background:var(--ink);color:#f6f3ea;border-color:var(--ink);font-weight:700}
+.filters button i{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.6;margin-left:3px}
+.sec-src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-mid);padding:2px 7px;border-radius:2px;white-space:nowrap}
+span.slot{display:inline-block;padding:0 5px;margin:0 1px;color:var(--red);border-bottom:1px dashed var(--red);font-size:.9em;background:var(--red-soft)}
+
+/* ---------- sections & cards ---------- */
+.sec{max-width:940px;margin:44px auto 0}
+.sec-head{display:flex;align-items:center;gap:13px;padding-bottom:11px;border-bottom:1px solid var(--line-hard);flex-wrap:wrap;position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;background:var(--accent)}
+.sec-idx{font-family:var(--serif);font-size:34px;font-weight:700;line-height:.9;color:var(--accent);opacity:.9;min-width:30px}
+.sec-title{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.02em}
+.sec-src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-mid);padding:2px 7px;border-radius:2px;white-space:nowrap;background:var(--surface)}
+.sec-page{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint)}
+.cards{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+
+.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;transition:border-color .2s, box-shadow .2s, transform .2s}
+.card:hover{border-color:var(--line-mid);box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.card.done::before{background:var(--green);opacity:1}
+.card-h{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 0;cursor:pointer;user-select:none}
+.card-h:hover .card-ttl h3{color:var(--accent)}
+.card-caret{font-family:var(--mono);font-size:12px;color:var(--faint);transition:transform .18s;padding-top:4px}
+.card:not(.open) .card-caret{transform:rotate(-90deg)}
+.card-no{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--muted);line-height:1.15;min-width:32px}
+.card.done .card-no{color:var(--green)}
+.card-ttl{flex:1;min-width:0}
+.card-ttl h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.01em;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border:1px solid var(--line-mid);color:var(--muted);border-radius:2px;white-space:nowrap}
+.chip.trig{border-color:rgba(179,18,27,.35);color:var(--red);background:var(--red-soft)}
+.chip.year{border-color:rgba(168,133,60,.4);color:var(--gold);background:var(--gold-soft)}
+.chip.prin{border-color:rgba(47,107,79,.3);color:var(--green);background:var(--green-soft)}
+.chip.len{border-color:var(--line);color:var(--faint);background:transparent;font-size:10px;letter-spacing:.02em}
+.done-btn{font-size:11.5px;padding:5px 10px;border:1px solid var(--line-mid);color:var(--muted);border-radius:2px;white-space:nowrap;transition:.15s}
+.done-btn:hover{border-color:var(--green);color:var(--green)}
+.done-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.card-b{padding:12px 18px 4px}
+.card-b p{margin:0 0 12px;font-family:var(--serif);font-size:17px;line-height:1.95;text-align:justify;text-indent:2em;color:#22242a;letter-spacing:.01em}
+.card-b p:last-child{margin-bottom:6px}
+.card-f{display:flex;gap:12px;align-items:center;padding:0 18px 14px;flex-wrap:wrap}
+.tip{font-size:11.5px;color:var(--faint);line-height:1.7;flex:1;min-width:200px}
+.tip b{color:var(--muted);font-weight:700}
+.card-acts{display:flex;gap:6px;margin-left:auto}
+.mini{font-size:11px;padding:4px 9px;border:1px solid var(--line);color:var(--muted);border-radius:2px}
+.mini:hover{border-color:var(--ink);color:var(--ink)}
+.card:not(.open) .card-b{display:none}
+.mode-recite .card:not(.reveal) .card-b{display:none !important}
+.reveal-btn{display:none}
+.mode-recite .card:not(.reveal) .reveal-btn{display:inline-block}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(179,18,27,0)}30%{box-shadow:0 0 0 4px rgba(179,18,27,.18)}}
+
+/* ---------- table ---------- */
+.ks-subj{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:30px 0 0;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.25}
+.ks-subj small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;font-weight:400;margin-top:3px}
+.ks-filterbar{position:sticky;top:64px;z-index:40;margin:14px 0 0;padding:8px 0;background:rgba(242,239,231,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+.ks-filterbar.lift{box-shadow:0 8px 20px rgba(20,22,26,.07)}
+.ks-filterbar .filters{padding:0;gap:6px}
+.ks-filterbar .filters button{padding:5px 11px}
+.ks-group{margin:20px 0 0}
+.ks-group-h{display:flex;align-items:baseline;gap:9px;padding-bottom:7px;border-bottom:1px solid var(--line-mid);font-family:var(--serif);font-size:16px;font-weight:700;position:relative}
+.ks-group-h::after{content:"";position:absolute;left:0;bottom:-1px;width:38px;height:2px;background:var(--accent);opacity:.7}
+.ks-group-h .n{font-family:var(--mono);font-size:9.5px;color:var(--faint);font-weight:400;margin-left:auto}
+.ks-item{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--line-mid);margin-top:9px;padding:13px 16px;box-shadow:var(--shadow);transition:border-color .2s, box-shadow .2s}
+.ks-item:hover{border-left-color:var(--accent);box-shadow:var(--shadow-hover)}
+.ks-item h3{margin:0 0 7px;font-family:var(--serif);font-size:15.5px;font-weight:700}
+.ks-item p{margin:0 0 7px;font-family:var(--serif);font-size:15.5px;line-height:1.95;text-align:justify;color:#22242a}
+.ks-item p:last-child{margin-bottom:0}
+.ks-item b{color:var(--red);font-weight:700}
+.tbl-wrap{margin:22px 0 0;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+thead th{background:var(--ink);color:#f6f3ea;font-weight:600;font-size:11.5px;letter-spacing:.1em;padding:11px 14px;text-align:left;font-family:var(--mono)}
+tbody td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.7}
+tbody tr:hover{background:var(--surface-2)}
+td.grp{font-family:var(--serif);font-weight:700;color:var(--red);width:66px}
+td.no{font-family:var(--serif);font-size:15px;width:52px;color:var(--muted)}
+td.name{font-weight:600}
+td.name .mono{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);margin-top:2px}
+td.years{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+td.tipx{font-size:12px;color:var(--muted)}
+td.tipx .chip{font-size:10px}
+tr.linkable{cursor:pointer}
+tr.linkable:hover td.name{background:var(--red-soft)}
+.tbl-note{margin:12px 0 0;font-size:12px;color:var(--faint);line-height:1.8}
+
+/* ---------- quiz ---------- */
+.quiz{margin:26px 0 0;display:grid;grid-template-columns:1fr;gap:16px}
+.q-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.q-idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+.q-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 26px 22px}
+.q-title{font-family:var(--serif);font-size:23px;font-weight:700;margin:10px 0 0;line-height:1.5}
+.q-sub{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.8}
+.q-clue{margin:18px 0 0;padding:14px 16px;background:var(--surface-2);border-left:3px solid var(--red);font-size:13.5px;line-height:1.85}
+.q-clue b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--red);display:block;margin-bottom:6px}
+.quiz textarea{width:100%;min-height:120px;margin-top:16px;padding:14px;border:1px solid var(--line-mid);background:#fffef9;font-family:var(--serif);font-size:15px;line-height:1.9;resize:vertical;outline:none}
+.quiz textarea:focus{border-color:var(--ink)}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.q-ans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-mid);display:none}
+.q-ans.on{display:block}
+.q-ans p{font-family:var(--serif);font-size:15px;line-height:2;text-indent:2em;margin:0 0 10px;text-align:justify}
+.rate{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.rate button{padding:8px 16px;border:1px solid var(--line-mid);font-size:12.5px;border-radius:2px;transition:.15s}
+.rate button:hover{border-color:var(--ink)}
+.rate .ok:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.rate .mid:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.rate .no:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.q-empty{padding:60px 20px;text-align:center;color:var(--faint);font-size:14px}
+
+/* ---------- wrong list ---------- */
+.wrong-list{margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.wrong-item{display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.wrong-item .w-no{font-family:var(--serif);font-size:20px;color:var(--red);font-weight:700;min-width:34px}
+.wrong-item .w-t{flex:1;min-width:0}
+.wrong-item .w-t h4{margin:0;font-family:var(--serif);font-size:15.5px}
+.wrong-item .w-t span{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
+.wrong-item .w-lv{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:2px}
+.w-lv.mid{background:var(--gold-soft);color:var(--gold)}
+.w-lv.no{background:var(--red-soft);color:var(--red)}
+
+/* ---------- footer ---------- */
+.footer{margin:64px 0 0;border-top:1px solid var(--line);background:var(--ink);color:rgba(246,243,234,.62)}
+.footer-in{max-width:var(--maxw);margin:0 auto;padding:30px 22px 34px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.f-seal{width:38px;height:38px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;flex:none}
+.f-txt{flex:1;min-width:260px;font-size:12px;line-height:1.9}
+.f-txt b{color:#f6f3ea;font-weight:600}
+.f-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:rgba(246,243,234,.38);text-align:right;line-height:1.9}
+
+/* ---------- 阅读进度 ---------- */
+.readbar{position:fixed;top:64px;left:0;height:2px;width:0;background:var(--red);z-index:80;transition:width .12s linear;pointer-events:none}
+
+/* ---------- 回到顶部 ---------- */
+.to-top{position:fixed;right:18px;bottom:26px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#f6f3ea;display:none;place-items:center;font-size:17px;z-index:65;box-shadow:0 8px 22px rgba(20,22,26,.22);transition:opacity .2s,transform .2s}
+.to-top.on{display:grid}
+.to-top:active{transform:scale(.94)}
+
+/* ---------- 平板 ---------- */
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:26px 18px 22px}
+  .hero-art{display:none}
+  .wrap,.toolbar-in{padding-left:16px;padding-right:16px}
+  .filters{padding-left:16px;padding-right:16px}
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width:720px){
+  body{padding-bottom:0;-webkit-text-size-adjust:100%}
+  .readbar{top:0}
+  button{touch-action:manipulation}
+
+  /* 顶栏不再悬浮，导航回到页面顶部 */
+  .appbar{position:static}
+  .appbar-in{height:auto;flex-wrap:wrap;padding:9px 12px 0;gap:8px}
+  .brand{gap:9px;padding-bottom:9px}
+  .seal{width:28px;height:28px;font-size:16px;border-radius:2px}
+  .brand-title{font-size:14px}
+  .brand-sub{display:none}
+  .nav{order:2;flex-basis:100%;margin:0;display:flex;gap:0;overflow:visible;border-top:1px solid rgba(255,255,255,.1)}
+  .nav-btn{flex:1;padding:10px 0;font-size:12.5px;text-align:center;border-radius:0;
+           color:rgba(246,243,234,.6);background:none;min-height:42px}
+  .nav-btn:hover{background:rgba(255,255,255,.06)}
+  .nav-btn.on{background:var(--red);color:#fff;font-weight:700}
+  .nav-btn.on::after{content:none}
+  .nav-badge{margin-left:4px}
+
+  /* 工具条 */
+  .toolbar{top:0}
+  .toolbar-in{padding:8px 14px 6px;gap:8px}
+  .tb-label{display:none}
+  .seg button{padding:7px 11px;font-size:12px}
+  .bar{display:none}
+  .bar-txt{font-size:10px;color:var(--muted)}
+  .btn{padding:7px 11px;font-size:12px}
+  #expandAll{display:none}
+  .filters{padding:0 14px 8px;gap:5px}
+  .filters button{padding:6px 10px;font-size:11px}
+
+  /* 首屏 */
+  .hero-in{padding:20px 14px 16px}
+  .eyebrow{font-size:9.5px;letter-spacing:.12em}
+  h1{margin-top:10px;font-size:26px;line-height:1.25}
+  h1 .thin{font-size:.4em;margin-top:8px;letter-spacing:.1em}
+  .hero-desc{margin-top:10px;font-size:12.5px;line-height:1.8}
+  .stats{margin-top:14px;grid-template-columns:repeat(2,1fr)}
+  .stat{padding:9px 11px}
+  .stat .n{font-size:19px}
+  .stat .l{font-size:9px;letter-spacing:.08em}
+
+  /* 章节 */
+  .sec{margin-top:26px}
+  .sec-head{gap:8px;padding-bottom:8px}
+  .sec-idx{font-size:22px}
+  .sec-title{font-size:16.5px}
+  .sec-src{font-size:9px;padding:2px 6px}
+  .sec-page{display:none}
+  .cards{margin-top:10px;gap:10px}
+
+  /* 卡片 */
+  .card-h{padding:13px 13px 0;gap:8px;flex-wrap:nowrap;align-items:flex-start}
+  .card-no{font-size:17px;min-width:24px;padding-top:1px}
+  .card-ttl h3{font-size:16px;line-height:1.42}
+  .chips{gap:4px;margin-top:6px}
+  .chip{font-size:9.5px;padding:2px 6px}
+  .done-btn{font-size:10px;padding:5px 8px;min-height:28px;flex:none}
+  .card-caret{font-size:11px;padding-top:3px}
+  .card-b{padding:10px 13px 2px}
+  .card-b p{font-size:16.5px;line-height:1.92;text-indent:2em;margin-bottom:10px}
+  .card-f{padding:0 13px 12px;gap:8px}
+  .tip{font-size:10.5px;min-width:0;line-height:1.65}
+  .card-acts{margin-left:0;width:100%;justify-content:flex-end}
+  .mini{font-size:10.5px;padding:6px 11px;min-height:30px}
+
+  /* 原理表 */
+  .tbl-wrap{-webkit-overflow-scrolling:touch}
+  table{font-size:12px;min-width:620px}
+
+  /* 选择题考点 */
+  .ks-filterbar{top:0;margin-top:10px}
+  .ks-subj{font-size:17px;margin-top:22px}
+  .ks-group{margin-top:16px}
+  .ks-group-h{font-size:14.5px}
+  .ks-item{padding:11px 13px;margin-top:8px}
+  .ks-item h3{font-size:14.5px}
+  .ks-item p{font-size:15px;line-height:1.88}
+  thead th{padding:9px 10px;font-size:10px}
+  tbody td{padding:9px 10px}
+
+  /* 自测 */
+  .q-card{padding:16px 15px 14px}
+  .q-title{font-size:18px;line-height:1.45}
+  .q-sub{font-size:12px}
+  .q-clue{font-size:12.5px;padding:11px 13px;margin-top:14px}
+  .quiz textarea{font-size:16px;min-height:130px;padding:12px}
+  .q-actions{gap:7px}
+  .q-actions .btn{flex:1;justify-content:center;min-height:40px}
+  .rate button{flex:1;min-height:42px;font-size:13px}
+  .q-ans p{font-size:16px;line-height:1.85}
+
+  /* 错题本 */
+  .wrong-item{padding:12px 13px;gap:10px;flex-wrap:wrap}
+  .wrong-item .w-t{flex-basis:calc(100% - 60px)}
+  .wrong-item .btn{margin-left:auto;min-height:34px}
+
+  /* 页脚 */
+  .footer{margin-top:44px}
+  .footer-in{padding:22px 14px 26px;gap:14px}
+  .f-txt{font-size:11px;line-height:1.8}
+  .f-meta{text-align:left;font-size:10px}
+  .to-top{bottom:22px;right:14px;width:40px;height:40px;font-size:15px}
+}
+
+@media print{
+  .appbar,.toolbar,.footer,.nav,.card-acts,.done-btn,.rate,.q-actions{display:none !important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+
+</style>
+<style>
+/* ============================================================
+   英语作文站 · 增量样式（在马原站 legacy.css 之后加载）
+   只新增组件，不改动原有变量与组件，保证两站视觉一致
+   ============================================================ */
+
+/* 槽位填充高亮 */
+.fill{font-style:normal;font-weight:700;color:var(--red);
+  background:linear-gradient(180deg,transparent 68%,rgba(179,18,27,.13) 68%);padding:0 1px}
+.fill.u{color:#1f5d7a;background:linear-gradient(180deg,transparent 68%,rgba(31,93,122,.14) 68%)}
+.fill.q{color:var(--faint);font-weight:400;background:var(--surface-2);border-bottom:1px dashed var(--line-mid)}
+
+/* ---------- 拼装器 ---------- */
+.build-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;padding:22px 0 60px}
+@media(max-width:900px){.build-grid{grid-template-columns:1fr}}
+
+.paper{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 30px 30px}
+@media(max-width:640px){.paper{padding:18px 16px 22px}}
+.paper-h{display:flex;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.paper-h .ph-t{font-family:var(--serif);font-size:17px;font-weight:700}
+.paper-h .ph-s{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);margin-left:auto}
+
+.essay{font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink);letter-spacing:.01em}
+.essay p{margin:0 0 14px;text-indent:2em}
+.essay p:last-child{margin-bottom:0}
+.essay .center{text-align:center;text-indent:0;font-weight:700;letter-spacing:.2em;margin-bottom:18px}
+.essay .sign{text-indent:0;text-align:right;margin-top:18px;line-height:1.9}
+.essay .lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);text-indent:0;margin-bottom:2px}
+.essay .tr{text-indent:0;font-family:var(--sans);font-size:11.5px;line-height:1.85;color:var(--muted);
+  background:var(--surface-2);padding:7px 10px;border-left:2px solid var(--line-mid);margin:-8px 0 14px}
+
+.ctrl{position:sticky;top:112px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.ctrl{position:static}}
+.ctrl-box{background:var(--surface);border:1px solid var(--line);padding:14px;box-shadow:var(--shadow)}
+.ctrl-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ctrl-t::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.field:last-child{margin-bottom:0}
+.field label{font-size:11px;color:var(--muted)}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--surface-2);
+  border:1px solid var(--line-mid);border-radius:2px;padding:6px 8px;width:100%;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--red);outline-offset:0;background:#fff}
+
+.wc{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.wc b{font-family:var(--serif);font-size:20px;color:var(--ink);line-height:1}
+.wc.over b{color:var(--red)}
+.wc-note{font-size:10.5px;color:var(--faint);margin-top:6px;line-height:1.6}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.full{width:100%;justify-content:center}
+
+.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.switch input{width:14px;height:14px;accent-color:var(--red)}
+
+/* ---------- 骨架 ---------- */
+.sk-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:14px}
+.sk-h{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
+.sk-h:hover{background:var(--surface-2)}
+.sk-type{font-family:var(--serif);font-size:16px;font-weight:700}
+.sk-hint{font-size:11.5px;color:var(--faint)}
+.sk-count{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
+.sk-b{display:none;border-top:1px solid var(--line);padding:6px 18px 18px}
+.sk-card.open .sk-b{display:block}
+
+.sk-para{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--red);margin:16px 0 8px}
+.sk-line{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sk-line:last-child{border-bottom:0}
+.sk-no{font-family:var(--mono);font-size:10px;color:var(--faint);padding-top:3px}
+.sk-en{font-size:13.5px;line-height:1.75;color:var(--ink)}
+.sk-zh{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:3px}
+.sk-opt{display:inline-block;font-family:var(--mono);font-size:9px;color:var(--faint);border:1px solid var(--line);padding:0 4px;border-radius:2px;margin-left:6px;vertical-align:1px}
+
+/* ---------- 主题库 ---------- */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:8px 0 60px}
+.theme-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.theme-card::before{content:"";display:block;height:2px;background:var(--red)}
+.tc-h{padding:13px 16px 10px;display:flex;align-items:baseline;gap:9px}
+.tc-tag{font-family:var(--serif);font-size:16px;font-weight:700}
+.tc-tone{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);border:1px solid var(--line);padding:0 5px;border-radius:2px}
+.tc-topic{padding:0 16px 12px;font-size:12px;color:var(--muted);font-style:italic}
+.tc-body{display:none;padding:0 16px 14px;border-top:1px dashed var(--line);margin-top:2px}
+.theme-card.open .tc-body{display:block}
+.tc-row{padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:1.7}
+.tc-row:last-of-type{border-bottom:0}
+.tc-row .k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--red);display:block;margin-bottom:2px}
+.tc-row .v{color:var(--ink)}
+.tc-row .z{color:var(--faint);font-size:11px;display:block;margin-top:2px}
+.tc-f{padding:0 16px 14px;display:flex;gap:8px}
+.tc-f .btn{flex:1;justify-content:center}
+
+/* ---------- 真题 ---------- */
+.past-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:14px}
+.past-h{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;flex-wrap:wrap}
+.past-h:hover{background:var(--surface-2)}
+.past-y{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;min-width:52px}
+.past-meta{display:flex;gap:6px;flex-wrap:wrap}
+.past-b{display:none;border-top:1px solid var(--line);padding:16px 18px 20px}
+.past-card.open .past-b{display:block}
+.past-brief{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0 0 14px;padding-left:11px;border-left:2px solid var(--line-mid)}
+.past-map{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:12px}
+.past-map th{text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);font-weight:400;padding:6px 8px;border-bottom:1px solid var(--line)}
+.past-map td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.65}
+.past-map td:first-child{font-family:var(--mono);font-size:10px;color:var(--red);white-space:nowrap}
+.past-map td:nth-child(2){color:var(--muted);white-space:nowrap}
+
+/* ---------- 默写 ---------- */
+.drill-wrap{padding:22px 0 60px;max-width:820px}
+.drill-box{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px 24px}
+.drill-q{font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--ink)}
+.drill-q .hint{color:var(--faint)}
+.drill-ta{width:100%;min-height:180px;margin-top:16px;font-family:var(--serif);font-size:14px;line-height:1.95;
+  border:1px solid var(--line-mid);background:var(--surface-2);padding:12px 14px;resize:vertical}
+.drill-ta:focus{outline:2px solid var(--red);outline-offset:0;background:#fff}
+.drill-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.drill-ans{display:none;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-mid)}
+.drill-ans.on{display:block}
+.drill-ans .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--red);margin-bottom:8px;display:block}
+.drill-ans p{font-family:var(--serif);font-size:14px;line-height:2;margin:0 0 10px;color:var(--ink)}
+
+.wrong-empty{font-size:13px;color:var(--faint);padding:26px 0;text-align:center}
+
+/* 顶部小提示条 */
+.tipbar{background:var(--ink);color:#f6f3ea;font-size:12px;line-height:1.7;padding:9px 18px;display:flex;gap:8px;align-items:flex-start}
+.tipbar b{color:#f3ead6;font-weight:700;white-space:nowrap}
+.tipbar .x{margin-left:auto;cursor:pointer;color:rgba(246,243,234,.5);padding:0 4px}
+.tipbar .x:hover{color:#fff}
+
+/* 打印 */
+@media print{
+  .appbar,.toolbar,.ctrl,.to-top,.readbar,.tipbar,.nav,.hero-art,.btn{display:none!important}
+  .build-grid{display:block;padding:0}
+  .paper{box-shadow:none;border:0;padding:0}
+  .essay{font-size:12pt;line-height:1.9}
+  .view{display:none!important}
+  .view.on{display:block!important}
+}
+
+</style>
+</head>
+<body>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <div class="seal">文</div>
+      <div class="brand-txt">
+        <span class="brand-title">英语一作文 · 骨架库</span>
+        <span class="brand-sub">2027 · 骨架 / 拼装 / 10 年真题</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn on" data-view="build">拼装器</button>
+      <button class="nav-btn" data-view="skel">骨架</button>
+      <button class="nav-btn" data-view="themes">主题库</button>
+      <button class="nav-btn" data-view="past">真题</button>
+      <button class="nav-btn" data-view="bank">句子库</button>
+      <button class="nav-btn" data-view="drill">默写</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 拼装器 ============ -->
+<section class="view on" id="view-build">
+
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">2027 考研英语一 · 大作文 20 分</span>
+        <h1>作文拼装器<span class="thin">选题型 → 选主题 → 直接出成文</span></h1>
+        <p class="hero-desc">
+          骨架是死的，槽位是活的。左边每一处<span class="fill">红色</span>都是从主题包里填进去的，
+          <span class="fill u">蓝色</span>是你自己输入的内容。改主题、改数据、改要点，成文实时跟着变——
+          考场上你只需要做同一件事：认图、选主题、填三个空。
+        </p>
+        <div class="stats">
+          <div class="stat"><div class="n">13<i>套</i></div><div class="l">主题词块包</div></div>
+          <div class="stat"><div class="n">6<i>类</i></div><div class="l">题型骨架</div></div>
+          <div class="stat"><div class="n">10<i>年</i></div><div class="l">英语一真题</div></div>
+          <div class="stat"><div class="n">160–200<i>词</i></div><div class="l">实时卡字数</div></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="big">文</div>
+        <div class="cap">ESSAY</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-in">
+      <span class="tb-label">题型</span>
+      <div class="seg" id="typeSeg">
+        <button data-type="pic" class="on">单图</button>
+        <button data-type="two">双图</button>
+        <button data-type="chart">图表</button>
+        <button data-type="picChart">图文</button>
+        <button data-type="letter">书信</button>
+        <button data-type="notice">通知</button>
+      </div>
+      <div class="grow"></div>
+      <label class="switch"><input type="checkbox" id="fullToggle"> 完整版</label>
+      <label class="switch"><input type="checkbox" id="zhToggle"> 显示中文</label>
+      <button class="btn primary" id="copyEssay">复制全文</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="build-grid">
+
+      <div class="paper">
+        <div class="paper-h">
+          <span class="ph-t" id="paperTitle">大作文 · 单图图画</span>
+          <span class="ph-s" id="skHint">英语一最常见</span>
+        </div>
+        <div class="essay" id="paperBody"></div>
+      </div>
+
+      <aside class="ctrl">
+        <div class="ctrl-box" id="themeBox">
+          <div class="ctrl-t">主题</div>
+          <div style="font-size:12.5px;color:var(--ink);margin-bottom:8px;font-weight:700" id="themeName">坚持 · persistence</div>
+          <div id="themeList" style="display:flex;flex-wrap:wrap;gap:5px"></div>
+        </div>
+
+        <div class="ctrl-box" id="ctrlExtra"></div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-t">字数</div>
+          <div class="wc" id="wc"><b>0</b><span>词</span></div>
+          <div class="wc-note" id="wcNote"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn full primary" onclick="document.getElementById('copyEssay').click()">复制全文</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 骨架 ============ -->
+<section class="view" id="view-skel">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">骨</span>
+      <span class="sec-title">六套骨架 · 逐句拆到你能背</span>
+      <span class="sec-page">骨架固定 · 槽位可换</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      每句都给了英文原文和中文对照。<em class="fill q">{花括号}</em> 是槽位，由主题包或你输入的内容填充；
+      标「可选」的句子默认不启用，字数不够时再打开——这正是控制 160–200 词的开关。
+    </p>
+    <div id="skelRoot" style="padding:14px 0 60px"></div>
+  </div>
+</section>
+
+<!-- ============ 主题库 ============ -->
+<section class="view" id="view-themes">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">题</span>
+      <span class="sec-title">主题词块包 · 13 套</span>
+      <span class="sec-page">按近十年真题题材整理</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      一套主题包 = 一篇作文的全部可变内容。考场上看完图，先判断落进哪一类，拎出对应的包，
+      剩下的就是往骨架里填。没有完全对口的包时，挑最接近的一个，改掉 <b>主题词</b> 和 <b>例子</b> 两句即可。
+    </p>
+    <div class="theme-grid" id="themeRoot"></div>
+  </div>
+</section>
+
+<!-- ============ 真题 ============ -->
+<section class="view" id="view-past">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">真</span>
+      <span class="sec-title">近十年真题 · 逐篇套用示范</span>
+      <span class="sec-page">2017–2026 英语一</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      每篇都给三样东西：图画要点、<b>套用对照表</b>（哪一段用哪句、槽里填什么）、以及套出来的成文。
+      题目按公开回忆版整理，图画细节以真题原文为准。
+    </p>
+    <div style="padding:14px 0">
+      <div class="seg" id="pastSeg">
+        <button data-past="big" class="on">大作文 · 10 年</button>
+        <button data-past="small">小作文 · 书信与通知</button>
+      </div>
+    </div>
+    <div id="pastBig" style="padding-bottom:60px"></div>
+    <div id="pastSmall" hidden style="padding-bottom:60px"></div>
+  </div>
+</section>
+
+<!-- ============ 句子库 ============ -->
+<section class="view" id="view-bank">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">句</span>
+      <span class="sec-title">功能句库 · 换着用才不像模板</span>
+      <span class="sec-page">图表 / 开头 / 衔接 / 结尾</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      同一个意思给两种说法，考场上挑你写得顺的那句。同一种开头连用两套模板会被看穿，
+      这两栏就是用来轮换的。
+    </p>
+    <div id="bankRoot" style="padding:14px 0 60px"></div>
+  </div>
+</section>
+
+<!-- ============ 默写 ============ -->
+<section class="view" id="view-drill">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">默</span>
+      <span class="sec-title">默写自测 · 抽主题，凭记忆写</span>
+      <span class="sec-page">结果自动进复习清单</span>
+    </div>
+
+    <div class="drill-wrap">
+      <div class="drill-box">
+        <div class="drill-q" id="drillQ">正在抽题…</div>
+        <textarea class="drill-ta" id="drillTa" placeholder="在这里默写英文全文。先写骨架，再往里填主题词。"></textarea>
+        <div class="drill-acts">
+          <button class="btn" id="drillNew">换一题</button>
+          <button class="btn primary" id="drillShow">对照原文</button>
+          <div class="grow"></div>
+          <div class="rate" id="drillRate" hidden>
+            <button class="ok" data-lv="背下来了">背下来了</button>
+            <button class="mid" data-lv="模糊">模糊</button>
+            <button class="no" data-lv="忘了">忘了</button>
+          </div>
+        </div>
+        <div class="drill-ans" id="drillAns">
+          <span class="lbl">参考成文</span>
+          <div id="drillAnsBody"></div>
+        </div>
+      </div>
+
+      <div class="q-head" style="margin-top:28px">
+        <span class="q-idx">REVIEW</span>
+        <span class="tb-label">评「模糊」「忘了」的主题会攒在这里</span>
+        <div class="grow" style="flex:1"></div>
+        <button class="btn red" id="wrongClear">清空</button>
+      </div>
+      <div class="wrong-list" id="wrongRoot"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="readbar" id="readbar"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+
+<script>
+/* ============================================================
+   考研英语一 · 作文骨架库
+   数据分四块：SKEL（骨架）/ THEMES（主题包）/ PAST（真题）/ BANK（句子库）
+   ============================================================ */
+
+/* ---------------- 主题包 ----------------
+   字段约定（骨架句按名取用）：
+   topic      主题词（放进 "the importance of ___"）
+   scene      单图描述从句
+   left/right 双图左右描述从句
+   cause1/2   原因从句（For one thing, ___ .）
+   example    that 从句（A case in point is that ___ .）
+   negative   we may ___ 的结果短语
+   suggestion we ___ 的动作短语
+   result     we can ___ 的结果短语
+----------------------------------------- */
+window.THEMES = [
+  {
+    id: "persist", tag: "坚持", tone: "品质",
+    topic: "persistence",
+    scene: "a young man keeps climbing the mountain, sweating heavily but never stopping",
+    left: "a man sits on the steps and complains that he can go no further",
+    right: "another man hands him a bottle of water and encourages him to continue",
+    cause1: "persistence is what separates those who succeed from those who give up halfway",
+    cause2: "in a society that worships quick results, few people are willing to wait patiently for real progress",
+    example: "many students who give up halfway in their preparation end up failing the exam they once dreamed of passing",
+    negative: "lose the chance to find out how far we could really go",
+    suggestion: "set a clear goal and keep moving towards it, however slow we may be",
+    result: "turn our daily efforts into real achievements"
+  },
+  {
+    id: "coop", tag: "合作", tone: "品质",
+    topic: "cooperation",
+    scene: "a group of young people are rowing a dragon boat together, each of them pulling the oar to the same rhythm",
+    left: "several people push a heavy box in different directions and make no progress at all",
+    right: "they agree on one direction and move the box with ease",
+    cause1: "no one can achieve anything great alone, because personal strength is always limited",
+    cause2: "modern work has become so complex that it calls for people with different skills to join hands",
+    example: "a team whose members trust each other usually finishes a project faster than a group of talented loners",
+    negative: "waste our energy on quarrels and end up going nowhere",
+    suggestion: "learn to listen, to share and to trust the people around us",
+    result: "achieve far more than we ever could on our own"
+  },
+  {
+    id: "culture", tag: "传统文化", tone: "文化",
+    topic: "the inheritance of traditional culture",
+    scene: "a child in a traditional opera costume is talking with his father, with the stage lights shining warmly on them",
+    left: "a teenager spends his whole afternoon on short videos",
+    right: "the same teenager learns Peking opera from his grandfather with shining eyes",
+    cause1: "traditional culture tells us who we are and where we come from",
+    cause2: "as foreign cultures flood in through the Internet, young people are easily drawn to whatever is new",
+    example: "an increasing number of young people now fall in love with hanfu, calligraphy and traditional operas",
+    negative: "lose the roots that hold a nation together",
+    suggestion: "learn one traditional art well and pass it on to the people around us",
+    result: "keep our culture alive in a fast-changing world"
+  },
+  {
+    id: "read", tag: "读书", tone: "学习",
+    topic: "the habit of reading",
+    scene: "a young man sits in front of a bookshelf crowded with books, reading one of them with a pen in his hand",
+    left: "a room is filled with books, yet nobody has ever opened one of them",
+    right: "a boy reads quietly at his desk, taking notes from time to time",
+    cause1: "reading widens our horizons and gives us the words to understand the world",
+    cause2: "in an age of fragmented information, people would rather watch short videos than read a long text",
+    example: "those who read regularly usually express themselves far more clearly than those who do not",
+    negative: "live on other people's opinions instead of thinking for ourselves",
+    suggestion: "spend twenty minutes a day on a serious book",
+    result: "build a richer inner world for ourselves"
+  },
+  {
+    id: "habit", tag: "习惯", tone: "品质",
+    topic: "the power of good habits",
+    scene: "two students are doing their homework at the same desk, one checking his phone from time to time while the other works steadily",
+    left: "a student puts off his homework again and again, telling himself that tomorrow will be fine",
+    right: "another student finishes his task on time and plans carefully for the next day",
+    cause1: "good habits free us from relying on willpower, which is always limited",
+    cause2: "endless entertainment on our phones makes it painfully easy to delay what really matters",
+    example: "students who study at a fixed hour every day seldom need to stay up late before exams",
+    negative: "be pushed around by deadlines and end up exhausted and disappointed",
+    suggestion: "start with one small habit and keep it for thirty days",
+    result: "make steady progress without feeling the pressure"
+  },
+  {
+    id: "parent", tag: "榜样", tone: "教育",
+    topic: "the influence of a parent's example",
+    scene: "a father is sitting beside his son, reading a book while the boy does his homework",
+    left: "a father watches TV and shouts at his son to study harder",
+    right: "the same father sits quietly beside his son and reads a book",
+    cause1: "children learn far more from what their parents do than from what their parents say",
+    cause2: "many parents are so busy with work that they have little time to spend with their children",
+    example: "children who often see their parents reading usually pick up a book themselves",
+    negative: "teach children that words are cheap and that rules are only for others",
+    suggestion: "put down the phone and become the person we want our children to be",
+    result: "raise children who trust us and follow us willingly"
+  },
+  {
+    id: "tech", tag: "手机与科技", tone: "科技",
+    topic: "the proper use of technology",
+    scene: "a family sits around the dinner table, each of them staring at a phone instead of talking to one another",
+    left: "a young man spends the whole evening scrolling through his phone",
+    right: "the same young man puts it away and has a long talk with his parents",
+    cause1: "technology is designed to hold our attention, and few of us can resist it",
+    cause2: "the fast pace of modern life leaves people little time to sit down and talk face to face",
+    example: "many students admit that they can hardly finish a meal without checking their phones",
+    negative: "lose the warmth of real communication and feel lonely in a crowd",
+    suggestion: "set a fixed time every day to put our phones away",
+    result: "let technology serve us instead of controlling us"
+  },
+  {
+    id: "health", tag: "健身", tone: "社会",
+    topic: "the importance of physical exercise",
+    scene: "two citizens are jogging along a path in a newly built park, smiling and chatting with each other",
+    cause1: "regular exercise keeps both our body and our mind in good shape",
+    cause2: "with more parks and sports facilities around, it has become much easier for ordinary people to keep fit",
+    example: "office workers who run twice a week often report better sleep and less stress",
+    negative: "pay for our laziness with illness later in life",
+    suggestion: "spend at least half an hour a day on some form of exercise",
+    result: "enjoy a healthier and happier life"
+  },
+  {
+    id: "innov", tag: "创新", tone: "品质",
+    topic: "the spirit of innovation",
+    scene: "a young man is working on a new machine, with tools and failed models scattered all around him",
+    cause1: "innovation is what keeps a country and an individual moving forward",
+    cause2: "in a world of fierce competition, only new ideas can create new chances",
+    example: "many Chinese companies have won the world market by developing their own technology",
+    negative: "be left behind in a world that never stops changing",
+    suggestion: "stay curious, question what seems settled and dare to try",
+    result: "open a door to a future that no one has imagined"
+  },
+  {
+    id: "optim", tag: "乐观", tone: "心态",
+    topic: "an optimistic attitude towards life",
+    scene: "a girl stands in the rain with an umbrella, smiling at the rainbow over the city",
+    cause1: "the same difficulty looks completely different to a person who can still see hope in it",
+    cause2: "young people today face heavy pressure from study, work and constant comparison with others",
+    example: "students who treat failure as feedback usually do better in the next exam",
+    negative: "be defeated by problems that could actually be solved",
+    result: "walk through hard times with our heads held high"
+  },
+  {
+    id: "purpose", tag: "学习的意义", tone: "学习",
+    topic: "the true purpose of learning",
+    scene: "a student is choosing courses, staring at a list in which the easiest ones are marked in red",
+    cause1: "learning is meant to satisfy our curiosity and to prepare us for a complex world",
+    cause2: "when grades decide almost everything, students naturally drift towards courses that are easy to pass",
+    example: "many students who only pick easy courses find themselves at a loss when they start work",
+    negative: "trade real ability for a few extra points on paper",
+    suggestion: "choose what we truly want to learn, even if it costs us more effort",
+    result: "grow into people who can think instead of people who can only pass exams"
+  },
+  {
+    id: "openmind", tag: "开放学习", tone: "学习",
+    topic: "an open mind towards knowledge",
+    scene: "two students are standing in front of a poster for a campus lecture, and one of them is trying to persuade the other to attend",
+    cause1: "knowledge from other fields often gives us the very idea we need",
+    cause2: "we live in a world where few problems can be solved by a single subject",
+    example: "a student who attends lectures outside his major may find a new direction for his career",
+    negative: "lock ourselves in a narrow field and lose sight of the whole picture",
+    suggestion: "keep our minds open and learn something beyond our own major",
+    result: "see connections that others simply miss"
+  },
+  {
+    id: "eldertech", tag: "科技养老", tone: "科技",
+    topic: "the application of technology in elderly care",
+    scene: "an old man is learning to use a care robot in his living room, with his daughter standing nearby",
+    cause1: "an aging population has created a huge demand for care that human hands alone cannot meet",
+    cause2: "as artificial intelligence matures, machines can now perform many daily tasks for the elderly",
+    example: "care robots can remind old people to take medicine and call for help when they fall",
+    negative: "leave the elderly alone with machines and forget their need for company",
+    suggestion: "use technology to support care while keeping human warmth at the centre",
+    result: "give the elderly both safety and dignity"
+  }
+];
+
+/* ---------------- 骨架 ----------------
+   p: 段落序号  opt:true 表示默认不启用（字数不够时再开）
+   en 里 {字段} 由主题包填充；{cap} 为图画文字，{chartIntro}{data1}{data2} 为图表输入
+-------------------------------------- */
+window.SKEL = {
+  pic: {
+    name: "单图图画", hint: "英语一最常见 · 2003 年以来主流",
+    need: ["scene", "topic", "cause1", "cause2", "example", "negative", "suggestion", "result"],
+    lines: [
+      { p: 1, k: "s1", en: "As is vividly shown in the drawing, {scene}.", zh: "如图画生动所示，{scene}。" },
+      { p: 1, k: "cap", opt: true, en: "Below the picture, a caption reads \"{cap}\", which further confirms this idea.", zh: "图画下方有一句说明文字：“{cap}”，这句话进一步印证了这一点。" },
+      { p: 1, k: "s2", en: "Obviously, what the drawer intends to convey is the importance of {topic}.", zh: "显然，画者想传达的是 {topic} 的重要性。" },
+      { p: 2, k: "s3", en: "This is by no means a rare scene in our daily life.", zh: "这在日常生活中绝非罕见。" },
+      { p: 2, k: "s4", en: "For one thing, {cause1}.", zh: "一方面，{cause1}。" },
+      { p: 2, k: "s5", en: "For another, {cause2}.", zh: "另一方面，{cause2}。" },
+      { p: 2, k: "s6", en: "A case in point is that {example}.", zh: "一个恰当的例子是，{example}。" },
+      { p: 2, k: "s7", en: "If we fail to realize this, we may {negative}.", zh: "如果我们意识不到这一点，我们可能会 {negative}。" },
+      { p: 3, k: "s8", en: "In my view, {topic} is something we can no longer afford to ignore.", zh: "在我看来，{topic} 已是我们不能再忽视的事。" },
+      { p: 3, k: "s9", en: "Therefore, it is advisable for us to {suggestion}.", zh: "因此，建议我们 {suggestion}。" },
+      { p: 3, k: "s10", en: "Only in this way can we {result}.", zh: "只有这样，我们才能 {result}。" }
+    ]
+  },
+
+  two: {
+    name: "双图对比", hint: "2017 / 2020 / 2025 都是这种",
+    need: ["left", "right", "topic", "cause1", "cause2", "example", "negative", "suggestion", "result"],
+    lines: [
+      { p: 1, k: "s1", en: "As is vividly shown in the two pictures, the two scenes form a sharp contrast.", zh: "如两幅图生动所示，两个场景形成了鲜明对比。" },
+      { p: 1, k: "s2", en: "In the left one, {left}.", zh: "左图中，{left}。" },
+      { p: 1, k: "s3", en: "By contrast, in the right one, {right}.", zh: "相比之下，右图中，{right}。" },
+      { p: 1, k: "s4", en: "Obviously, the contrast is meant to remind us of the importance of {topic}.", zh: "显然，这一对比意在提醒我们 {topic} 的重要性。" },
+      { p: 2, k: "s5", en: "This is by no means a rare scene in our daily life.", zh: "这在日常生活中绝非罕见。" },
+      { p: 2, k: "s6", en: "For one thing, {cause1}.", zh: "一方面，{cause1}。" },
+      { p: 2, k: "s7", en: "For another, {cause2}.", zh: "另一方面，{cause2}。" },
+      { p: 2, k: "s8", en: "A case in point is that {example}.", zh: "一个恰当的例子是，{example}。" },
+      { p: 2, k: "s9", opt: true, en: "If we fail to realize this, we may {negative}.", zh: "如果我们意识不到这一点，我们可能会 {negative}。" },
+      { p: 3, k: "s10", en: "In my view, {topic} is something we can no longer afford to ignore.", zh: "在我看来，{topic} 已是我们不能再忽视的事。" },
+      { p: 3, k: "s11", en: "Therefore, it is advisable for us to {suggestion}.", zh: "因此，建议我们 {suggestion}。" },
+      { p: 3, k: "s12", en: "Only in this way can we {result}.", zh: "只有这样，我们才能 {result}。" }
+    ]
+  },
+
+  chart: {
+    name: "图表", hint: "2026 英语一直接考了 · 英语二主场",
+    need: ["chartIntro", "data1", "data2", "topic", "cause1", "cause2", "example", "negative", "suggestion", "result"],
+    lines: [
+      { p: 1, k: "s1", en: "The chart above clearly presents {chartIntro}.", zh: "上图清楚呈现了 {chartIntro}。" },
+      { p: 1, k: "s2", en: "As can be seen, {data1}.", zh: "可以看出，{data1}。" },
+      { p: 1, k: "s3", en: "What deserves our attention is that {data2}.", zh: "值得关注的是，{data2}。" },
+      { p: 1, k: "s4", en: "Obviously, the figures reveal something worth thinking about: {topic} is drawing more and more attention.", zh: "显然，这些数据揭示了值得思考的事：{topic} 正受到越来越多的关注。" },
+      { p: 2, k: "s5", en: "Several factors may explain this phenomenon.", zh: "有几个因素可以解释这一现象。" },
+      { p: 2, k: "s6", en: "For one thing, {cause1}.", zh: "一方面，{cause1}。" },
+      { p: 2, k: "s7", en: "For another, {cause2}.", zh: "另一方面，{cause2}。" },
+      { p: 2, k: "s8", en: "A case in point is that {example}.", zh: "一个恰当的例子是，{example}。" },
+      { p: 2, k: "s9", opt: true, en: "If we fail to realize this, we may {negative}.", zh: "如果我们意识不到这一点，我们可能会 {negative}。" },
+      { p: 3, k: "s10", en: "In my view, {topic} is something we can no longer afford to ignore.", zh: "在我看来，{topic} 已是我们不能再忽视的事。" },
+      { p: 3, k: "s11", en: "Therefore, it is advisable for us to {suggestion}.", zh: "因此，建议我们 {suggestion}。" },
+      { p: 3, k: "s12", en: "Only in this way can we {result}.", zh: "只有这样，我们才能 {result}。" }
+    ]
+  },
+
+  picChart: {
+    name: "图画＋图表", hint: "2024 英语一（公园数量）",
+    need: ["scene", "chartIntro", "data1", "data2", "topic", "cause1", "cause2", "example", "negative", "suggestion", "result"],
+    lines: [
+      { p: 1, k: "s1", en: "The picture on the left shows {scene}.", zh: "左图显示，{scene}。" },
+      { p: 1, k: "s2", en: "Meanwhile, the chart on the right presents {chartIntro}.", zh: "与此同时，右图呈现了 {chartIntro}。" },
+      { p: 1, k: "s3", en: "As can be seen, {data1}.", zh: "可以看出，{data1}。" },
+      { p: 1, k: "s4", en: "Obviously, both the picture and the chart point to the same trend: {topic} is winning wider attention.", zh: "显然，图画与图表指向同一趋势：{topic} 正受到更广泛的关注。" },
+      { p: 2, k: "s5", en: "Several factors may explain this phenomenon.", zh: "有几个因素可以解释这一现象。" },
+      { p: 2, k: "s6", en: "For one thing, {cause1}.", zh: "一方面，{cause1}。" },
+      { p: 2, k: "s7", en: "For another, {cause2}.", zh: "另一方面，{cause2}。" },
+      { p: 2, k: "s8", en: "A case in point is that {example}.", zh: "一个恰当的例子是，{example}。" },
+      { p: 2, k: "s9", opt: true, en: "If we fail to realize this, we may {negative}.", zh: "如果我们意识不到这一点，我们可能会 {negative}。" },
+      { p: 3, k: "s10", en: "In my view, {topic} is something we can no longer afford to ignore.", zh: "在我看来，{topic} 已是我们不能再忽视的事。" },
+      { p: 3, k: "s11", en: "Therefore, it is advisable for us to {suggestion}.", zh: "因此，建议我们 {suggestion}。" },
+      { p: 3, k: "s12", en: "Only in this way can we {result}.", zh: "只有这样，我们才能 {result}。" }
+    ]
+  },
+
+  letter: {
+    name: "书信", hint: "英语一近三年都是「回复朋友邮件」",
+    need: [],
+    lines: [
+      { p: 1, k: "g", en: "Dear {name},", zh: "亲爱的 {name}：" },
+      { p: 1, k: "s1", en: "I am more than glad to receive your email, and I would like to tell you something about {topic}.", zh: "收到你的邮件我非常高兴，我想和你说说 {topic} 的事。" },
+      { p: 2, k: "s2", en: "To begin with, {point1}.", zh: "首先，{point1}。" },
+      { p: 2, k: "s3", en: "In addition, {point2}.", zh: "此外，{point2}。" },
+      { p: 2, k: "s4", en: "Besides, {point3}.", zh: "另外，{point3}。" },
+      { p: 3, k: "s5", en: "I hope the above information is helpful to you. If you have any further questions, please feel free to ask.", zh: "希望以上信息对你有用。如果还有别的问题，请随时问我。" },
+      { p: 3, k: "s6", en: "Looking forward to your reply.", zh: "期待你的回复。" },
+      { p: 3, k: "s7", en: "Yours sincerely,", zh: "此致，" },
+      { p: 3, k: "s8", en: "Li Ming", zh: "李明" }
+    ]
+  },
+
+  notice: {
+    name: "通知", hint: "备用格式 · 英语一近年没考，英语二考过",
+    need: [],
+    lines: [
+      { p: 1, k: "t", en: "NOTICE", zh: "通知" },
+      { p: 1, k: "s1", en: "In order to {purpose}, the Student Union is going to hold {activity}.", zh: "为了 {purpose}，学生会将举办 {activity}。" },
+      { p: 2, k: "s2", en: "The details are as follows. The activity will take place at {place} on {time}. All the students who are interested are welcome to take part in it.", zh: "详情如下：活动将于 {time} 在 {place} 举行，欢迎有兴趣的同学参加。" },
+      { p: 2, k: "s3", en: "Please sign up at {contact} before {deadline} if you would like to join us.", zh: "如果你想参加，请在 {deadline} 之前到 {contact} 报名。" },
+      { p: 3, k: "s4", en: "We are looking forward to your participation.", zh: "期待你的参与。" },
+      { p: 3, k: "s5", en: "The Student Union", zh: "学生会" }
+    ]
+  }
+};
+
+/* ---------------- 图表数据默认值（2026 英语一真题） ---------------- */
+window.CHART_DEFAULT = {
+  chartIntro: "a survey on people's attitudes towards care robots for the elderly",
+  data1: "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",
+  data2: "convenience ranks first at 39.3%, followed by safety at 32.8% and price at 10.7%"
+};
+
+/* ---------------- 真题 ---------------- */
+window.PAST = {
+  big: [
+    {
+      year: 2026, type: "图表", theme: "科技养老 · 老龄化",
+      brief: "养老机器人消费者接受度调查：不接受 46.3%，部分接受 24.9%，完全接受 27.9%；首要关注点：便利 39.3%、安全 32.8%、价格 10.7%。",
+      map: [
+        ["第 1 段", "图表三句", "谁接受 / 关注点排序 / 点题：科技进入养老"],
+        ["第 2 段", "原因一", "老龄化带来照护需求，人手不够"],
+        ["第 2 段", "原因二", "AI 成熟，机器能承担日常照护"],
+        ["第 3 段", "建议＋升华", "用技术支撑照护，但以人的温度为中"]
+      ],
+      essay: "The chart above clearly presents a survey on people's attitudes towards care robots for the elderly. As can be seen, those who refuse to accept them account for 46.3%, while 27.9% fully welcome them. What deserves our attention is that convenience ranks first among their concerns at 39.3%, followed by safety at 32.8% and price at 10.7%. Obviously, the figures reveal something worth thinking about: the application of technology in elderly care is drawing more and more attention.\n\nSeveral factors may explain this phenomenon. For one thing, an aging population has created a huge demand for care that human hands alone cannot meet. For another, as artificial intelligence matures, machines can now perform many daily tasks for the elderly. A case in point is that care robots can remind old people to take medicine and call for help when they fall.\n\nIn my view, the application of technology in elderly care is something we can no longer afford to ignore. Therefore, it is advisable for us to use technology to support care while keeping human warmth at the centre. Only in this way can we give the elderly both safety and dignity."
+    },
+    {
+      year: 2025, type: "双图对比", theme: "家庭教育 · 言传身教",
+      brief: "左图：父亲自己看电视，却训儿子要用功；右图：父亲坐在儿子身旁一起读书。提示语意为“身教胜于言传”。",
+      map: [
+        ["第 1 段", "双图三句", "左：说一套；右：做一套"],
+        ["第 2 段", "原因一", "孩子学父母做的，不是父母说的"],
+        ["第 2 段", "原因二", "父母太忙，没时间陪"],
+        ["第 3 段", "建议＋升华", "放下手机，先成为你希望孩子成为的人"]
+      ],
+      essay: "As is vividly shown in the two pictures, the two scenes form a sharp contrast. In the left one, a father watches TV and shouts at his son to study harder. By contrast, in the right one, the same father sits quietly beside his son and reads a book. Obviously, the contrast is meant to remind us of the importance of the influence of a parent's example.\n\nThis is by no means a rare scene in our daily life. For one thing, children learn far more from what their parents do than from what their parents say. For another, many parents are so busy with work that they have little time to spend with their children. A case in point is that children who often see their parents reading usually pick up a book themselves.\n\nIn my view, the influence of a parent's example is something we can no longer afford to ignore. Therefore, it is advisable for us to put down the phone and become the person we want our children to be. Only in this way can we raise children who trust us and follow us willingly."
+    },
+    {
+      year: 2024, type: "图画＋图表", theme: "全民健身 · 公共设施",
+      brief: "左图：两位市民在新修的公园里慢跑；右图柱状图：某市公园数量从 2020 年 406 座增至 2022 年 607 座。",
+      map: [
+        ["第 1 段", "先图后表", "图：慢跑；表：406→607"],
+        ["第 2 段", "原因一", "运动让身心都保持良好状态"],
+        ["第 2 段", "原因二", "公园和设施变多，健身更容易"],
+        ["第 3 段", "建议＋升华", "每天半小时运动"]
+      ],
+      essay: "The picture on the left shows two citizens jogging along a path in a newly built park, smiling and chatting with each other. Meanwhile, the chart on the right presents the number of parks in a certain city, which rose from 406 in 2020 to 607 in 2022. As can be seen, the figure increased by nearly fifty percent within only two years. Obviously, both the picture and the chart point to the same trend: the importance of physical exercise is winning wider attention.\n\nSeveral factors may explain this phenomenon. For one thing, regular exercise keeps both our body and our mind in good shape. For another, with more parks and sports facilities around, it has become much easier for ordinary people to keep fit. A case in point is that office workers who run twice a week often report better sleep and less stress.\n\nIn my view, the importance of physical exercise is something we can no longer afford to ignore. Therefore, it is advisable for us to spend at least half an hour a day on some form of exercise. Only in this way can we enjoy a healthier and happier life."
+    },
+    {
+      year: 2023, type: "单图图画", theme: "传统文化 · 团队合作",
+      brief: "一群人在河上划龙舟，穿着节日服装，奋力向前。",
+      map: [
+        ["第 1 段", "单图两句", "众人划桨，节奏一致"],
+        ["第 2 段", "原因一", "一个人力量有限，成不了大事"],
+        ["第 2 段", "原因二", "现代工作复杂，需要不同专长的人合作"],
+        ["第 3 段", "建议＋升华", "学会倾听、分享与信任"]
+      ],
+      essay: "As is vividly shown in the drawing, a group of young people are rowing a dragon boat together, each of them pulling the oar to the same rhythm. Obviously, what the drawer intends to convey is the importance of cooperation.\n\nThis is by no means a rare scene in our daily life. For one thing, no one can achieve anything great alone, because personal strength is always limited. For another, modern work has become so complex that it calls for people with different skills to join hands. A case in point is that a team whose members trust each other usually finishes a project faster than a group of talented loners. If we fail to realize this, we may waste our energy on quarrels and end up going nowhere.\n\nIn my view, cooperation is something we can no longer afford to ignore. Therefore, it is advisable for us to learn to listen, to share and to trust the people around us. Only in this way can we achieve far more than we ever could on our own."
+    },
+    {
+      year: 2022, type: "单图图画", theme: "开放学习 · 校园讲座",
+      brief: "两个学生站在校园讲座海报前：一个说“不是我们专业的，听了也没多大用”，另一个说“听听总会有好处”。",
+      map: [
+        ["第 1 段", "单图两句", "两人对着讲座海报争论值不值得听"],
+        ["第 2 段", "原因一", "别的领域的知识常常正是你要的那个点子"],
+        ["第 2 段", "原因二", "如今很少有问题是单一学科能解决的"],
+        ["第 3 段", "建议＋升华", "保持开放，学一点专业之外的东西"]
+      ],
+      essay: "As is vividly shown in the drawing, two students are standing in front of a poster for a campus lecture, and one of them is trying to persuade the other to attend. Obviously, what the drawer intends to convey is the importance of an open mind towards knowledge.\n\nThis is by no means a rare scene in our daily life. For one thing, knowledge from other fields often gives us the very idea we need. For another, we live in a world where few problems can be solved by a single subject. A case in point is that a student who attends lectures outside his major may find a new direction for his career.\n\nIn my view, an open mind towards knowledge is something we can no longer afford to ignore. Therefore, it is advisable for us to keep our minds open and learn something beyond our own major. Only in this way can we see connections that others simply miss."
+    },
+    {
+      year: 2021, type: "单图图画", theme: "传统文化 · 兴趣与坚持",
+      brief: "穿戏服的孩子对父亲说“同学都说学唱戏没意思”，父亲回答“这是你喜欢的，这就足够了”。",
+      map: [
+        ["第 1 段", "单图两句", "戏服小孩与父亲对话，舞台灯光"],
+        ["第 2 段", "原因一", "传统文化告诉我们自己是谁、从哪来"],
+        ["第 2 段", "原因二", "外来文化随网络涌来，年轻人容易被新东西吸引"],
+        ["第 3 段", "建议＋升华", "学精一门传统艺术并传下去"]
+      ],
+      essay: "As is vividly shown in the drawing, a child in a traditional opera costume is talking with his father, with the stage lights shining warmly on them. Obviously, what the drawer intends to convey is the importance of the inheritance of traditional culture.\n\nThis is by no means a rare scene in our daily life. For one thing, traditional culture tells us who we are and where we come from. For another, as foreign cultures flood in through the Internet, young people are easily drawn to whatever is new. A case in point is that an increasing number of young people now fall in love with hanfu, calligraphy and traditional operas.\n\nIn my view, the inheritance of traditional culture is something we can no longer afford to ignore. Therefore, it is advisable for us to learn one traditional art well and pass it on to the people around us. Only in this way can we keep our culture alive in a fast-changing world."
+    },
+    {
+      year: 2020, type: "单图图画", theme: "好习惯 · 自律",
+      brief: "两个学生在同一张桌子上写作业：一个时不时看手机，另一个一直埋头做事。",
+      map: [
+        ["第 1 段", "单图两句", "同桌两人，一个走神一个专注"],
+        ["第 2 段", "原因一", "好习惯让人不必依赖有限的意志力"],
+        ["第 2 段", "原因二", "手机娱乐让人很容易拖延"],
+        ["第 3 段", "建议＋升华", "从一个小习惯开始，坚持三十天"]
+      ],
+      essay: "As is vividly shown in the drawing, two students are doing their homework at the same desk, one checking his phone from time to time while the other works steadily. Obviously, what the drawer intends to convey is the importance of the power of good habits.\n\nThis is by no means a rare scene in our daily life. For one thing, good habits free us from relying on willpower, which is always limited. For another, endless entertainment on our phones makes it painfully easy to delay what really matters. A case in point is that students who study at a fixed hour every day seldom need to stay up late before exams.\n\nIn my view, the power of good habits is something we can no longer afford to ignore. Therefore, it is advisable for us to start with one small habit and keep it for thirty days. Only in this way can we make steady progress without feeling the pressure."
+    },
+    {
+      year: 2019, type: "单图图画", theme: "坚持 · 途中",
+      brief: "登山途中，一个人坐在台阶上说爬不动了，另一个人递水鼓励他继续。",
+      map: [
+        ["第 1 段", "单图两句", "一路向上，满头汗却不停"],
+        ["第 2 段", "原因一", "坚持是成功与否的分界线"],
+        ["第 2 段", "原因二", "崇拜速成的社会里，没人愿意等"],
+        ["第 3 段", "建议＋升华", "定一个清楚的目标，慢也要走"]
+      ],
+      essay: "As is vividly shown in the drawing, a young man keeps climbing the mountain, sweating heavily but never stopping. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life. For one thing, persistence is what separates those who succeed from those who give up halfway. For another, in a society that worships quick results, few people are willing to wait patiently for real progress. A case in point is that many students who give up halfway in their preparation end up failing the exam they once dreamed of passing. If we fail to realize this, we may lose the chance to find out how far we could really go.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
+    },
+    {
+      year: 2018, type: "单图图画", theme: "学习的意义 · 选课",
+      brief: "一个学生站在选课界面前，容易过、给分高的课被标红，他盯着这些课犹豫。",
+      map: [
+        ["第 1 段", "单图两句", "选课表上，最省力的课最醒目"],
+        ["第 2 段", "原因一", "学习本该满足好奇心、为复杂世界做准备"],
+        ["第 2 段", "原因二", "分数决定一切时，学生自然挑好过的课"],
+        ["第 3 段", "建议＋升华", "选真正想学的，哪怕更费力"]
+      ],
+      essay: "As is vividly shown in the drawing, a student is choosing courses, staring at a list in which the easiest ones are marked in red. Obviously, what the drawer intends to convey is the importance of the true purpose of learning.\n\nThis is by no means a rare scene in our daily life. For one thing, learning is meant to satisfy our curiosity and to prepare us for a complex world. For another, when grades decide almost everything, students naturally drift towards courses that are easy to pass. A case in point is that many students who only pick easy courses find themselves at a loss when they start work.\n\nIn my view, the true purpose of learning is something we can no longer afford to ignore. Therefore, it is advisable for us to choose what we truly want to learn, even if it costs us more effort. Only in this way can we grow into people who can think instead of people who can only pass exams."
+    },
+    {
+      year: 2017, type: "双图对比", theme: "读书 · 有书与读书",
+      brief: "左图：屋子里堆满书，却没人翻开；右图：一个男孩安静读书，不时做笔记。",
+      map: [
+        ["第 1 段", "双图三句", "左：藏书不读；右：读得进去"],
+        ["第 2 段", "原因一", "读书开阔眼界，给你理解世界的词"],
+        ["第 2 段", "原因二", "碎片信息时代，人们宁看短视频不读长文"],
+        ["第 3 段", "建议＋升华", "每天二十分钟，读一本正经书"]
+      ],
+      essay: "As is vividly shown in the two pictures, the two scenes form a sharp contrast. In the left one, a room is filled with books, yet nobody has ever opened one of them. By contrast, in the right one, a boy reads quietly at his desk, taking notes from time to time. Obviously, the contrast is meant to remind us of the importance of the habit of reading.\n\nThis is by no means a rare scene in our daily life. For one thing, reading widens our horizons and gives us the words to understand the world. For another, in an age of fragmented information, people would rather watch short videos than read a long text. A case in point is that those who read regularly usually express themselves far more clearly than those who do not.\n\nIn my view, the habit of reading is something we can no longer afford to ignore. Therefore, it is advisable for us to spend twenty minutes a day on a serious book. Only in this way can we build a richer inner world for ourselves."
+    }
+  ],
+
+  small: [
+    {
+      year: 2026, kind: "回复邮件 · 信息介绍",
+      brief: "Paul 说你分享的中国家庭手写信件很打动人，想了解更多，并问这些信是否在某处公开展出。",
+      essay: "Dear Paul,\n\nI am glad to receive your email, and I would like to tell you more about the hand-written letters of Chinese families.\n\nTo begin with, most of them were written between parents and children who lived far apart, so every line carries worry, advice and love. In addition, they show how people expressed feelings when a letter might take weeks to arrive, which is why they still move us today. Besides, some of them are now on display in the city library until the end of this month.\n\nI hope the above information is helpful to you. If you have any further questions, please feel free to ask.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
+    },
+    {
+      year: 2025, kind: "回复邮件 · 说明＋回应",
+      brief: "Paul 得知你要邀请青年工匠来校展示创新手作，想了解他们会展示什么，同时表示愿意帮忙筹备。",
+      essay: "Dear Paul,\n\nI am glad to receive your email, and I would like to tell you what the young craftsmen will show on campus.\n\nTo begin with, they will bring traditional skills such as paper cutting, pottery and embroidery, and explain how each piece is made. In addition, they will present new works combining these skills with 3D printing and recycled materials. Besides, I am grateful that you would like to help, and I hope you can take charge of the exhibition boards.\n\nI hope the above information is helpful to you. If you have any further questions, please feel free to ask.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
+    },
+    {
+      year: 2024, kind: "回复邮件 · 建议",
+      brief: "国际学生 Paul 有一项课堂作业：做一场关于古代科学家的口头报告，不知如何准备，向你征求建议。",
+      essay: "Dear Paul,\n\nI am glad to receive your email, and I would like to share a few suggestions on your oral report about an ancient scientist.\n\nTo begin with, choose a scientist you are really curious about, for genuine interest makes a report far more attractive. In addition, read both his life story and his major achievements, and focus on two or three of them. Besides, prepare a simple outline and practise it aloud twice, and you will feel confident on stage.\n\nI hope the above information is helpful to you. If you have any further questions, please feel free to ask.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
+    },
+    {
+      year: "备用", kind: "通知",
+      brief: "英语一近年没考通知，但格式必须会：标题居中、正文三段、落款单位。",
+      essay: "NOTICE\n\nIn order to help students understand traditional Chinese culture, the Student Union is going to hold a lecture on Peking opera.\n\nThe details are as follows. The lecture will take place in Lecture Hall 3 at 7 p.m. on December 15. All the students who are interested are welcome to take part in it.\n\nPlease sign up at the office of the Student Union before December 10 if you would like to join us. We are looking forward to your participation.\n\nThe Student Union"
+    }
+  ]
+};
+
+/* ---------------- 句子库 ---------------- */
+window.BANK = [
+  {
+    title: "图表数据句", sub: "图表题第一段就靠这几句，数字照填空",
+    items: [
+      ["占比", "A accounts for 46.3% of the total.", "A 占总数的 46.3%。"],
+      ["构成", "A makes up nearly half of those surveyed.", "A 占受访者近一半。"],
+      ["上升", "The number of A rose from 406 in 2020 to 607 in 2022.", "A 的数量从 2020 年的 406 升到 2022 年的 607。"],
+      ["上升幅度", "The figure increased by nearly fifty percent within only two years.", "这一数字在两年内增长了近五成。"],
+      ["下降", "The proportion of A dropped from 30% to 15%.", "A 的比例从 30% 降到 15%。"],
+      ["排名第一", "A ranks first at 39.3%, followed by B at 32.8%.", "A 以 39.3% 居首，其次是 B 的 32.8%。"],
+      ["对比", "By contrast, only 10.7% of them care about price.", "相比之下，只有 10.7% 的人在意价格。"],
+      ["概括", "What stands out in the chart is that most people still hesitate.", "图中最突出的一点是，多数人仍在犹豫。"]
+    ]
+  },
+  {
+    title: "开头与点题句", sub: "第一段收尾用，别只用 As is vividly depicted",
+    items: [
+      ["标准", "As is vividly shown in the drawing, ...", "如图画生动所示，……"],
+      ["换说法", "The drawing above gives us a vivid picture of ...", "上图为我们生动呈现了……"],
+      ["点题", "Obviously, what the drawer intends to convey is the importance of ...", "显然，画者想传达的是……的重要性。"],
+      ["点题换说法", "Simple as the picture is, the message behind it is far-reaching: ...", "图画虽简单，其背后的信息却意味深长：……"],
+      ["有文字时", "Below the picture, a caption reads \"...\", which further confirms this idea.", "图画下方有文字“……”，进一步印证了这一点。"]
+    ]
+  },
+  {
+    title: "衔接与过渡句", sub: "让模板不像模板的关键，换着用",
+    items: [
+      ["引入普遍性", "This is by no means a rare scene in our daily life.", "这在日常生活中绝非罕见。"],
+      ["原因总起", "Several factors may explain this phenomenon.", "有几个因素可以解释这一现象。"],
+      ["原因一", "For one thing, ...", "一方面，……"],
+      ["原因二", "For another, ...", "另一方面，……"],
+      ["举例", "A case in point is that ...", "一个恰当的例子是……"],
+      ["反面", "If we fail to realize this, we may ...", "如果我们意识不到，就可能……"],
+      ["举例换说法", "Take my own experience as an example: ...", "以我自己的经历为例：……"]
+    ]
+  },
+  {
+    title: "结尾与升华句", sub: "第三段固定三句，倒装是加分点",
+    items: [
+      ["观点", "In my view, ... is something we can no longer afford to ignore.", "在我看来，……是我们不能再忽视的事。"],
+      ["建议", "Therefore, it is advisable for us to ...", "因此，建议我们……"],
+      ["倒装升华", "Only in this way can we ...", "只有这样，我们才能……"],
+      ["倒装换说法", "Only when we ... can we truly ...", "只有当我们……，我们才能真正……"],
+      ["条件升华", "As long as we ..., we are bound to ...", "只要我们……，就一定能……"]
+    ]
+  }
+];
+
+</script>
+<script>
+/* ============================================================
+   英语作文站 · 交互
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  };
+  var LSK = "yw_essay_station_v1";
+
+  var SIGN = { s7: 1, s8: 1 };   // 书信落款行
+  var CENTER = { t: 1 };         // NOTICE 标题
+
+  var state = {
+    type: "pic",
+    themeId: "persist",
+    full: false,
+    zh: false,
+    chart: JSON.parse(JSON.stringify(window.CHART_DEFAULT)),
+    letter: {
+      name: "Paul",
+      topic: "the hand-written letters of Chinese families",
+      point1: "most of them were written between parents and children who lived far apart",
+      point2: "they show how people expressed feelings when a letter took weeks to arrive",
+      point3: "some of them are now on display in the city library until the end of this month"
+    },
+    notice: {
+      purpose: "help students understand traditional Chinese culture",
+      activity: "a lecture on Peking opera",
+      place: "Lecture Hall 3",
+      time: "7 p.m. on December 15",
+      contact: "the office of the Student Union",
+      deadline: "December 10"
+    }
+  };
+
+  function themeById(id) {
+    for (var i = 0; i < window.THEMES.length; i++) if (window.THEMES[i].id === id) return window.THEMES[i];
+    return window.THEMES[0];
+  }
+
+  /* 该主题能否用于该题型（槽位字段是否齐全） */
+  function usable(type, t) {
+    var sk = window.SKEL[type];
+    if (!sk || !sk.need.length) return true;
+    for (var i = 0; i < sk.need.length; i++) {
+      var k = sk.need[i];
+      if (["cap", "chartIntro", "data1", "data2"].indexOf(k) >= 0) continue;
+      if (t[k] == null) return false;
+    }
+    return true;
+  }
+
+  /* 取一个槽位的值 → {v, kind}，kind: fill(主题) / u(用户输入) / q(占位) */
+  function slotValue(type, t, k) {
+    if (k === "cap") return { v: "This is exactly what we need", kind: "q" };
+    if (type === "letter") {
+      if (k === "name") return { v: state.letter.name, kind: "u" };
+      if (k === "topic") return { v: state.letter.topic, kind: "u" };
+      if (/^point[123]$/.test(k)) return { v: state.letter[k], kind: "u" };
+    }
+    if (type === "notice" && state.notice[k] != null) return { v: state.notice[k], kind: "u" };
+    if ((k === "chartIntro" || k === "data1" || k === "data2") && state.chart[k] != null) {
+      return { v: state.chart[k], kind: "u" };
+    }
+    if (t[k] != null) return { v: t[k], kind: "fill" };
+    return null;
+  }
+
+  /* 渲染一句：返回 {p,k,enH,enP,zhP} 或 null（槽位缺失） */
+  function renderLine(type, t, line) {
+    var val = {};
+    var miss = false;
+    var re = /\{(\w+)\}/g, m;
+    while ((m = re.exec(line.en))) {
+      var sv = slotValue(type, t, m[1]);
+      if (!sv) { miss = true; break; }
+      val[m[1]] = sv;
+    }
+    if (miss) return null;
+
+    var enH = line.en.replace(/\{(\w+)\}/g, function (_, k) {
+      var sv = val[k];
+      var cls = sv.kind === "u" ? " u" : sv.kind === "q" ? " q" : "";
+      return '<em class="fill' + cls + '">' + esc(sv.v) + "</em>";
+    });
+    var enP = line.en.replace(/\{(\w+)\}/g, function (_, k) { return val[k].v; });
+    var zhP = line.zh.replace(/\{(\w+)\}/g, function (m2, k) {
+      return val[k] ? val[k].v : m2;
+    });
+    return { p: line.p, k: line.k, enH: enH, enP: enP, zhP: zhP };
+  }
+
+  function buildDoc(type, t, full) {
+    var sk = window.SKEL[type];
+    var paras = [], signs = [], center = null;
+    sk.lines.forEach(function (line) {
+      if (line.opt && !full) return;
+      var r = renderLine(type, t, line);
+      if (!r) return;
+      if (CENTER[r.k]) { center = r; return; }
+      if (SIGN[r.k]) { signs.push(r); return; }
+      (paras[r.p] = paras[r.p] || []).push(r);
+    });
+    return { paras: paras, signs: signs, center: center };
+  }
+
+  function plainDoc(doc) {
+    var out = [];
+    if (doc.center) out.push(doc.center.enP);
+    doc.paras.forEach(function (p) {
+      if (!p || !p.length) return;
+      out.push(p.map(function (r) { return r.enP; }).join(" "));
+    });
+    if (doc.signs.length) out.push(doc.signs.map(function (r) { return r.enP; }).join("\n"));
+    return out.join("\n\n");
+  }
+
+  function countWords(s) {
+    return s.replace(/\n+/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  /* ---------------- 拼装器：成文区 ---------------- */
+  function renderPaper() {
+    var t = themeById(state.themeId);
+    var type = state.type;
+    var doc = buildDoc(type, t, state.full);
+    var isLetter = type === "letter", isNotice = type === "notice";
+
+    var html = "";
+    if (doc.center) html += '<p class="center">' + doc.center.enH + "</p>";
+    doc.paras.forEach(function (p, idx) {
+      if (!p || !p.length) return;
+      html += '<p data-p="' + idx + '">' + p.map(function (r) { return r.enH; }).join(" ") + "</p>";
+      if (state.zh) {
+        html += '<p class="tr">' + p.map(function (r) { return esc(r.zhP); }).join(" ") + "</p>";
+      }
+    });
+    if (doc.signs.length) {
+      html += '<div class="sign">' + doc.signs.map(function (r) { return r.enH; }).join("<br>") + "</div>";
+    }
+    $("#paperBody").innerHTML = html;
+
+    var plain = plainDoc(doc);
+    var n = countWords(plain);
+    var isSmall = isLetter || isNotice;
+    var lo = isSmall ? 90 : 160, hi = isSmall ? 120 : 200;
+
+    var wc = $("#wc");
+    wc.innerHTML = "<b>" + n + "</b><span>词 / 建议 " + lo + "–" + hi + "</span>";
+    wc.className = "wc" + (n > hi ? " over" : "");
+
+    var note = $("#wcNote");
+    if (n > hi) note.innerHTML = "超出 " + (n - hi) + " 词。关掉「完整版」，或删掉 If we fail… 那一句。";
+    else if (n < lo) note.innerHTML = "还差 " + (lo - n) + " 词。打开「完整版」，会补上两句可选句。";
+    else note.innerHTML = "字数在安全区间，考场上照这个长度写。";
+
+    $("#paperTitle").textContent = isSmall
+      ? (isLetter ? "书信 · 回复型" : "通知")
+      : "大作文 · " + window.SKEL[type].name;
+    $("#skHint").textContent = window.SKEL[type].hint;
+  }
+
+  /* ---------------- 拼装器：控制区（只在切题型时重建） ---------------- */
+  function field(k, label, val) {
+    return '<div class="field"><label>' + esc(label) + "</label>" +
+      '<input data-k="' + k + '" value="' + esc(val) + '"></div>';
+  }
+
+  function renderCtrl() {
+    var type = state.type;
+    var t = themeById(state.themeId);
+    var isLetter = type === "letter", isNotice = type === "notice";
+
+    $("#themeName").textContent = t.tag + " · " + t.topic;
+    $("#themeBox").hidden = isLetter || isNotice;
+
+    var extra = $("#ctrlExtra");
+    if (type === "chart" || type === "picChart") {
+      extra.innerHTML = '<div class="ctrl-t">图表数据</div>' +
+        field("chartIntro", "图表讲的是什么", state.chart.chartIntro) +
+        field("data1", "数据 1（占比 / 变化）", state.chart.data1) +
+        field("data2", "数据 2（关注点 / 排序）", state.chart.data2);
+    } else if (isLetter) {
+      extra.innerHTML = '<div class="ctrl-t">书信要点</div>' +
+        field("name", "收信人", state.letter.name) +
+        field("topic", "主题（一句话）", state.letter.topic) +
+        field("point1", "要点 1", state.letter.point1) +
+        field("point2", "要点 2", state.letter.point2) +
+        field("point3", "要点 3", state.letter.point3);
+    } else if (isNotice) {
+      extra.innerHTML = '<div class="ctrl-t">通知要素</div>' +
+        field("purpose", "目的", state.notice.purpose) +
+        field("activity", "活动", state.notice.activity) +
+        field("place", "地点", state.notice.place) +
+        field("time", "时间", state.notice.time) +
+        field("contact", "报名处", state.notice.contact) +
+        field("deadline", "截止", state.notice.deadline);
+    } else {
+      extra.innerHTML = "";
+    }
+
+    var group = isLetter ? state.letter : isNotice ? state.notice : state.chart;
+    $$("input", extra).forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        group[inp.dataset.k] = inp.value;
+        renderPaper();           // 只重绘成文，不动输入框，焦点不丢
+      });
+    });
+  }
+
+  function renderBuild() {
+    var t = themeById(state.themeId);
+    if (!usable(state.type, t)) {
+      var pool = window.THEMES.filter(function (x) { return usable(state.type, x); });
+      if (pool.length) state.themeId = pool[0].id;
+    }
+    renderCtrl();
+    renderPaper();
+    $$("#themeList .th-btn").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.id === state.themeId);
+    });
+  }
+
+  /* ---------------- 骨架 ---------------- */
+  function renderSkel() {
+    var root = $("#skelRoot"), html = "";
+    Object.keys(window.SKEL).forEach(function (type, ti) {
+      var sk = window.SKEL[type];
+      var fixed = sk.lines.filter(function (l) { return !l.opt; }).length;
+      html += '<div class="sk-card' + (ti === 0 ? " open" : "") + '">' +
+        '<div class="sk-h"><span class="sk-type">' + esc(sk.name) + "</span>" +
+        '<span class="sk-hint">' + esc(sk.hint) + "</span>" +
+        '<span class="sk-count">' + fixed + " 句固定 / " + sk.lines.length + " 句总</span></div>" +
+        '<div class="sk-b">';
+      var lastP = 0;
+      sk.lines.forEach(function (l, i) {
+        if (l.p !== lastP) {
+          html += '<div class="sk-para">第 ' + l.p + " 段</div>";
+          lastP = l.p;
+        }
+        var en = esc(l.en).replace(/\{(\w+)\}/g, function (m, k) {
+          return '<em class="fill q">{' + k + "}</em>";
+        });
+        html += '<div class="sk-line"><span class="sk-no">' + (i + 1) + "</span><div>" +
+          '<div class="sk-en">' + en + (l.opt ? '<span class="sk-opt">可选</span>' : "") + "</div>" +
+          '<div class="sk-zh">' + esc(l.zh) + "</div></div></div>";
+      });
+      html += "</div></div>";
+    });
+    root.innerHTML = html;
+    $$(".sk-h", root).forEach(function (h) {
+      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
+    });
+  }
+
+  /* ---------------- 主题库 ---------------- */
+  var FIELDS = [
+    ["scene", "单图描述句"], ["left", "双图 · 左"], ["right", "双图 · 右"],
+    ["cause1", "原因一"], ["cause2", "原因二"], ["example", "举例"],
+    ["negative", "反面后果"], ["suggestion", "建议动作"], ["result", "升华结果"]
+  ];
+
+  function renderThemes() {
+    var root = $("#themeRoot"), html = "";
+    window.THEMES.forEach(function (t) {
+      html += '<div class="theme-card" data-id="' + t.id + '">' +
+        '<div class="tc-h"><span class="tc-tag">' + esc(t.tag) + '</span><span class="tc-tone">' + esc(t.tone) + "</span></div>" +
+        '<div class="tc-topic">' + esc(t.topic) + "</div>" +
+        '<div class="tc-body">';
+      FIELDS.forEach(function (f) {
+        if (t[f[0]] == null) return;
+        html += '<div class="tc-row"><span class="k">' + esc(f[1]) + '</span><span class="v">' + esc(t[f[0]]) + "</span></div>";
+      });
+      html += "</div>" +
+        '<div class="tc-f"><button class="btn th-btn" data-id="' + t.id + '">展开</button>' +
+        '<button class="btn primary use-btn" data-id="' + t.id + '">拿去拼装</button></div></div>';
+    });
+    root.innerHTML = html;
+
+    $$(".theme-card .th-btn", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var card = b.closest(".theme-card");
+        card.classList.toggle("open");
+        b.textContent = card.classList.contains("open") ? "收起" : "展开";
+      });
+    });
+    $$(".use-btn", root).forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.themeId = b.dataset.id;
+        if (state.type === "letter" || state.type === "notice") {
+          state.type = "pic";
+          $$("#typeSeg button").forEach(function (x) { x.classList.toggle("on", x.dataset.type === "pic"); });
+        }
+        switchView("build");
+        renderBuild();
+      });
+    });
+  }
+
+  /* ---------------- 真题 ---------------- */
+  function essayHTML(text) {
+    return text.split(/\n\n/).map(function (p) {
+      return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+
+  function renderPast() {
+    $("#pastBig").innerHTML = window.PAST.big.map(function (e, i) {
+      var map = e.map.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
+      }).join("");
+      return '<div class="past-card' + (i === 0 ? " open" : "") + '">' +
+        '<div class="past-h"><span class="past-y">' + e.year + "</span>" +
+        '<span class="past-meta"><span class="chip len">' + esc(e.type) + '</span><span class="chip trig">' + esc(e.theme) + "</span></span></div>" +
+        '<div class="past-b"><p class="past-brief">' + esc(e.brief) + "</p>" +
+        '<table class="past-map"><thead><tr><th>位置</th><th>用哪句</th><th>槽里填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
+        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-past" data-big="' + e.year + '">复制这篇</button>' +
+        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+    }).join("");
+
+    $("#pastSmall").innerHTML = window.PAST.small.map(function (e) {
+      return '<div class="past-card">' +
+        '<div class="past-h"><span class="past-y">' + esc(String(e.year)) + "</span>" +
+        '<span class="past-meta"><span class="chip len">' + esc(e.kind) + "</span></span></div>" +
+        '<div class="past-b"><p class="past-brief">' + esc(e.brief) + "</p>" +
+        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-past" data-small="' + esc(String(e.year)) + '">复制这篇</button>' +
+        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+    }).join("");
+
+    $$(".past-h").forEach(function (h) {
+      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
+    });
+    $$(".copy-past").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var txt = "", k = b.dataset.big, s = b.dataset.small;
+        if (k) {
+          window.PAST.big.forEach(function (x) { if (String(x.year) === k) txt = x.essay; });
+        } else {
+          window.PAST.small.forEach(function (x) { if (String(x.year) === s) txt = x.essay; });
+        }
+        if (txt) copy(txt, b);
+      });
+    });
+  }
+
+  /* ---------------- 句子库 ---------------- */
+  function renderBank() {
+    var root = $("#bankRoot"), html = "";
+    window.BANK.forEach(function (g, gi) {
+      html += '<div class="sk-card' + (gi === 0 ? " open" : "") + '">' +
+        '<div class="sk-h"><span class="sk-type">' + esc(g.title) + "</span>" +
+        '<span class="sk-hint">' + esc(g.sub) + "</span>" +
+        '<span class="sk-count">' + g.items.length + " 句</span></div>" +
+        '<div class="sk-b">';
+      g.items.forEach(function (it, i) {
+        html += '<div class="sk-line"><span class="sk-no">' + (i + 1) + "</span><div>" +
+          '<div class="sk-en"><span class="sk-opt">' + esc(it[0]) + "</span> " + esc(it[1]) + "</div>" +
+          '<div class="sk-zh">' + esc(it[2]) + "</div></div></div>";
+      });
+      html += "</div></div>";
+    });
+    root.innerHTML = html;
+    $$(".sk-h", root).forEach(function (h) {
+      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
+    });
+  }
+
+  /* ---------------- 默写 ---------------- */
+  var drill = { theme: null };
+
+  function newDrill() {
+    var pool = window.THEMES.filter(function (t) { return usable("pic", t); });
+    drill.theme = pool[Math.floor(Math.random() * pool.length)];
+    $("#drillQ").innerHTML = "以 <b>" + esc(drill.theme.tag) + "</b> 为题，用「单图图画」骨架写一篇 160–200 词。" +
+      '<br><span class="hint">主题词 <i>' + esc(drill.theme.topic) + "</i> · 先说图上发生什么，再给两个原因、一个例子，最后建议收尾。</span>";
+    $("#drillTa").value = "";
+    $("#drillAns").classList.remove("on");
+    $("#drillAnsBody").innerHTML = "";
+    $("#drillRate").hidden = true;
+  }
+
+  function revealDrill() {
+    var txt = plainDoc(buildDoc("pic", drill.theme, true));
+    $("#drillAnsBody").innerHTML = txt.split(/\n\n/).map(function (p) {
+      return "<p>" + esc(p) + "</p>";
+    }).join("") + '<p style="font-family:var(--mono);font-size:10px;color:var(--faint);margin:0">参考长度 ' + countWords(txt) + " 词</p>";
+    $("#drillAns").classList.add("on");
+    $("#drillRate").hidden = false;
+  }
+
+  /* ---------------- 本地记录 ---------------- */
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(LSK)) || { wrong: [] }; }
+    catch (e) { return { wrong: [] }; }
+  }
+  function saveStore(s) { try { localStorage.setItem(LSK, JSON.stringify(s)); } catch (e) { } }
+
+  function renderWrong() {
+    var s = loadStore(), root = $("#wrongRoot");
+    if (!s.wrong.length) {
+      root.innerHTML = '<div class="wrong-empty">还没有记录。默写后点「模糊」「忘了」，这里会攒成复习清单。</div>';
+      return;
+    }
+    root.innerHTML = s.wrong.map(function (w) {
+      return '<div class="wrong-item"><span class="w-no">' + esc(w.tag) + "</span>" +
+        '<div class="w-t"><h4>' + esc(w.topic) + "</h4><span>" + esc(w.date) + "</span></div>" +
+        '<span class="w-lv ' + (w.lv === "忘了" ? "no" : "mid") + '">' + esc(w.lv) + "</span></div>";
+    }).join("");
+  }
+
+  /* ---------------- 复制 ---------------- */
+  function copy(text, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = old; }, 1400);
+    };
+    var fb = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fb);
+    } else fb();
+  }
+
+  /* ---------------- 视图切换 ---------------- */
+  function switchView(name) {
+    $$(".view").forEach(function (v) { v.classList.toggle("on", v.id === "view-" + name); });
+    $$(".nav-btn").forEach(function (b) { b.classList.toggle("on", b.dataset.view === name); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  function init() {
+    $$(".nav-btn").forEach(function (b) {
+      b.addEventListener("click", function () { switchView(b.dataset.view); });
+    });
+
+    $$("#typeSeg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.type = b.dataset.type;
+        $$("#typeSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        renderBuild();
+      });
+    });
+
+    $("#fullToggle").addEventListener("change", function (e) { state.full = e.target.checked; renderPaper(); });
+    $("#zhToggle").addEventListener("change", function (e) { state.zh = e.target.checked; renderPaper(); });
+
+    $("#copyEssay").addEventListener("click", function () {
+      copy(plainDoc(buildDoc(state.type, themeById(state.themeId), state.full)), this);
+    });
+
+    $("#themeList").innerHTML = window.THEMES.map(function (t) {
+      return '<button class="chip trig th-btn" data-id="' + t.id + '">' + esc(t.tag) + "</button>";
+    }).join("");
+    $$("#themeList .th-btn").forEach(function (b) {
+      b.addEventListener("click", function () { state.themeId = b.dataset.id; renderBuild(); });
+    });
+
+    $$("#pastSeg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#pastSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        var k = b.dataset.past;
+        $("#pastBig").hidden = k !== "big";
+        $("#pastSmall").hidden = k !== "small";
+      });
+    });
+
+    $("#drillNew").addEventListener("click", newDrill);
+    $("#drillShow").addEventListener("click", revealDrill);
+    $$("#drillRate button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var s = loadStore();
+        s.wrong.unshift({
+          tag: drill.theme.tag,
+          topic: drill.theme.topic,
+          lv: b.dataset.lv,
+          date: new Date().toLocaleDateString("zh-CN")
+        });
+        s.wrong = s.wrong.slice(0, 60);
+        saveStore(s);
+        renderWrong();
+        newDrill();
+      });
+    });
+    $("#wrongClear").addEventListener("click", function () {
+      if (!confirm("清空默写记录？")) return;
+      saveStore({ wrong: [] });
+      renderWrong();
+    });
+
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      $("#appbar").classList.toggle("lift", y > 8);
+      $("#toTop").classList.toggle("on", y > 520);
+    }, { passive: true });
+    $("#toTop").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderSkel();
+    renderThemes();
+    renderPast();
+    renderBank();
+    renderBuild();
+    newDrill();
+    renderWrong();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
