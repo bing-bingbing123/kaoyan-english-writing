@@ -11,6 +11,7 @@
     </div>
     <nav class="nav" id="nav">
       <button class="nav-btn on" data-view="build">拼装器</button>
+      <button class="nav-btn" data-view="blank">填空版</button>
       <button class="nav-btn" data-view="skel">骨架</button>
       <button class="nav-btn" data-view="themes">主题库</button>
       <button class="nav-btn" data-view="past">真题</button>
@@ -100,6 +101,32 @@
       </aside>
 
     </div>
+  </div>
+</section>
+
+<!-- ============ 填空版 ============ -->
+<section class="view" id="view-blank">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">填</span>
+      <span class="sec-title">裸模板 · 只有功能句和空</span>
+      <span class="sec-page">背这一页就够了</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      除空白外每一个词都不要改。大作文固定部分 110 词、13 个空，<b>每空填 4–6 个词</b>刚好落在 162–188；
+      小作文 5 个空，每空 6–9 个词。标「可选」的两句删掉不影响结构——那就是你控制字数的开关。
+    </p>
+    <div class="btn-row" style="padding:14px 0;align-items:center">
+      <div class="seg" id="blankSeg">
+        <button data-blank="big" class="on">大作文 · 图画</button>
+        <button data-blank="chart">大作文 · 图表</button>
+        <button data-blank="letter">小作文 · 书信</button>
+      </div>
+      <div class="grow"></div>
+      <button class="btn" id="printBlank">打印这一页</button>
+      <button class="btn primary" id="copyBlank">复制纯英文</button>
+    </div>
+    <div id="blankRoot" style="padding-bottom:60px"></div>
   </div>
 </section>
 

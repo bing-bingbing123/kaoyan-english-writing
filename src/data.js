@@ -283,7 +283,58 @@ window.SKEL = {
   }
 };
 
-/* ---------------- 图表数据默认值（2026 英语一真题） ---------------- */
+/* ---------------- 填空版裸模板 ----------------
+   只有功能句 + 空。每个空建议 2–8 个词，超过 10 个词字数必超。
+   渲染时 "______" 会被替换成下划线空位。
+------------------------------------------------- */
+window.BLANK = {
+  big: {
+    title: "大作文 · 图画（单图）",
+    sub: "12 句 · 填满约 165–185 词",
+    note: "固定部分 110 词，13 个空。每空填 4–6 个词 → 162–188 词，正好卡在 160–200 里；每空只填 2–3 个词会掉到 150 以下，字数就不够了。",
+    lines: [
+      { no: 1, p: 1, func: "引入", en: "As is vividly shown in the drawing, ______.", zh: "如图画生动所示，______。", must: true },
+      { no: 2, p: 1, func: "细节", en: "To be concrete, ______.", zh: "具体来说，______。", must: true },
+      { no: 3, p: 1, func: "文字", en: "Below the picture, a caption reads \"______\", which further confirms this idea.", zh: "图画下方有一句说明文字“______”，进一步印证了这一点。", must: false },
+      { no: 4, p: 1, func: "点题", en: "Obviously, what the drawer intends to convey is the importance of ______.", zh: "显然，画者想传达的是______的重要性。", must: true },
+      { no: 5, p: 2, func: "承接", en: "This is by no means a rare scene in our daily life.", zh: "这在日常生活中绝非罕见。", must: true },
+      { no: 6, p: 2, func: "原因一", en: "For one thing, ______ plays a decisive role in ______.", zh: "一方面，______ 在 ______ 中起决定作用。", must: true },
+      { no: 7, p: 2, func: "原因二", en: "For another, ______ makes it increasingly difficult for people to ______.", zh: "另一方面，______ 使人们越来越难以 ______。", must: true },
+      { no: 8, p: 2, func: "举例", en: "A case in point is that ______.", zh: "一个恰当的例子是，______。", must: true },
+      { no: 9, p: 2, func: "反面", en: "If we fail to realize this, we may ______.", zh: "如果我们意识不到这一点，我们可能会 ______。", must: false },
+      { no: 10, p: 3, func: "观点", en: "In my view, ______ is something we can no longer afford to ignore.", zh: "在我看来，______ 已是我们不能再忽视的事。", must: true },
+      { no: 11, p: 3, func: "建议", en: "Therefore, it is advisable for us to ______.", zh: "因此，建议我们 ______。", must: true },
+      { no: 12, p: 3, func: "升华", en: "Only in this way can we ______.", zh: "只有这样，我们才能 ______。", must: true }
+    ]
+  },
+  chart: {
+    title: "大作文 · 图表（换掉前四句即可）",
+    sub: "第 4 句之后与上面完全一样",
+    note: "图表题只改第一段。第二、三段一字不动，这就是同一套模板能吃两种题的原因。",
+    lines: [
+      { no: 1, p: 1, func: "引入", en: "The chart above clearly presents ______.", zh: "上图清楚呈现了 ______。", must: true },
+      { no: 2, p: 1, func: "数据一", en: "As can be seen, ______ accounts for ______%, while ______ makes up ______%.", zh: "可以看出，______ 占 ______%，而 ______ 占 ______%。", must: true },
+      { no: 3, p: 1, func: "数据二", en: "What deserves our attention is that ______ ranks first at ______%, followed by ______ at ______%.", zh: "值得关注的是，______ 以 ______% 居首，其次是 ______ 的 ______%。", must: true },
+      { no: 4, p: 1, func: "点题", en: "Obviously, the figures reveal something worth thinking about: ______ is drawing more and more attention.", zh: "显然，这些数据揭示了值得思考的事：______ 正受到越来越多的关注。", must: true }
+    ]
+  },
+  letter: {
+    title: "小作文 · 书信（回复型）",
+    sub: "约 100 词 · 三个要点各一句",
+    note: "英语一近几年都是「朋友来信，你回复」。格式分比内容分更容易拿，称呼、落款、空行都不能省。",
+    lines: [
+      { no: 1, p: 0, func: "称呼", en: "Dear ______,", zh: "亲爱的 ______：", must: true },
+      { no: 2, p: 1, func: "开篇", en: "I am glad to receive your email, and I would like to ______.", zh: "收到你的邮件我很高兴，我想 ______。", must: true },
+      { no: 3, p: 2, func: "要点一", en: "To begin with, ______.", zh: "首先，______。", must: true },
+      { no: 4, p: 2, func: "要点二", en: "In addition, ______.", zh: "此外，______。", must: true },
+      { no: 5, p: 2, func: "要点三", en: "Besides, ______.", zh: "另外，______。", must: true },
+      { no: 6, p: 3, func: "收尾", en: "I hope the above information is helpful to you. If you have any further questions, please feel free to ask.", zh: "希望以上信息对你有用。如果还有别的问题，请随时问我。", must: true },
+      { no: 7, p: 3, func: "期待", en: "Looking forward to your reply.", zh: "期待你的回复。", must: true },
+      { no: 8, p: 4, func: "落款", en: "Yours sincerely,\nLi Ming", zh: "此致，\n李明", must: true }
+    ]
+  }
+};
+
 window.CHART_DEFAULT = {
   chartIntro: "a survey on people's attitudes towards care robots for the elderly",
   data1: "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",

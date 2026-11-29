@@ -228,6 +228,38 @@
     });
   }
 
+  /* ---------------- 填空版裸模板 ---------------- */
+  function blankPlain(key) {
+    var b = window.BLANK[key], paras = [], lastP = null;
+    b.lines.forEach(function (l) {
+      if (l.p !== lastP) { paras.push([]); lastP = l.p; }
+      paras[paras.length - 1].push(l.en);
+    });
+    return paras.map(function (p) { return p.join(" "); }).join("\n\n");
+  }
+
+  function renderBlank(key) {
+    var b = window.BLANK[key];
+    var html = '<div style="font-family:var(--serif);font-size:17px;font-weight:700">' + esc(b.title) + "</div>" +
+      '<div style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;margin:3px 0 14px">' + esc(b.sub) + "</div>";
+    if (b.note) html += '<p class="bl-note">' + esc(b.note) + "</p>";
+
+    var lastP = null;
+    b.lines.forEach(function (l) {
+      if (l.p !== lastP) {
+        if (l.p >= 1) html += '<div class="bl-sec">第 ' + l.p + " 段</div>";
+        lastP = l.p;
+      }
+      var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
+      html += '<div class="bl-row"><span class="bl-no">' + String(l.no).padStart(2, "0") + "</span>" +
+        '<span class="bl-func">' + esc(l.func) + "</span>" +
+        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') + "</div>" +
+        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div></div></div>";
+    });
+    $("#blankRoot").innerHTML = html;
+    state.blank = key;
+  }
+
   /* ---------------- 骨架 ---------------- */
   function renderSkel() {
     var root = $("#skelRoot"), html = "";
@@ -483,8 +515,18 @@
       });
     });
 
-    $("#drillNew").addEventListener("click", newDrill);
-    $("#drillShow").addEventListener("click", revealDrill);
+    $$("#blankSeg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#blankSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        renderBlank(b.dataset.blank);
+      });
+    });
+    $("#printBlank").addEventListener("click", function () { window.print(); });
+    $("#copyBlank").addEventListener("click", function () {
+      copy(blankPlain(state.blank || "big"), this);
+    });
+
+    $("#drillNew").addEventListener("click", newDrill);    $("#drillShow").addEventListener("click", revealDrill);
     $$("#drillRate button").forEach(function (b) {
       b.addEventListener("click", function () {
         var s = loadStore();
@@ -520,6 +562,7 @@
     renderPast();
     renderBank();
     renderBuild();
+    renderBlank("big");
     newDrill();
     renderWrong();
   }
