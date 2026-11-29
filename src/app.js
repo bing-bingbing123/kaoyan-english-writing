@@ -206,6 +206,7 @@
     }
 
     var group = isLetter ? state.letter : isNotice ? state.notice : state.chart;
+    extra.hidden = !extra.innerHTML.trim();
     $$("input", extra).forEach(function (inp) {
       inp.addEventListener("input", function () {
         group[inp.dataset.k] = inp.value;
