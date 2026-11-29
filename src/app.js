@@ -114,26 +114,30 @@
         "</div></div>";
     });
 
-    if (b.samples && b.samples.length) {
-      html += '<div class="psec" style="margin-top:36px">填好的范文</div>' +
-        '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
-        '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
-      b.samples.forEach(function (sp) {
-        var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
-        var body;
-        if (seg) body = segHTML(seg);
-        else body = sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-        html += '<div class="card open"><div class="ch" style="cursor:default">' +
-          '<span class="ch-t">' + esc(sp.tag) + "</span>" +
-          '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en)) + " 词</span></div>" +
-          '<div class="cb" style="display:block">' +
-          '<div class="essay">' + body + "</div></div></div>";
-      });
-    }
-
     html += "</div>";
     $("#tplRoot").innerHTML = html;
     state.tpl = key;
+    renderSample(key);
+  }
+
+  function renderSample(key) {
+    var b = window.BLANK[key];
+    var own = b.samples && b.samples.length;
+    var list = own ? b.samples : window.SEG.slice(0, 2);
+    var html = '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
+      '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
+    if (!own) html += '<p class="pnote">这套没有单独范文，先看稳妥版的两篇范例。</p>';
+    list.forEach(function (sp) {
+      var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
+      if (!seg && own) seg = null;
+      var body = seg ? segHTML(seg)
+        : sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      html += '<div class="card open"><div class="ch" style="cursor:default">' +
+        '<span class="ch-t">' + esc(sp.tag || (seg && seg.theme)) + "</span>" +
+        '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en || "")) + " 词</span></div>" +
+        '<div class="cb" style="display:block"><div class="essay">' + body + "</div></div></div>";
+    });
+    $("#sampleRoot").innerHTML = html;
   }
 
   /* ---------------- 骨架 ---------------- */
@@ -353,6 +357,16 @@
       b.addEventListener("click", function () {
         $$("#tplTabs button[data-t]").forEach(function (x) { x.classList.toggle("on", x === b); });
         renderTpl(b.dataset.t);
+      });
+    });
+
+    $$("#subTabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#subTabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        $$(".pane").forEach(function (p) {
+          p.classList.toggle("on", p.id === "pane-" + b.dataset.pane);
+        });
+        window.scrollTo(0, 0);
       });
     });
 

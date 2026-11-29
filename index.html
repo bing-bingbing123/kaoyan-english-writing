@@ -147,6 +147,18 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 .btn.p{background:var(--ink);color:#f6f2e9;border-color:var(--ink)}
 .btn.p:hover{background:var(--red);border-color:var(--red)}
 
+/* ---------- 二级切换（并联按钮） ---------- */
+.sub{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:0 0 20px;overflow-x:auto;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.sub button{flex:none;padding:10px 18px;font-size:14px;color:var(--muted);white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-2px;transition:.15s}
+.sub button:hover{color:var(--ink)}
+.sub button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
+.pane{display:none}
+.pane.on{display:block}
+.pnote{font-size:12.8px;line-height:1.85;color:var(--muted);margin:0 0 14px;
+  padding-left:12px;border-left:2px solid var(--line2)}
+
 /* ---------- 折叠 ---------- */
 .fold{border-top:1px solid var(--line);margin-top:10px}
 .fold>summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;align-items:baseline;gap:10px;
@@ -202,7 +214,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 
 /* ---------- 打印 ---------- */
 @media print{
-  .top,.tabs,.foot,.fold>summary,.btn{display:none!important}
+  .top,.tabs,.sub,.foot,.fold>summary,.btn{display:none!important}
   .view{display:none!important}
   .view.on{display:block!important}
   body{background:#fff}
@@ -244,7 +256,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
   <div class="wrap">
     <div class="head">
       <h1>作文模板</h1>
-      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线；进阶版 13 种结构，写对了更高，写错了更低。</p>
+      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线。</p>
     </div>
 
     <div class="tabs" id="tplTabs">
@@ -256,14 +268,29 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
       <button data-t="notice">通知</button>
       <span class="sp"></span>
       <button class="act" id="printBtn">打印</button>
-      <button class="act" id="copyBtn">复制纯英文</button>
+      <button class="act" id="copyBtn">复制</button>
     </div>
 
-    <div id="tplRoot"></div>
+    <div class="sub" id="subTabs">
+      <button data-pane="main" class="on">句式</button>
+      <button data-pane="sample">范文</button>
+      <button data-pane="link">衔接词</button>
+      <button data-pane="skel">骨架</button>
+      <button data-pane="bank">句库</button>
+      <button data-pane="drill">默写</button>
+    </div>
 
-    <details class="fold">
-      <summary>衔接词轮换表 <span class="hint">同一位置换着说，降低雷同</span></summary>
-      <table class="map" style="margin-top:14px">
+    <div class="pane on" id="pane-main">
+      <div id="tplRoot"></div>
+    </div>
+
+    <div class="pane" id="pane-sample">
+      <div id="sampleRoot"></div>
+    </div>
+
+    <div class="pane" id="pane-link">
+      <p class="pnote">同一个位置换着说。阅卷老师真正反感的不是模板，是每篇都一模一样。</p>
+      <table class="map" style="margin-top:6px">
         <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
         <tbody>
           <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
@@ -276,20 +303,17 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
           <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
         </tbody>
       </table>
-    </details>
+    </div>
 
-    <details class="fold">
-      <summary>六套骨架 <span class="hint">逐句中英对照，看每句为什么这么写</span></summary>
-      <div id="skRoot" style="padding-top:14px"></div>
-    </details>
+    <div class="pane" id="pane-skel">
+      <div id="skRoot"></div>
+    </div>
 
-    <details class="fold">
-      <summary>功能句库 <span class="hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
-      <div id="bkRoot" style="padding-top:10px"></div>
-    </details>
+    <div class="pane" id="pane-bank">
+      <div id="bkRoot"></div>
+    </div>
 
-    <details class="fold">
-      <summary>默写自测 <span class="hint">抽一篇，凭记忆写完再对照</span></summary>
+    <div class="pane" id="pane-drill">
       <div class="drill">
         <div class="dq" id="dq">正在抽题…</div>
         <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
@@ -310,7 +334,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
         </div>
         <div class="wl" id="wrongRoot"></div>
       </div>
-    </details>
+    </div>
 
     <div style="height:50px"></div>
   </div>
@@ -1685,26 +1709,30 @@ window.PAST_SCORE = {
         "</div></div>";
     });
 
-    if (b.samples && b.samples.length) {
-      html += '<div class="psec" style="margin-top:36px">填好的范文</div>' +
-        '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
-        '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
-      b.samples.forEach(function (sp) {
-        var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
-        var body;
-        if (seg) body = segHTML(seg);
-        else body = sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-        html += '<div class="card open"><div class="ch" style="cursor:default">' +
-          '<span class="ch-t">' + esc(sp.tag) + "</span>" +
-          '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en)) + " 词</span></div>" +
-          '<div class="cb" style="display:block">' +
-          '<div class="essay">' + body + "</div></div></div>";
-      });
-    }
-
     html += "</div>";
     $("#tplRoot").innerHTML = html;
     state.tpl = key;
+    renderSample(key);
+  }
+
+  function renderSample(key) {
+    var b = window.BLANK[key];
+    var own = b.samples && b.samples.length;
+    var list = own ? b.samples : window.SEG.slice(0, 2);
+    var html = '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
+      '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
+    if (!own) html += '<p class="pnote">这套没有单独范文，先看稳妥版的两篇范例。</p>';
+    list.forEach(function (sp) {
+      var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
+      if (!seg && own) seg = null;
+      var body = seg ? segHTML(seg)
+        : sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      html += '<div class="card open"><div class="ch" style="cursor:default">' +
+        '<span class="ch-t">' + esc(sp.tag || (seg && seg.theme)) + "</span>" +
+        '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en || "")) + " 词</span></div>" +
+        '<div class="cb" style="display:block"><div class="essay">' + body + "</div></div></div>";
+    });
+    $("#sampleRoot").innerHTML = html;
   }
 
   /* ---------------- 骨架 ---------------- */
@@ -1924,6 +1952,16 @@ window.PAST_SCORE = {
       b.addEventListener("click", function () {
         $$("#tplTabs button[data-t]").forEach(function (x) { x.classList.toggle("on", x === b); });
         renderTpl(b.dataset.t);
+      });
+    });
+
+    $$("#subTabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#subTabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        $$(".pane").forEach(function (p) {
+          p.classList.toggle("on", p.id === "pane-" + b.dataset.pane);
+        });
+        window.scrollTo(0, 0);
       });
     });
 

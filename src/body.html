@@ -19,7 +19,7 @@
   <div class="wrap">
     <div class="head">
       <h1>作文模板</h1>
-      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线；进阶版 13 种结构，写对了更高，写错了更低。</p>
+      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线。</p>
     </div>
 
     <div class="tabs" id="tplTabs">
@@ -31,14 +31,29 @@
       <button data-t="notice">通知</button>
       <span class="sp"></span>
       <button class="act" id="printBtn">打印</button>
-      <button class="act" id="copyBtn">复制纯英文</button>
+      <button class="act" id="copyBtn">复制</button>
     </div>
 
-    <div id="tplRoot"></div>
+    <div class="sub" id="subTabs">
+      <button data-pane="main" class="on">句式</button>
+      <button data-pane="sample">范文</button>
+      <button data-pane="link">衔接词</button>
+      <button data-pane="skel">骨架</button>
+      <button data-pane="bank">句库</button>
+      <button data-pane="drill">默写</button>
+    </div>
 
-    <details class="fold">
-      <summary>衔接词轮换表 <span class="hint">同一位置换着说，降低雷同</span></summary>
-      <table class="map" style="margin-top:14px">
+    <div class="pane on" id="pane-main">
+      <div id="tplRoot"></div>
+    </div>
+
+    <div class="pane" id="pane-sample">
+      <div id="sampleRoot"></div>
+    </div>
+
+    <div class="pane" id="pane-link">
+      <p class="pnote">同一个位置换着说。阅卷老师真正反感的不是模板，是每篇都一模一样。</p>
+      <table class="map" style="margin-top:6px">
         <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
         <tbody>
           <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
@@ -51,20 +66,17 @@
           <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
         </tbody>
       </table>
-    </details>
+    </div>
 
-    <details class="fold">
-      <summary>六套骨架 <span class="hint">逐句中英对照，看每句为什么这么写</span></summary>
-      <div id="skRoot" style="padding-top:14px"></div>
-    </details>
+    <div class="pane" id="pane-skel">
+      <div id="skRoot"></div>
+    </div>
 
-    <details class="fold">
-      <summary>功能句库 <span class="hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
-      <div id="bkRoot" style="padding-top:10px"></div>
-    </details>
+    <div class="pane" id="pane-bank">
+      <div id="bkRoot"></div>
+    </div>
 
-    <details class="fold">
-      <summary>默写自测 <span class="hint">抽一篇，凭记忆写完再对照</span></summary>
+    <div class="pane" id="pane-drill">
       <div class="drill">
         <div class="dq" id="dq">正在抽题…</div>
         <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
@@ -85,7 +97,7 @@
         </div>
         <div class="wl" id="wrongRoot"></div>
       </div>
-    </details>
+    </div>
 
     <div style="height:50px"></div>
   </div>
