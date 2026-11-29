@@ -487,18 +487,129 @@ window.BLANK = {
     ]
   },
   letter: {
-    title: "小作文 · 书信（回复型）",
-    sub: "约 100 词 · 三个要点各一句",
-    note: "英语一近几年都是「朋友来信，你回复」。格式分比内容分更容易拿，称呼、落款、空行都不能省。",
+    title: "小作文 · 书信（回复型 · 推荐）",
+    sub: "约 100 词 · 5 个空 · 三个要点各一句",
+    secNames: { 1: "开篇", 2: "正文 · 三个要点", 3: "结尾", 4: "落款" },
+    note: "英语一近几年都是「朋友来信，你回复」：2024 建议、2025 说明并回应帮忙、2026 介绍并告知展出。题目给几个要点你就写几句，一句一个要点，不要合并，也不要多写。",
     lines: [
-      { no: 1, p: 0, func: "称呼", en: "Dear ______,", zh: "亲爱的 ______：", must: true },
-      { no: 2, p: 1, func: "开篇", en: "I am glad to receive your email, and I would like to ______.", zh: "收到你的邮件我很高兴，我想 ______。", must: true },
-      { no: 3, p: 2, func: "要点一", en: "To begin with, ______.", zh: "首先，______。", must: true },
-      { no: 4, p: 2, func: "要点二", en: "In addition, ______.", zh: "此外，______。", must: true },
-      { no: 5, p: 2, func: "要点三", en: "Besides, ______.", zh: "另外，______。", must: true },
-      { no: 6, p: 3, func: "收尾", en: "I hope the above information is helpful to you. If you have any further questions, please feel free to ask.", zh: "希望以上信息对你有用。如果还有别的问题，请随时问我。", must: true },
-      { no: 7, p: 3, func: "期待", en: "Looking forward to your reply.", zh: "期待你的回复。", must: true },
-      { no: 8, p: 4, func: "落款", en: "Yours sincerely,\nLi Ming", zh: "此致，\n李明", must: true }
+      {
+        no: 1, p: 0, func: "称呼", must: true,
+        en: "Dear ______,",
+        zh: "亲爱的 ______：",
+        fill: "对方的名字（题目里给的那个，如 Paul）",
+        warn: "只写名不写姓，后面必须是逗号。别写 Dear Mr. Paul。"
+      },
+      {
+        no: 2, p: 1, func: "开篇", must: true,
+        en: "I am glad to receive your email, and I would like to ______.",
+        zh: "收到你的邮件我很高兴，我想 ______。",
+        fill: "动词短语：这封信要做什么（tell you more about… / share a few suggestions…）",
+        warn: "这句只负责接住对方，不要在信里复述题目原句。"
+      },
+      {
+        no: 3, p: 2, func: "要点一", must: true,
+        en: "To begin with, ______.",
+        zh: "首先，______。",
+        fill: "一句完整的话，10–14 词",
+        warn: "必须是完整句，只甩一个名词短语会扣分。"
+      },
+      {
+        no: 4, p: 2, func: "要点二", must: true,
+        en: "In addition, ______.",
+        zh: "此外，______。",
+        fill: "一句完整的话，10–14 词"
+      },
+      {
+        no: 5, p: 2, func: "要点三", must: true,
+        en: "Besides, ______.",
+        zh: "另外，______。",
+        fill: "一句完整的话；对方提的问题或帮的忙，在这一条回应",
+        warn: "题目问了你什么必须明确回答。只顾讲自己不回应对方，是丢要点分的主因。"
+      },
+      {
+        no: 6, p: 3, func: "收尾", must: true,
+        en: "I hope the above information is helpful to you.",
+        zh: "希望以上信息对你有用。",
+        fill: "不用填",
+        warn: "背死。删掉整封信会显得生硬。"
+      },
+      {
+        no: 7, p: 3, func: "期待", must: true,
+        en: "Looking forward to your reply.",
+        zh: "期待你的回复。",
+        fill: "不用填"
+      },
+      {
+        no: 8, p: 4, func: "落款", must: true,
+        en: "Yours sincerely,\nLi Ming",
+        zh: "此致，\n李明",
+        fill: "不用填",
+        warn: "署名一律 Li Ming，写自己真名会被判异常卷。不写日期、不写地址。"
+      }
+    ],
+    samples: [
+      {
+        tag: "2026 真题 · 手写信件",
+        en: "Dear Paul,\n\nI am glad to receive your email, and I would like to tell you more about the hand-written letters of Chinese families.\n\nTo begin with, most of them were written between parents and children who lived far apart, so every line carries worry, advice and love. In addition, they show how people expressed feelings when a letter might take weeks to arrive. Besides, some of them are now on display in the city library until the end of this month.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
+      },
+      {
+        tag: "2024 真题 · 给建议",
+        en: "Dear Paul,\n\nI am glad to receive your email, and I would like to share a few suggestions on your oral report.\n\nTo begin with, choose an ancient scientist you are really curious about, because interest makes a report far more attractive. In addition, read both his life story and his major achievements, and focus on two or three of them. Besides, prepare a simple outline and practise it aloud twice before the class.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
+      }
+    ]
+  },
+  notice: {
+    title: "小作文 · 通知（备用格式）",
+    sub: "英语一近年没考 · 但格式必须会",
+    secNames: { 1: "标题与缘由", 2: "具体安排", 3: "报名与落款" },
+    note: "通知的分几乎全在格式上：标题 NOTICE 大写居中、正文不写称呼、落款写单位。这三条错一条，直接掉到 5 分以下。",
+    lines: [
+      {
+        no: 1, p: 1, func: "标题", must: true,
+        en: "NOTICE",
+        zh: "通知",
+        fill: "不用填",
+        warn: "必须大写、居中。写成 Notice 或中文“通知”都不行。"
+      },
+      {
+        no: 2, p: 1, func: "缘由", must: true,
+        en: "In order to ______, the Student Union is going to hold ______.",
+        zh: "为了 ______，学生会将举办 ______。",
+        fill: "空1 目的（动词短语）；空2 活动（名词短语）",
+        warn: "通知正文不写 Dear anyone，直接进入内容。"
+      },
+      {
+        no: 3, p: 2, func: "详情", must: true,
+        en: "The details are as follows. The activity will take place at ______ on ______.",
+        zh: "详情如下：活动将于 ______ 在 ______ 举行。",
+        fill: "空1 地点；空2 时间",
+        warn: "介词别弄反：at + 地点，on + 具体日子。"
+      },
+      {
+        no: 4, p: 2, func: "对象", must: true,
+        en: "All the students who are interested are welcome to take part in it.",
+        zh: "欢迎有兴趣的同学参加。",
+        fill: "不用填"
+      },
+      {
+        no: 5, p: 3, func: "报名", must: true,
+        en: "Please sign up at ______ before ______ if you would like to join us.",
+        zh: "想参加的同学请在 ______ 之前到 ______ 报名。",
+        fill: "空1 报名处；空2 截止日期"
+      },
+      {
+        no: 6, p: 3, func: "落款", must: true,
+        en: "The Student Union",
+        zh: "学生会",
+        fill: "不用填",
+        warn: "落款写单位，不写个人名字。"
+      }
+    ],
+    samples: [
+      {
+        tag: "通知示例",
+        en: "NOTICE\n\nIn order to help students understand traditional Chinese culture, the Student Union is going to hold a lecture on Peking opera.\n\nThe details are as follows. The activity will take place at Lecture Hall 3 at 7 p.m. on December 15. All the students who are interested are welcome to take part in it. A teacher from the Art Department will explain the costumes, the music and the stories behind the stage.\n\nPlease sign up at the office of the Student Union before December 10 if you would like to join us. Seats are limited, so early sign-up is recommended.\n\nThe Student Union"
+      }
     ]
   }
 };

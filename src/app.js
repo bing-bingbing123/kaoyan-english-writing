@@ -246,9 +246,10 @@
 
     var lastP = null;
     var hints = (window.FILL_HINT && window.FILL_HINT[key]) || {};
+    var names = b.secNames || {};
     b.lines.forEach(function (l) {
       if (l.p !== lastP) {
-        if (l.p >= 1) html += '<div class="bl-sec">第 ' + l.p + " 段</div>";
+        if (l.p >= 1) html += '<div class="bl-sec">' + esc(names[l.p] || ("第 " + l.p + " 段")) + "</div>";
         lastP = l.p;
       }
       var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
@@ -270,11 +271,14 @@
       fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
     });
     var w5 = fixed + blanks * 5, w6 = fixed + blanks * 6, w7 = fixed + blanks * 7;
-    var budget = "字数预算：固定 <b>" + fixed + "</b> 词 + <b>" + blanks + "</b> 个空 → 每空 5 词 <b>" +
-      w5 + "</b>，6 词 <b>" + w6 + "</b>，7 词 <b>" + w7 + "</b>";
-    if (w6 < 160) budget += "　·　<b>每空要写到 6 词以上才够 160</b>";
-    else if (w5 > 200) budget += "　·　每空写 5 词就顶上限，别再补";
-    else budget += "　·　每空 5–6 词最稳";
+    var isBig = /^big|^chart/.test(key);
+    var lo = isBig ? 160 : 90, hi = isBig ? 200 : 120;
+    var minW = Math.max(1, Math.ceil((lo - fixed) / blanks));
+    var maxW = Math.max(minW, Math.floor((hi - fixed) / blanks));
+    var budget = "字数预算：固定 <b>" + fixed + "</b> 词 + <b>" + blanks + "</b> 个空 → 每空 <b>" +
+      minW + "–" + maxW + "</b> 词，全文 <b>" + (fixed + blanks * minW) + "–" + (fixed + blanks * maxW) + "</b> 词";
+    budget += isBig ? "（要求 160–200）" : "（要求约 100，别超过 120）";
+    if (!isBig) budget += "　·　三个要点各写 10–12 词就够";
     html += '<div class="bl-budget">' + budget + "</div>";
 
     if (b.samples && b.samples.length) {
