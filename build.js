@@ -24,8 +24,8 @@ const HEAD = `<!doctype html>
 <meta name="format-detection" content="telephone=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#f2efe7" />
-<meta name="description" content="2027 考研英语一作文 · 万能骨架 + 13 套主题词块 + 拼装器 + 近十年真题套用示范（图画 / 图表 / 图文 / 书信 / 通知）" />
-<title>考研英语一 · 作文骨架与拼装器</title>
+<meta name="description" content="2027 考研英语一作文 · 6 套模板（稳妥 / 基础 / 进阶 / 图表 / 书信 / 通知）+ 近十年真题套用 + 2027 预测套用，逐句标注填什么词性与易错点" />
+<title>考研英语一 · 作文模板与套用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3121b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E文%3C/text%3E%3C/svg%3E" />
 <style>
 `;
