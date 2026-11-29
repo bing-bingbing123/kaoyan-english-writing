@@ -365,8 +365,8 @@ window.BLANK = {
         no: 8, p: 2, func: "举例", s: "强调句 It is…that", must: true,
         en: "It is ______ that best illustrates this point.",
         zh: "最能说明这一点的正是 ______。",
-        fill: "名词短语：一个人、一件事或一段经历",
-        warn: "that 后面直接跟 best，不能再加主语；强调人也可以用 who，但用 that 最保险。"
+        fill: "带修饰的名词短语：谁的＋多久的＋什么样的",
+        warn: "只写 my roommate 等于没举例：4 个词、零信息，老师一眼看出是套的。至少要写成 my roommate's three-year running plan 这种带细节的名词短语。"
       },
       {
         no: 9, p: 2, func: "反面", must: false,
@@ -400,11 +400,11 @@ window.BLANK = {
     samples: [
       {
         tag: "正面题材 · 坚持",
-        en: "Drawn in a simple but revealing way, the picture shows a young man climbing a steep mountain alone. To be concrete, he is moving upward step by step, and sweat is running down his face. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, persistence is what ultimately decides whether we can reach the goal we have set for ourselves. For another, the fast pace of modern life makes it increasingly difficult for people to stay with one thing long enough to see any result. It is the story of my roommate that best illustrates this point.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
+        en: "Drawn in a simple but revealing way, the picture shows a young man climbing a steep mountain alone. To be concrete, he is moving upward step by step, and sweat is running down his face. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, persistence is what ultimately decides whether we can reach the goal we have set for ourselves. For another, the fast pace of modern life makes it increasingly difficult for people to stay with one thing long enough to see any result. It is my roommate's three-year running plan that best illustrates this point.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
       },
       {
         tag: "负面题材 · 手机",
-        en: "Drawn in a simple but revealing way, the picture shows a family sitting around a dinner table and looking at their phones. To be concrete, nobody looks up or says a word to the others. Obviously, what the drawer intends to convey is the importance of the proper use of technology.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, self-control is what ultimately decides whether we can keep the people we love close to us. For another, endless entertainment on our phones makes it increasingly difficult for people to put them down at the dinner table. It is a scene from my own family that best illustrates this point.\n\nIn my view, the proper use of technology is something we can no longer afford to ignore. Therefore, it is advisable for us to set a fixed time every day to put our phones away. Only in this way can we let technology serve us instead of controlling us."
+        en: "Drawn in a simple but revealing way, the picture shows a family sitting around a dinner table and looking at their phones. To be concrete, nobody looks up or says a word to the others. Obviously, what the drawer intends to convey is the importance of the proper use of technology.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, self-control is what ultimately decides whether we can keep the people we love close to us. For another, endless entertainment on our phones makes it increasingly difficult for people to put them down at the dinner table. It is what happens at my own dinner table every night that best illustrates this point.\n\nIn my view, the proper use of technology is something we can no longer afford to ignore. Therefore, it is advisable for us to set a fixed time every day to put our phones away. Only in this way can we let technology serve us instead of controlling us."
       }
     ]
   },
