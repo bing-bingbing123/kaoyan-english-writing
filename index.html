@@ -527,6 +527,7 @@ tr.linkable:hover td.name{background:var(--red-soft)}
 .bl-budget{font-size:12px;line-height:1.8;color:var(--muted);background:var(--surface-2);
   border-left:2px solid var(--red);padding:7px 11px;margin:0 0 16px}
 .bl-budget b{color:var(--ink);font-weight:700}
+.bl-fill{font-size:10.5px;color:var(--red);margin-top:3px;opacity:.85}
 
 /* 打印 */
 @media print{
@@ -1176,7 +1177,7 @@ window.BLANK = {
       },
       {
         no: 9, p: 2, func: "反面", s: "条件状语＋时间状语",
-        en: "If we fail to realize this, we may ______ sooner or later.",
+        en: "If we fail to realize this, we may sooner or later ______.",
         zh: "如果我们意识不到这一点，早晚可能会 ______。", must: false
       },
       {
@@ -1224,6 +1225,33 @@ window.BLANK = {
   }
 };
 
+/* 填空版每个空填什么词性——填错词性，句法再高级也变成扣分 */
+window.FILL_HINT = {
+  big2: {
+    1: "一句话：谁在做什么",
+    2: "空1 一句话；空2「名词 + doing/done」",
+    3: "图上那句中文的英文意译（不要引号）",
+    4: "名词短语：主题词",
+    6: "空1 名词短语；空2 动词原形短语",
+    7: "空1 完整从句（有主语有谓语）；空2 动词原形短语",
+    8: "名词短语：一个人或一件事",
+    9: "动词原形短语",
+    10: "空1 名词短语；空2 完整从句",
+    11: "过去式动词短语（或 should + 原形）",
+    12: "动词原形短语"
+  },
+  big: {
+    1: "一句话：谁在做什么",
+    2: "一句话：细节动作",
+    4: "名词短语：主题词",
+    6: "空1 名词短语；空2 名词短语",
+    7: "空1 名词短语；空2 动词原形短语",
+    8: "完整从句",
+    11: "动词原形短语"
+  }
+};
+
+/* ---------------- 图表数据默认值（2026 英语一真题） ---------------- */
 window.CHART_DEFAULT = {
   chartIntro: "a survey on people's attitudes towards care robots for the elderly",
   data1: "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",
@@ -1667,6 +1695,7 @@ window.BANK = [
     if (b.note) html += '<p class="bl-note">' + esc(b.note) + "</p>";
 
     var lastP = null;
+    var hints = (window.FILL_HINT && window.FILL_HINT[key]) || {};
     b.lines.forEach(function (l) {
       if (l.p !== lastP) {
         if (l.p >= 1) html += '<div class="bl-sec">第 ' + l.p + " 段</div>";
@@ -1677,7 +1706,9 @@ window.BANK = [
         '<span class="bl-func">' + esc(l.func) + "</span>" +
         '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
         (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
-        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div></div></div>";
+        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
+        (hints[l.no] ? '<div class="bl-fill">填：' + esc(hints[l.no]) + "</div>" : "") +
+        "</div></div>";
     });
     // 字数预算：只按必填句算
     var fixed = 0, blanks = 0;

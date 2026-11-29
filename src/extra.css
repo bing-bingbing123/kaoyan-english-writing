@@ -147,6 +147,7 @@
 .bl-budget{font-size:12px;line-height:1.8;color:var(--muted);background:var(--surface-2);
   border-left:2px solid var(--red);padding:7px 11px;margin:0 0 16px}
 .bl-budget b{color:var(--ink);font-weight:700}
+.bl-fill{font-size:10.5px;color:var(--red);margin-top:3px;opacity:.85}
 
 /* 打印 */
 @media print{

@@ -245,6 +245,7 @@
     if (b.note) html += '<p class="bl-note">' + esc(b.note) + "</p>";
 
     var lastP = null;
+    var hints = (window.FILL_HINT && window.FILL_HINT[key]) || {};
     b.lines.forEach(function (l) {
       if (l.p !== lastP) {
         if (l.p >= 1) html += '<div class="bl-sec">第 ' + l.p + " 段</div>";
@@ -255,7 +256,9 @@
         '<span class="bl-func">' + esc(l.func) + "</span>" +
         '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
         (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
-        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div></div></div>";
+        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
+        (hints[l.no] ? '<div class="bl-fill">填：' + esc(hints[l.no]) + "</div>" : "") +
+        "</div></div>";
     });
     // 字数预算：只按必填句算
     var fixed = 0, blanks = 0;
