@@ -9,10 +9,10 @@ const read = (n) => {
   return fs.readFileSync(p, 'utf8');
 };
 
-const legacyCss = read('legacy.css');
-const extraCss = read('extra.css');
+const css = read('ui.css');
 const body = read('body.html');
 const data = read('data.js');
+const essays = read('essays.js');
 const predict = read('predict.js');
 const app = read('app.js');
 
@@ -32,13 +32,13 @@ const HEAD = `<!doctype html>
 
 const out =
   HEAD +
-  legacyCss +
-  '\n</style>\n<style>\n' +
-  extraCss +
+  css +
   '\n</style>\n</head>\n' +
   body +
   '\n<script>\n' +
   data +
+  '\n</script>\n<script>\n' +
+  essays +
   '\n</script>\n<script>\n' +
   predict +
   '\n</script>\n<script>\n' +

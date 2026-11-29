@@ -1,185 +1,131 @@
 <body>
 
-<header class="appbar" id="appbar">
-  <div class="appbar-in">
-    <div class="brand">
-      <div class="seal">文</div>
-      <div class="brand-txt">
-        <span class="brand-title">英语一作文 · 模板与套用</span>
-        <span class="brand-sub">2027 · 模板 / 真题 / 预测</span>
-      </div>
-    </div>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">文</div>
+    <span class="logo-t">英语一作文 · 模板与套用</span>
     <nav class="nav" id="nav">
-      <button class="nav-btn on" data-view="tpl">模板</button>
-      <button class="nav-btn" data-view="past">近十年真题套用</button>
-      <button class="nav-btn" data-view="predict">预测套用</button>
+      <button class="on" data-v="tpl">模板</button>
+      <button data-v="past">近五年真题</button>
+      <button data-v="pred">预测</button>
     </nav>
   </div>
 </header>
 
 <main>
 
-<!-- ============ 一、模板 ============ -->
-<section class="view on" id="view-tpl">
-
-  <div class="hero">
-    <div class="hero-in">
-      <div>
-        <span class="eyebrow">2027 考研英语一 · 大作文 20 分 + 小作文 10 分</span>
-        <h1>作文模板<span class="thin">背这一套，够用</span></h1>
-        <p class="hero-desc">
-          大作文 4 套（稳妥 / 基础 / 进阶 / 图表）、小作文 2 套（书信 / 通知）。
-          每句都标了<b>填什么词性</b>和<b>最容易错在哪</b>，下面挂着按真题填好的范文。
-          <b>稳妥版</b>是推荐路线：只换 3 句，0 风险。
-        </p>
-        <div class="stats">
-          <div class="stat"><div class="n">6<i>套</i></div><div class="l">模板</div></div>
-          <div class="stat"><div class="n">10<i>年</i></div><div class="l">真题套用</div></div>
-          <div class="stat"><div class="n">6<i>个</i></div><div class="l">预测方向</div></div>
-          <div class="stat"><div class="n">27<i>篇</i></div><div class="l">填好的范文</div></div>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="ring2"></div>
-        <div class="big">文</div>
-        <div class="cap">TEMPLATE</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <div class="toolbar-in">
-      <span class="tb-label">选模板</span>
-      <div class="seg" id="blankSeg">
-        <button data-blank="big3" class="on">大作文 · 稳妥</button>
-        <button data-blank="big">大作文 · 基础</button>
-        <button data-blank="big2">大作文 · 进阶</button>
-        <button data-blank="chart">图表</button>
-        <button data-blank="letter">书信</button>
-        <button data-blank="notice">通知</button>
-      </div>
-      <div class="grow"></div>
-      <button class="btn" id="printBlank">打印</button>
-      <button class="btn primary" id="copyBlank">复制纯英文</button>
-    </div>
-  </div>
-
+<!-- ================= 模板 ================= -->
+<section class="view on" id="v-tpl">
   <div class="wrap">
-    <div id="blankRoot" style="padding-top:18px"></div>
+    <div class="head">
+      <h1>作文模板</h1>
+      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线；进阶版 13 种结构，写对了更高，写错了更低。</p>
+    </div>
 
-    <details class="fold" open>
-      <summary>衔接词轮换表 <span class="fold-hint">同一个位置换着说，降低雷同</span></summary>
-      <div class="tbl-wrap" style="margin:14px 0 4px">
-        <table>
-          <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
-          <tbody>
-            <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
-            <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
-            <tr><td>让步</td><td>5</td><td>This is by no means a rare scene…</td><td>Such scenes are far from rare…</td></tr>
-            <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
-            <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
-            <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
-            <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
-            <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
-          </tbody>
-        </table>
+    <div class="tabs" id="tplTabs">
+      <button data-t="big3" class="on">大作文 · 稳妥</button>
+      <button data-t="big">大作文 · 基础</button>
+      <button data-t="big2">大作文 · 进阶</button>
+      <button data-t="chart">图表</button>
+      <button data-t="letter">书信</button>
+      <button data-t="notice">通知</button>
+      <span class="sp"></span>
+      <button class="act" id="printBtn">打印</button>
+      <button class="act" id="copyBtn">复制纯英文</button>
+    </div>
+
+    <div id="tplRoot"></div>
+
+    <details class="fold">
+      <summary>衔接词轮换表 <span class="hint">同一位置换着说，降低雷同</span></summary>
+      <table class="map" style="margin-top:14px">
+        <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
+        <tbody>
+          <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
+          <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
+          <tr><td>承接</td><td>5</td><td>This is by no means a rare scene…</td><td>Such scenes are far from rare…</td></tr>
+          <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
+          <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
+          <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
+          <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
+          <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="fold">
+      <summary>六套骨架 <span class="hint">逐句中英对照，看每句为什么这么写</span></summary>
+      <div id="skRoot" style="padding-top:14px"></div>
+    </details>
+
+    <details class="fold">
+      <summary>功能句库 <span class="hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
+      <div id="bkRoot" style="padding-top:10px"></div>
+    </details>
+
+    <details class="fold">
+      <summary>默写自测 <span class="hint">抽一篇，凭记忆写完再对照</span></summary>
+      <div class="drill">
+        <div class="dq" id="dq">正在抽题…</div>
+        <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
+        <div class="tabs" style="border-bottom:0;padding:14px 0 0">
+          <button class="act" id="dNew">换一篇</button>
+          <button class="act" id="dShow" style="background:#1a1a1a;color:#f6f2e9;border-color:#1a1a1a">对照原文</button>
+          <span class="sp"></span>
+          <div class="rate" id="dRate" hidden>
+            <button class="ok" data-lv="背下来了">背下来了</button>
+            <button class="mid" data-lv="模糊">模糊</button>
+            <button class="no" data-lv="忘了">忘了</button>
+          </div>
+        </div>
+        <div class="da" id="dAns"><span class="lb">参考成文</span><div id="dAnsBody"></div></div>
+        <div style="display:flex;align-items:center;margin-top:26px">
+          <span style="font-size:11px;letter-spacing:.14em;color:var(--faint)">复习清单</span>
+          <button class="btn" id="wrongClear" style="margin-left:auto">清空</button>
+        </div>
+        <div class="wl" id="wrongRoot"></div>
       </div>
     </details>
 
-    <details class="fold">
-      <summary>六套骨架 · 逐句中英对照 <span class="fold-hint">想知道每句为什么这么写，看这里</span></summary>
-      <div id="skelRoot" style="padding:10px 0"></div>
-    </details>
-
-    <details class="fold">
-      <summary>功能句库 <span class="fold-hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
-      <div id="bankRoot" style="padding:10px 0"></div>
-    </details>
-
-    <details class="fold">
-      <summary>默写自测 <span class="fold-hint">抽一个主题，凭记忆默写，再对照原文</span></summary>
-      <div class="drill-wrap">
-        <div class="drill-box">
-          <div class="drill-q" id="drillQ">正在抽题…</div>
-          <textarea class="drill-ta" id="drillTa" placeholder="在这里默写英文全文。先写骨架，再往里填主题词。"></textarea>
-          <div class="drill-acts">
-            <button class="btn" id="drillNew">换一题</button>
-            <button class="btn primary" id="drillShow">对照原文</button>
-            <div class="grow"></div>
-            <div class="rate" id="drillRate" hidden>
-              <button class="ok" data-lv="背下来了">背下来了</button>
-              <button class="mid" data-lv="模糊">模糊</button>
-              <button class="no" data-lv="忘了">忘了</button>
-            </div>
-          </div>
-          <div class="drill-ans" id="drillAns">
-            <span class="lbl">参考成文</span>
-            <div id="drillAnsBody"></div>
-          </div>
-        </div>
-        <div class="q-head" style="margin-top:22px">
-          <span class="q-idx">REVIEW</span>
-          <span class="tb-label">评「模糊」「忘了」的主题会攒在这里</span>
-          <div class="grow" style="flex:1"></div>
-          <button class="btn red" id="wrongClear">清空</button>
-        </div>
-        <div class="wrong-list" id="wrongRoot"></div>
-      </div>
-    </details>
-
-    <div style="height:60px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ============ 二、近十年真题套用 ============ -->
-<section class="view" id="view-past">
-  <div class="wrap" style="padding-top:30px">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="sec-idx">真</span>
-      <span class="sec-title">近十年真题 · 逐篇套用示范</span>
-      <span class="sec-page">2017–2026 英语一</span>
+<!-- ================= 近五年真题 ================= -->
+<section class="view" id="v-past">
+  <div class="wrap">
+    <div class="head">
+      <h1>近五年真题 · 逐句拆解</h1>
+      <p>红字是骨架，黑字是当年填进去的内容。看清哪些是背的、哪些是临场写的，你就知道考场上该动哪里。</p>
     </div>
-    <p class="tbl-note" style="margin-top:12px">
-      每篇三样东西：<b>图画要点</b>、<b>套用对照表</b>（哪段用哪句、槽里填什么）、<b>套出来的成文</b>，另附一个自评分。
-      题目按公开回忆版整理，图画细节以真题原文为准。
-    </p>
-    <div style="padding:14px 0">
-      <div class="seg" id="pastSeg">
-        <button data-past="big" class="on">大作文 · 10 年</button>
-        <button data-past="small">小作文 · 书信与通知</button>
-      </div>
+    <div class="tabs" id="pastTabs">
+      <button data-p="big" class="on">大作文 · 2022–2026</button>
+      <button data-p="small">小作文 · 2024–2026</button>
     </div>
-    <div id="pastBig" style="padding-bottom:60px"></div>
-    <div id="pastSmall" hidden style="padding-bottom:60px"></div>
+    <div id="pastBig" style="padding-top:20px"></div>
+    <div id="pastSmall" hidden style="padding-top:20px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ============ 三、预测套用 ============ -->
-<section class="view" id="view-predict">
-  <div class="wrap" style="padding-top:30px">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="sec-idx">预</span>
-      <span class="sec-title">2027 预测方向 · 提前把模板装进去</span>
-      <span class="sec-page">6 个大作文 + 2 篇小作文</span>
+<!-- ================= 预测 ================= -->
+<section class="view" id="v-pred">
+  <div class="wrap">
+    <div class="head">
+      <h1>2027 预测方向</h1>
+      <p>不押原题，只押需要准备的方向。依据近三年三条线：科技与人文（2024 公园数量、2026 养老机器人）、代际关系（2025 父子）、传统文化的新表达（2023 龙舟）。</p>
     </div>
-    <p class="tbl-note" style="margin-top:12px">
-      不押原题，只押<b>需要准备的方向</b>。判断依据是近三年的三条线：科技与人文（2024 公园数量、2026 养老机器人）、
-      代际关系（2025 父子）、传统文化的新表达（2023 龙舟、2021 戏曲）。
-      每个方向都给了"图上会出现什么—用哪句—填什么"，考场上换图不换骨架。
-    </p>
-    <div style="padding:14px 0">
-      <div class="seg" id="predSeg">
-        <button data-pred="big" class="on">大作文 · 6 个方向</button>
-        <button data-pred="small">小作文 · 2 个方向</button>
-      </div>
+    <div class="tabs" id="predTabs">
+      <button data-p="big" class="on">大作文 · 6 个方向</button>
+      <button data-p="small">小作文 · 2 个方向</button>
     </div>
-    <div id="predBig" style="padding-bottom:60px"></div>
-    <div id="predSmall" hidden style="padding-bottom:60px"></div>
+    <div id="predBig" style="padding-top:20px"></div>
+    <div id="predSmall" hidden style="padding-top:20px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
 </main>
 
-<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
 

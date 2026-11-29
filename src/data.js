@@ -399,11 +399,11 @@ window.BLANK = {
     ],
     samples: [
       {
-        tag: "正面题材 · 坚持",
+        tag: "正面题材 · 坚持", seg: "s-pos",
         en: "Drawn in a simple but revealing way, the picture shows a young man climbing a steep mountain alone. To be concrete, he is moving upward step by step, and sweat is running down his face. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, persistence is what ultimately decides whether we can reach the goal we have set for ourselves. For another, the fast pace of modern life makes it increasingly difficult for people to stay with one thing long enough to see any result. It is my roommate's three-year running plan that best illustrates this point.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
       },
       {
-        tag: "负面题材 · 手机",
+        tag: "负面题材 · 手机", seg: "s-neg",
         en: "Drawn in a simple but revealing way, the picture shows a family sitting around a dinner table and looking at their phones. To be concrete, nobody looks up or says a word to the others. Obviously, what the drawer intends to convey is the importance of the proper use of technology.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, self-control is what ultimately decides whether we can keep the people we love close to us. For another, endless entertainment on our phones makes it increasingly difficult for people to put them down at the dinner table. It is what happens at my own dinner table every night that best illustrates this point.\n\nIn my view, the proper use of technology is something we can no longer afford to ignore. Therefore, it is advisable for us to set a fixed time every day to put our phones away. Only in this way can we let technology serve us instead of controlling us."
       }
     ]
@@ -549,11 +549,11 @@ window.BLANK = {
     ],
     samples: [
       {
-        tag: "2026 真题 · 手写信件",
+        tag: "2026 真题 · 手写信件", seg: "l2026",
         en: "Dear Paul,\n\nI am glad to receive your email, and I would like to tell you more about the hand-written letters of Chinese families.\n\nTo begin with, most of them were written between parents and children who lived far apart, so every line carries worry, advice and love. In addition, they show how people expressed feelings when a letter might take weeks to arrive. Besides, some of them are now on display in the city library until the end of this month.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
       },
       {
-        tag: "2024 真题 · 给建议",
+        tag: "2024 真题 · 给建议", seg: "l2024",
         en: "Dear Paul,\n\nI am glad to receive your email, and I would like to share a few suggestions on your oral report.\n\nTo begin with, choose an ancient scientist you are really curious about, because interest makes a report far more attractive. In addition, read both his life story and his major achievements, and focus on two or three of them. Besides, prepare a simple outline and practise it aloud twice before the class.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
       }
     ]

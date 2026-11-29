@@ -10,740 +10,349 @@
 <title>考研英语一 · 作文模板与套用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3121b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E文%3C/text%3E%3C/svg%3E" />
 <style>
-﻿<style>
-:root{
-  --ink:#14161a; --ink-2:#1d2026; --paper:#f2efe7; --surface:#fffdf8; --surface-2:#f8f5ec;
-  --red:#b3121b; --red-2:#d0231f; --red-soft:#f7e9e6;
-  --gold:#a8853c; --gold-soft:#f3ead6;
-  --green:#2f6b4f; --green-soft:#e8f0e9;
-  --muted:#6e675c; --faint:#9c9484; --line:#d9d3c5; --line-mid:#c5bda9; --line-hard:#14161a;
-  --serif:"Kaiti SC","KaiTi","楷体","STKaiti","AR PL UKai CN","Songti SC",serif;
-  --sans:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",system-ui,sans-serif;
-  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  --shadow:6px 6px 0 rgba(20,22,26,.06);
-  --shadow-hover:8px 10px 0 rgba(20,22,26,.08);
-  --maxw:1180px;
-  --accent:var(--red);
-}
-/* 各科目主色：只用于左侧色条、编号、小面积点缀 */
-[data-acc="mayuan"]{--accent:#b3121b}
-[data-acc="maozhongte"]{--accent:#9a4a1c}
-[data-acc="xinsixiang"]{--accent:#a8853c}
-[data-acc="shigang"]{--accent:#2f6b4f}
-[data-acc="sixiu"]{--accent:#6b4f7a}
-[data-acc="dangdai"]{--accent:#1f5d7a}
-[data-acc="zhang"]{--accent:#8a3b12}
+/* ============================================================
+   英语一作文站 · 样式 v2（全新，不再依赖政治站旧表）
+   设计目标：为「读英文句子」服务——大字号、宽行距、少噪音
+   ============================================================ */
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:118px}
-body{margin:0;background:
-  radial-gradient(900px 520px at 78% -8%, rgba(179,18,27,.045), transparent 62%),
-  radial-gradient(700px 460px at -6% 34%, rgba(47,107,79,.035), transparent 60%),
-  repeating-linear-gradient(0deg, rgba(20,22,26,.014) 0 1px, transparent 1px 26px),
-  var(--paper);
-  color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;-webkit-tap-highlight-color:transparent}
-::selection{background:var(--red);color:#fff}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#f6f2e9;color:#1a1a1a;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+::selection{background:#b3271f;color:#fff}
 a{color:inherit;text-decoration:none}
-em.k{font-style:normal;font-weight:700;color:var(--red);background:linear-gradient(180deg,transparent 70%,rgba(179,18,27,.14) 70%);padding:0 1px}
-em.k.blank{color:transparent;background:var(--red-soft);border-bottom:1px dashed var(--red);padding:0 4px;cursor:pointer;user-select:none}
-em.k.blank.on{color:var(--red);background:none;border-bottom:0;padding:0 1px}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
 
-/* ---------- app bar ---------- */
-.appbar{position:sticky;top:0;z-index:60;background:var(--ink);color:#f6f3ea;border-bottom:1px solid rgba(255,255,255,.12);transition:box-shadow .2s}
-.appbar.lift{box-shadow:0 4px 20px rgba(20,22,26,.28)}
-.appbar-in{max-width:var(--maxw);margin:0 auto;height:64px;padding:0 22px;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:11px;flex:none}
-.seal{width:34px;height:34px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:19px;font-weight:700;border-radius:2px;flex:none}
-.brand-txt{display:flex;flex-direction:column;gap:2px;line-height:1}
-.brand-title{font-size:15px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
-.brand-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(246,243,234,.45);white-space:nowrap}
-.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+:root{
+  --ink:#1a1a1a; --ink2:#3d3a35; --muted:#7a7368; --faint:#a8a094;
+  --paper:#f6f2e9; --card:#fffdf8; --line:#e2dbcb; --line2:#cfc6b2;
+  --red:#b3271f; --red-soft:#fbeeec;
+  --blue:#1f5d7a;
+  --serif:"Georgia","Cambria","Times New Roman",serif;
+  --maxw:1080px;
+}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:50;background:#1a1a1a;color:#f6f2e9}
+.top-in{max-width:var(--maxw);margin:0 auto;height:58px;padding:0 20px;display:flex;align-items:center;gap:18px}
+.logo{width:30px;height:30px;background:var(--red);color:#fff;display:grid;place-items:center;
+  font-family:var(--serif);font-size:17px;font-weight:700;flex:none}
+.logo-t{font-size:14.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav-btn{padding:8px 13px;font-size:13px;color:rgba(246,243,234,.62);border-radius:2px;white-space:nowrap;transition:.15s}
-.nav-btn:hover{color:#fff;background:rgba(255,255,255,.07)}
-.nav-btn.on{color:var(--ink);background:#f6f3ea;font-weight:700}
-.nav-badge{display:inline-block;min-width:16px;margin-left:5px;padding:0 4px;background:var(--red);color:#fff;font-family:var(--mono);font-size:10px;border-radius:9px;line-height:16px;text-align:center;vertical-align:1px}
+.nav button{padding:7px 14px;font-size:13px;color:rgba(246,242,233,.6);white-space:nowrap;transition:.15s}
+.nav button:hover{color:#fff}
+.nav button.on{color:#1a1a1a;background:#f6f2e9;font-weight:700}
 
-/* ---------- shell ---------- */
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* ---------- 容器 ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 .view{display:none}
 .view.on{display:block}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
-  radial-gradient(1200px 400px at 88% -20%, rgba(179,18,27,.06), transparent 60%),
-  var(--paper)}
-.hero-in{max-width:var(--maxw);margin:0 auto;padding:34px 22px 26px;display:grid;grid-template-columns:1fr 200px;gap:26px;align-items:end}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--red)}
-h1{margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.2;letter-spacing:.02em}
-h1 .thin{display:block;font-size:.38em;font-weight:400;letter-spacing:.16em;color:var(--muted);margin-top:10px;font-family:var(--mono)}
-.hero-desc{max-width:600px;margin:14px 0 0;font-size:13.5px;line-height:1.85;color:var(--muted)}
-.hero-desc b{color:var(--ink);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:22px 0 0;background:var(--line);border:1px solid var(--line);box-shadow:var(--shadow)}
-.stat{background:var(--surface);padding:11px 14px;position:relative;transition:background .18s}
-.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--red);opacity:0;transition:opacity .18s}
-.stat:hover{background:var(--surface-2)}
-.stat:hover::before{opacity:1}
-.stat .n{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1}
-.stat .n i{font-style:normal;font-size:11px;font-family:var(--mono);color:var(--faint);margin-left:3px}
-.stat .l{margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
-.hero-art{position:relative;justify-self:center;width:150px;height:150px;display:grid;place-items:center}
-.hero-art .ring{position:absolute;inset:0;border:1px solid var(--line-mid);border-radius:50%}
-.hero-art .ring2{position:absolute;inset:12px;border:1px dashed var(--line-mid);border-radius:50%}
-.hero-art .big{font-family:var(--serif);font-size:72px;color:var(--red);opacity:.85;line-height:1;transform:translateY(-2px)}
-.hero-art .cap{position:absolute;bottom:-2px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--faint)}
+/* ---------- 页头 ---------- */
+.head{padding:34px 0 22px;border-bottom:1px solid var(--line)}
+.head h1{font-family:var(--serif);font-size:32px;line-height:1.25;margin:0 0 8px;letter-spacing:.01em}
+.head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.85;max-width:640px}
 
-/* ---------- toolbar ---------- */
-.toolbar{position:sticky;top:64px;z-index:50;background:rgba(242,239,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
-.toolbar.lift{box-shadow:0 8px 20px rgba(20,22,26,.07)}
-.toolbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.seg{display:flex;border:1px solid var(--line-mid);background:var(--surface);border-radius:2px;overflow:hidden}
-.seg button{padding:7px 13px;font-size:12.5px;color:var(--muted);border-right:1px solid var(--line);transition:.15s}
-.seg button:last-child{border-right:0}
-.seg button:hover{color:var(--ink);background:var(--surface-2)}
-.seg button.on{background:var(--ink);color:#f6f3ea;font-weight:700}
-.tb-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint)}
-.grow{flex:1}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font-size:12.5px;border:1px solid var(--line-mid);background:var(--surface);border-radius:2px;transition:.15s;white-space:nowrap}
-.btn:hover{border-color:var(--ink);background:var(--surface-2)}
-.btn.primary{background:var(--ink);color:#f6f3ea;border-color:var(--ink)}
-.btn.primary:hover{background:var(--red);border-color:var(--red)}
-.btn.red{color:var(--red);border-color:rgba(179,18,27,.4)}
-.btn.red:hover{background:var(--red-soft);border-color:var(--red)}
-.bar{position:relative;width:150px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar > i{position:absolute;inset:0;width:0;background:var(--red);transition:width .3s}
-.bar-txt{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.filters{max-width:var(--maxw);margin:0 auto;padding:0 22px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;padding:5px 11px;font-size:12px;border:1px solid var(--line-mid);background:var(--surface);color:var(--muted);border-radius:2px;white-space:nowrap;transition:.15s}
-.filters button:hover{border-color:var(--ink);color:var(--ink)}
-.filters button.on{background:var(--ink);color:#f6f3ea;border-color:var(--ink);font-weight:700}
-.filters button i{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.6;margin-left:3px}
-.sec-src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-mid);padding:2px 7px;border-radius:2px;white-space:nowrap}
-span.slot{display:inline-block;padding:0 5px;margin:0 1px;color:var(--red);border-bottom:1px dashed var(--red);font-size:.9em;background:var(--red-soft)}
+/* ---------- 切换条 ---------- */
+.tabs{display:flex;gap:6px;padding:16px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:7px 14px;font-size:13px;color:var(--muted);
+  border:1px solid var(--line2);background:var(--card);border-radius:2px;transition:.15s;white-space:nowrap}
+.tabs button:hover{color:var(--ink);border-color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#f6f2e9;border-color:var(--ink);font-weight:700}
+.tabs .sp{flex:1;min-width:0}
+.tabs .act{padding:7px 14px;font-size:13px;border:1px solid var(--line2);background:transparent;border-radius:2px}
+.tabs .act:hover{border-color:var(--ink)}
 
-/* ---------- sections & cards ---------- */
-.sec{max-width:940px;margin:44px auto 0}
-.sec-head{display:flex;align-items:center;gap:13px;padding-bottom:11px;border-bottom:1px solid var(--line-hard);flex-wrap:wrap;position:relative}
-.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;background:var(--accent)}
-.sec-idx{font-family:var(--serif);font-size:34px;font-weight:700;line-height:.9;color:var(--accent);opacity:.9;min-width:30px}
-.sec-title{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.02em}
-.sec-src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-mid);padding:2px 7px;border-radius:2px;white-space:nowrap;background:var(--surface)}
-.sec-page{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint)}
-.cards{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+/* ---------- 模板区 ---------- */
+.tpl{padding:26px 0 10px}
+.tpl-t{font-family:var(--serif);font-size:23px;font-weight:700;margin:0 0 6px}
+.tpl-s{font-size:12px;color:var(--faint);letter-spacing:.06em;margin:0 0 16px;font-family:var(--serif)}
+.tpl-note{font-size:13px;line-height:1.9;color:var(--ink2);background:#fffdf8;border-left:3px solid var(--red);
+  padding:11px 15px;margin:0 0 22px}
+.budget{font-size:12.5px;color:var(--ink2);background:#eef2f4;border-left:3px solid var(--blue);
+  padding:9px 14px;margin:0 0 22px;line-height:1.8}
+.budget b{color:var(--ink)}
 
-.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;transition:border-color .2s, box-shadow .2s, transform .2s}
-.card:hover{border-color:var(--line-mid);box-shadow:var(--shadow-hover);transform:translateY(-1px)}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
-.card.done::before{background:var(--green);opacity:1}
-.card-h{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 0;cursor:pointer;user-select:none}
-.card-h:hover .card-ttl h3{color:var(--accent)}
-.card-caret{font-family:var(--mono);font-size:12px;color:var(--faint);transition:transform .18s;padding-top:4px}
-.card:not(.open) .card-caret{transform:rotate(-90deg)}
-.card-no{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--muted);line-height:1.15;min-width:32px}
-.card.done .card-no{color:var(--green)}
-.card-ttl{flex:1;min-width:0}
-.card-ttl h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.01em;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border:1px solid var(--line-mid);color:var(--muted);border-radius:2px;white-space:nowrap}
-.chip.trig{border-color:rgba(179,18,27,.35);color:var(--red);background:var(--red-soft)}
-.chip.year{border-color:rgba(168,133,60,.4);color:var(--gold);background:var(--gold-soft)}
-.chip.prin{border-color:rgba(47,107,79,.3);color:var(--green);background:var(--green-soft)}
-.chip.len{border-color:var(--line);color:var(--faint);background:transparent;font-size:10px;letter-spacing:.02em}
-.done-btn{font-size:11.5px;padding:5px 10px;border:1px solid var(--line-mid);color:var(--muted);border-radius:2px;white-space:nowrap;transition:.15s}
-.done-btn:hover{border-color:var(--green);color:var(--green)}
-.done-btn.on{background:var(--green);border-color:var(--green);color:#fff}
-.card-b{padding:12px 18px 4px}
-.card-b p{margin:0 0 12px;font-family:var(--serif);font-size:17px;line-height:1.95;text-align:justify;text-indent:2em;color:#22242a;letter-spacing:.01em}
-.card-b p:last-child{margin-bottom:6px}
-.card-f{display:flex;gap:12px;align-items:center;padding:0 18px 14px;flex-wrap:wrap}
-.tip{font-size:11.5px;color:var(--faint);line-height:1.7;flex:1;min-width:200px}
-.tip b{color:var(--muted);font-weight:700}
-.card-acts{display:flex;gap:6px;margin-left:auto}
-.mini{font-size:11px;padding:4px 9px;border:1px solid var(--line);color:var(--muted);border-radius:2px}
-.mini:hover{border-color:var(--ink);color:var(--ink)}
-.card:not(.open) .card-b{display:none}
-.mode-recite .card:not(.reveal) .card-b{display:none !important}
-.reveal-btn{display:none}
-.mode-recite .card:not(.reveal) .reveal-btn{display:inline-block}
-.card.flash{animation:flash 1.4s ease}
-@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(179,18,27,0)}30%{box-shadow:0 0 0 4px rgba(179,18,27,.18)}}
+.psec{font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:700;margin:30px 0 10px}
+.psec:first-of-type{margin-top:6px}
 
-/* ---------- table ---------- */
-.ks-subj{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:30px 0 0;font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.25}
-.ks-subj small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;font-weight:400;margin-top:3px}
-.ks-filterbar{position:sticky;top:64px;z-index:40;margin:14px 0 0;padding:8px 0;background:rgba(242,239,231,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
-.ks-filterbar.lift{box-shadow:0 8px 20px rgba(20,22,26,.07)}
-.ks-filterbar .filters{padding:0;gap:6px}
-.ks-filterbar .filters button{padding:5px 11px}
-.ks-group{margin:20px 0 0}
-.ks-group-h{display:flex;align-items:baseline;gap:9px;padding-bottom:7px;border-bottom:1px solid var(--line-mid);font-family:var(--serif);font-size:16px;font-weight:700;position:relative}
-.ks-group-h::after{content:"";position:absolute;left:0;bottom:-1px;width:38px;height:2px;background:var(--accent);opacity:.7}
-.ks-group-h .n{font-family:var(--mono);font-size:9.5px;color:var(--faint);font-weight:400;margin-left:auto}
-.ks-item{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--line-mid);margin-top:9px;padding:13px 16px;box-shadow:var(--shadow);transition:border-color .2s, box-shadow .2s}
-.ks-item:hover{border-left-color:var(--accent);box-shadow:var(--shadow-hover)}
-.ks-item h3{margin:0 0 7px;font-family:var(--serif);font-size:15.5px;font-weight:700}
-.ks-item p{margin:0 0 7px;font-family:var(--serif);font-size:15.5px;line-height:1.95;text-align:justify;color:#22242a}
-.ks-item p:last-child{margin-bottom:0}
-.ks-item b{color:var(--red);font-weight:700}
-.tbl-wrap{margin:22px 0 0;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
-thead th{background:var(--ink);color:#f6f3ea;font-weight:600;font-size:11.5px;letter-spacing:.1em;padding:11px 14px;text-align:left;font-family:var(--mono)}
-tbody td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.7}
-tbody tr:hover{background:var(--surface-2)}
-td.grp{font-family:var(--serif);font-weight:700;color:var(--red);width:66px}
-td.no{font-family:var(--serif);font-size:15px;width:52px;color:var(--muted)}
-td.name{font-weight:600}
-td.name .mono{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);margin-top:2px}
-td.years{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.02em}
-td.tipx{font-size:12px;color:var(--muted)}
-td.tipx .chip{font-size:10px}
-tr.linkable{cursor:pointer}
-tr.linkable:hover td.name{background:var(--red-soft)}
-.tbl-note{margin:12px 0 0;font-size:12px;color:var(--faint);line-height:1.8}
+.tl{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #eee7d8}
+.tl:last-child{border-bottom:0}
+.tl-no{font-family:var(--serif);font-size:13px;color:var(--faint);padding-top:4px;text-align:right}
+.tl-en{font-family:var(--serif);font-size:17.5px;line-height:1.9;color:var(--ink);letter-spacing:.01em}
+.tl-cn{font-size:12.5px;line-height:1.85;color:var(--muted);margin-top:5px}
+.tl-tip{font-size:12px;line-height:1.8;color:var(--red);margin-top:5px}
+.tl-warn{font-size:12px;line-height:1.8;color:#8a4a17;margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;padding:1px 6px;border-radius:2px;
+  margin-left:8px;vertical-align:2px;font-family:inherit;font-weight:400}
+.tag.st{background:var(--red-soft);color:var(--red);border:1px solid rgba(179,39,31,.25)}
+.tag.op{background:#f0ede4;color:var(--faint);border:1px solid var(--line2)}
 
-/* ---------- quiz ---------- */
-.quiz{margin:26px 0 0;display:grid;grid-template-columns:1fr;gap:16px}
-.q-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.q-idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
-.q-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 26px 22px}
-.q-title{font-family:var(--serif);font-size:23px;font-weight:700;margin:10px 0 0;line-height:1.5}
-.q-sub{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.8}
-.q-clue{margin:18px 0 0;padding:14px 16px;background:var(--surface-2);border-left:3px solid var(--red);font-size:13.5px;line-height:1.85}
-.q-clue b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--red);display:block;margin-bottom:6px}
-.quiz textarea{width:100%;min-height:120px;margin-top:16px;padding:14px;border:1px solid var(--line-mid);background:#fffef9;font-family:var(--serif);font-size:15px;line-height:1.9;resize:vertical;outline:none}
-.quiz textarea:focus{border-color:var(--ink)}
-.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.q-ans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-mid);display:none}
-.q-ans.on{display:block}
-.q-ans p{font-family:var(--serif);font-size:15px;line-height:2;text-indent:2em;margin:0 0 10px;text-align:justify}
-.rate{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
-.rate button{padding:8px 16px;border:1px solid var(--line-mid);font-size:12.5px;border-radius:2px;transition:.15s}
-.rate button:hover{border-color:var(--ink)}
-.rate .ok:hover{background:var(--green);color:#fff;border-color:var(--green)}
-.rate .mid:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.rate .no:hover{background:var(--red);color:#fff;border-color:var(--red)}
-.q-empty{padding:60px 20px;text-align:center;color:var(--faint);font-size:14px}
+/* 空 */
+.blk{display:inline-block;min-width:96px;height:1.02em;vertical-align:-2px;margin:0 4px;
+  border-bottom:2px solid var(--red);background:linear-gradient(180deg,transparent 78%,rgba(179,39,31,.09) 78%)}
 
-/* ---------- wrong list ---------- */
-.wrong-list{margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
-.wrong-item{display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-.wrong-item .w-no{font-family:var(--serif);font-size:20px;color:var(--red);font-weight:700;min-width:34px}
-.wrong-item .w-t{flex:1;min-width:0}
-.wrong-item .w-t h4{margin:0;font-family:var(--serif);font-size:15.5px}
-.wrong-item .w-t span{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
-.wrong-item .w-lv{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:2px}
-.w-lv.mid{background:var(--gold-soft);color:var(--gold)}
-.w-lv.no{background:var(--red-soft);color:var(--red)}
-
-/* ---------- footer ---------- */
-.footer{margin:64px 0 0;border-top:1px solid var(--line);background:var(--ink);color:rgba(246,243,234,.62)}
-.footer-in{max-width:var(--maxw);margin:0 auto;padding:30px 22px 34px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
-.f-seal{width:38px;height:38px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;flex:none}
-.f-txt{flex:1;min-width:260px;font-size:12px;line-height:1.9}
-.f-txt b{color:#f6f3ea;font-weight:600}
-.f-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:rgba(246,243,234,.38);text-align:right;line-height:1.9}
-
-/* ---------- 阅读进度 ---------- */
-.readbar{position:fixed;top:64px;left:0;height:2px;width:0;background:var(--red);z-index:80;transition:width .12s linear;pointer-events:none}
-
-/* ---------- 回到顶部 ---------- */
-.to-top{position:fixed;right:18px;bottom:26px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#f6f3ea;display:none;place-items:center;font-size:17px;z-index:65;box-shadow:0 8px 22px rgba(20,22,26,.22);transition:opacity .2s,transform .2s}
-.to-top.on{display:grid}
-.to-top:active{transform:scale(.94)}
-
-/* ---------- 平板 ---------- */
-@media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;padding:26px 18px 22px}
-  .hero-art{display:none}
-  .wrap,.toolbar-in{padding-left:16px;padding-right:16px}
-  .filters{padding-left:16px;padding-right:16px}
-}
-
-/* ---------- 手机 ---------- */
-@media (max-width:720px){
-  body{padding-bottom:0;-webkit-text-size-adjust:100%}
-  .readbar{top:0}
-  button{touch-action:manipulation}
-
-  /* 顶栏不再悬浮，导航回到页面顶部 */
-  .appbar{position:static}
-  .appbar-in{height:auto;flex-wrap:wrap;padding:9px 12px 0;gap:8px}
-  .brand{gap:9px;padding-bottom:9px}
-  .seal{width:28px;height:28px;font-size:16px;border-radius:2px}
-  .brand-title{font-size:14px}
-  .brand-sub{display:none}
-  .nav{order:2;flex-basis:100%;margin:0;display:flex;gap:0;overflow:visible;border-top:1px solid rgba(255,255,255,.1)}
-  .nav-btn{flex:1;padding:10px 0;font-size:12.5px;text-align:center;border-radius:0;
-           color:rgba(246,243,234,.6);background:none;min-height:42px}
-  .nav-btn:hover{background:rgba(255,255,255,.06)}
-  .nav-btn.on{background:var(--red);color:#fff;font-weight:700}
-  .nav-btn.on::after{content:none}
-  .nav-badge{margin-left:4px}
-
-  /* 工具条 */
-  .toolbar{top:0}
-  .toolbar-in{padding:8px 14px 6px;gap:8px}
-  .tb-label{display:none}
-  .seg button{padding:7px 11px;font-size:12px}
-  .bar{display:none}
-  .bar-txt{font-size:10px;color:var(--muted)}
-  .btn{padding:7px 11px;font-size:12px}
-  #expandAll{display:none}
-  .filters{padding:0 14px 8px;gap:5px}
-  .filters button{padding:6px 10px;font-size:11px}
-
-  /* 首屏 */
-  .hero-in{padding:20px 14px 16px}
-  .eyebrow{font-size:9.5px;letter-spacing:.12em}
-  h1{margin-top:10px;font-size:26px;line-height:1.25}
-  h1 .thin{font-size:.4em;margin-top:8px;letter-spacing:.1em}
-  .hero-desc{margin-top:10px;font-size:12.5px;line-height:1.8}
-  .stats{margin-top:14px;grid-template-columns:repeat(2,1fr)}
-  .stat{padding:9px 11px}
-  .stat .n{font-size:19px}
-  .stat .l{font-size:9px;letter-spacing:.08em}
-
-  /* 章节 */
-  .sec{margin-top:26px}
-  .sec-head{gap:8px;padding-bottom:8px}
-  .sec-idx{font-size:22px}
-  .sec-title{font-size:16.5px}
-  .sec-src{font-size:9px;padding:2px 6px}
-  .sec-page{display:none}
-  .cards{margin-top:10px;gap:10px}
-
-  /* 卡片 */
-  .card-h{padding:13px 13px 0;gap:8px;flex-wrap:nowrap;align-items:flex-start}
-  .card-no{font-size:17px;min-width:24px;padding-top:1px}
-  .card-ttl h3{font-size:16px;line-height:1.42}
-  .chips{gap:4px;margin-top:6px}
-  .chip{font-size:9.5px;padding:2px 6px}
-  .done-btn{font-size:10px;padding:5px 8px;min-height:28px;flex:none}
-  .card-caret{font-size:11px;padding-top:3px}
-  .card-b{padding:10px 13px 2px}
-  .card-b p{font-size:16.5px;line-height:1.92;text-indent:2em;margin-bottom:10px}
-  .card-f{padding:0 13px 12px;gap:8px}
-  .tip{font-size:10.5px;min-width:0;line-height:1.65}
-  .card-acts{margin-left:0;width:100%;justify-content:flex-end}
-  .mini{font-size:10.5px;padding:6px 11px;min-height:30px}
-
-  /* 原理表 */
-  .tbl-wrap{-webkit-overflow-scrolling:touch}
-  table{font-size:12px;min-width:620px}
-
-  /* 选择题考点 */
-  .ks-filterbar{top:0;margin-top:10px}
-  .ks-subj{font-size:17px;margin-top:22px}
-  .ks-group{margin-top:16px}
-  .ks-group-h{font-size:14.5px}
-  .ks-item{padding:11px 13px;margin-top:8px}
-  .ks-item h3{font-size:14.5px}
-  .ks-item p{font-size:15px;line-height:1.88}
-  thead th{padding:9px 10px;font-size:10px}
-  tbody td{padding:9px 10px}
-
-  /* 自测 */
-  .q-card{padding:16px 15px 14px}
-  .q-title{font-size:18px;line-height:1.45}
-  .q-sub{font-size:12px}
-  .q-clue{font-size:12.5px;padding:11px 13px;margin-top:14px}
-  .quiz textarea{font-size:16px;min-height:130px;padding:12px}
-  .q-actions{gap:7px}
-  .q-actions .btn{flex:1;justify-content:center;min-height:40px}
-  .rate button{flex:1;min-height:42px;font-size:13px}
-  .q-ans p{font-size:16px;line-height:1.85}
-
-  /* 错题本 */
-  .wrong-item{padding:12px 13px;gap:10px;flex-wrap:wrap}
-  .wrong-item .w-t{flex-basis:calc(100% - 60px)}
-  .wrong-item .btn{margin-left:auto;min-height:34px}
-
-  /* 页脚 */
-  .footer{margin-top:44px}
-  .footer-in{padding:22px 14px 26px;gap:14px}
-  .f-txt{font-size:11px;line-height:1.8}
-  .f-meta{text-align:left;font-size:10px}
-  .to-top{bottom:22px;right:14px;width:40px;height:40px;font-size:15px}
-}
-
-@media print{
-  .appbar,.toolbar,.footer,.nav,.card-acts,.done-btn,.rate,.q-actions{display:none !important}
-  body{background:#fff}
-  .card{box-shadow:none;break-inside:avoid}
-}
-
-</style>
-<style>
-/* ============================================================
-   英语作文站 · 增量样式（在马原站 legacy.css 之后加载）
-   只新增组件，不改动原有变量与组件，保证两站视觉一致
-   ============================================================ */
-
-/* 槽位填充高亮 */
-.fill{font-style:normal;font-weight:700;color:var(--red);
-  background:linear-gradient(180deg,transparent 68%,rgba(179,18,27,.13) 68%);padding:0 1px}
-.fill.u{color:#1f5d7a;background:linear-gradient(180deg,transparent 68%,rgba(31,93,122,.14) 68%)}
-.fill.q{color:var(--faint);font-weight:400;background:var(--surface-2);border-bottom:1px dashed var(--line-mid)}
-
-/* ---------- 拼装器 ---------- */
-.build-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;padding:22px 0 60px}
-@media(max-width:900px){.build-grid{grid-template-columns:1fr}}
-
-.paper{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 30px 30px}
-@media(max-width:640px){.paper{padding:18px 16px 22px}}
-.paper-h{display:flex;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.paper-h .ph-t{font-family:var(--serif);font-size:17px;font-weight:700}
-.paper-h .ph-s{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);margin-left:auto}
-
-.essay{font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink);letter-spacing:.01em}
-.essay p{margin:0 0 14px;text-indent:2em}
+/* ---------- 范文 / 成文 ---------- */
+.essay{font-family:var(--serif);font-size:17px;line-height:2;color:var(--ink);letter-spacing:.01em}
+.essay p{margin:0 0 16px;text-indent:0}
 .essay p:last-child{margin-bottom:0}
-.essay .center{text-align:center;text-indent:0;font-weight:700;letter-spacing:.2em;margin-bottom:18px}
-.essay .sign{text-indent:0;text-align:right;margin-top:18px;line-height:1.9}
-.essay .lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);text-indent:0;margin-bottom:2px}
-.essay .tr{text-indent:0;font-family:var(--sans);font-size:11.5px;line-height:1.85;color:var(--muted);
-  background:var(--surface-2);padding:7px 10px;border-left:2px solid var(--line-mid);margin:-8px 0 14px}
+.fr{color:var(--red)}
+.ct{color:var(--ink);font-weight:600;background:linear-gradient(180deg,transparent 72%,rgba(31,93,122,.12) 72%);padding:0 1px}
+.essay .greet{font-weight:700}
+.essay .sign{white-space:pre-line;margin-top:18px}
 
-.ctrl{position:sticky;top:112px;display:flex;flex-direction:column;gap:12px}
-@media(max-width:900px){.ctrl{position:static}}
-.ctrl-box{background:var(--surface);border:1px solid var(--line);padding:14px;box-shadow:var(--shadow)}
-.ctrl-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.ctrl-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.totop{position:fixed;right:18px;bottom:22px;width:40px;height:40px;border-radius:50%;
+  background:#1a1a1a;color:#f6f2e9;font-size:16px;display:none;place-items:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:40}
+.totop.on{display:grid}
 
-.field{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
-.field:last-child{margin-bottom:0}
-.field label{font-size:11px;color:var(--muted)}
-.field input,.field select,.field textarea{
-  font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--surface-2);
-  border:1px solid var(--line-mid);border-radius:2px;padding:6px 8px;width:100%;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--red);outline-offset:0;background:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 16px;
+  padding:9px 14px;background:#fffdf8;border:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .r{background:var(--red)}
+.legend .k{background:#cfe0e7}
 
-.wc{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-.wc b{font-family:var(--serif);font-size:20px;color:var(--ink);line-height:1}
-.wc.over b{color:var(--red)}
-.wc-note{font-size:10.5px;color:var(--faint);margin-top:6px;line-height:1.6}
+/* ---------- 卡片（真题 / 预测） ---------- */
+.card{background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.card.open{box-shadow:0 2px 14px rgba(26,26,26,.06)}
+.ch{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;flex-wrap:wrap}
+.ch:hover{background:#faf7ef}
+.cy{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;min-width:58px}
+.ch-t{font-size:13.5px;color:var(--ink2)}
+.badge{font-size:11px;padding:2px 8px;border-radius:2px;border:1px solid var(--line2);color:var(--muted)}
+.badge.sc{background:var(--red-soft);border-color:rgba(179,39,31,.25);color:var(--red);font-weight:700}
+.ch .car{margin-left:auto;color:var(--faint);font-size:12px;transition:.15s}
+.card.open .car{transform:rotate(90deg)}
+.cb{display:none;padding:18px;border-top:1px solid var(--line)}
+.card.open .cb{display:block}
+.cbrief{font-size:12.5px;line-height:1.9;color:var(--muted);padding-left:12px;border-left:2px solid var(--line2);margin:0 0 18px}
 
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.btn.full{width:100%;justify-content:center}
+table.map{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:12.5px}
+table.map th{text-align:left;font-size:10.5px;letter-spacing:.1em;color:var(--faint);font-weight:400;
+  padding:6px 8px;border-bottom:1px solid var(--line)}
+table.map td{padding:8px;border-bottom:1px solid #f0ebdd;vertical-align:top;line-height:1.7}
+table.map td:first-child{color:var(--red);white-space:nowrap;font-size:11.5px;font-weight:700}
+table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px}
 
-.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
-.switch input{width:14px;height:14px;accent-color:var(--red)}
+.foot{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.foot .wc{font-size:11.5px;color:var(--faint);letter-spacing:.05em}
+.btn{padding:6px 14px;font-size:12.5px;border:1px solid var(--line2);background:var(--card);border-radius:2px;transition:.15s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--ink);color:#f6f2e9;border-color:var(--ink)}
+.btn.p:hover{background:var(--red);border-color:var(--red)}
+
+/* ---------- 折叠 ---------- */
+.fold{border-top:1px solid var(--line);margin-top:10px}
+.fold>summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;align-items:baseline;gap:10px;
+  font-size:14px;font-weight:700;color:var(--ink)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"+";color:var(--red);font-size:15px;width:12px;display:inline-block}
+.fold[open]>summary::before{content:"−"}
+.fold .hint{font-weight:400;font-size:11.5px;color:var(--faint)}
 
 /* ---------- 骨架 ---------- */
-.sk-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:14px}
-.sk-h{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
-.sk-h:hover{background:var(--surface-2)}
-.sk-type{font-family:var(--serif);font-size:16px;font-weight:700}
-.sk-hint{font-size:11.5px;color:var(--faint)}
-.sk-count{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
-.sk-b{display:none;border-top:1px solid var(--line);padding:6px 18px 18px}
-.sk-card.open .sk-b{display:block}
+.sk{background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.sk-h{display:flex;gap:10px;align-items:center;padding:13px 16px;cursor:pointer}
+.sk-h:hover{background:#faf7ef}
+.sk-n{font-family:var(--serif);font-size:15px;font-weight:700}
+.sk-d{font-size:11.5px;color:var(--faint)}
+.sk-b{display:none;padding:4px 16px 16px;border-top:1px solid var(--line)}
+.sk.open .sk-b{display:block}
+.sk-l{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f2ecdd}
+.sk-l:last-child{border-bottom:0}
+.sk-i{font-size:10.5px;color:var(--faint);padding-top:5px;text-align:right}
+.sk-e{font-family:var(--serif);font-size:14.5px;line-height:1.8}
+.sk-z{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.75}
 
-.sk-para{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--red);margin:16px 0 8px}
-.sk-line{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.sk-line:last-child{border-bottom:0}
-.sk-no{font-family:var(--mono);font-size:10px;color:var(--faint);padding-top:3px}
-.sk-en{font-size:13.5px;line-height:1.75;color:var(--ink)}
-.sk-zh{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:3px}
-.sk-opt{display:inline-block;font-family:var(--mono);font-size:9px;color:var(--faint);border:1px solid var(--line);padding:0 4px;border-radius:2px;margin-left:6px;vertical-align:1px}
-
-/* ---------- 主题库 ---------- */
-.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:8px 0 60px}
-.theme-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column}
-.theme-card::before{content:"";display:block;height:2px;background:var(--red)}
-.tc-h{padding:13px 16px 10px;display:flex;align-items:baseline;gap:9px}
-.tc-tag{font-family:var(--serif);font-size:16px;font-weight:700}
-.tc-tone{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);border:1px solid var(--line);padding:0 5px;border-radius:2px}
-.tc-topic{padding:0 16px 12px;font-size:12px;color:var(--muted);font-style:italic}
-.tc-body{display:none;padding:0 16px 14px;border-top:1px dashed var(--line);margin-top:2px}
-.theme-card.open .tc-body{display:block}
-.tc-row{padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:1.7}
-.tc-row:last-of-type{border-bottom:0}
-.tc-row .k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--red);display:block;margin-bottom:2px}
-.tc-row .v{color:var(--ink)}
-.tc-row .z{color:var(--faint);font-size:11px;display:block;margin-top:2px}
-.tc-f{padding:0 16px 14px;display:flex;gap:8px}
-.tc-f .btn{flex:1;justify-content:center}
-
-/* ---------- 真题 ---------- */
-.past-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:14px}
-.past-h{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;flex-wrap:wrap}
-.past-h:hover{background:var(--surface-2)}
-.past-y{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;min-width:52px}
-.past-meta{display:flex;gap:6px;flex-wrap:wrap}
-.past-b{display:none;border-top:1px solid var(--line);padding:16px 18px 20px}
-.past-card.open .past-b{display:block}
-.past-brief{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0 0 14px;padding-left:11px;border-left:2px solid var(--line-mid)}
-.past-map{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:12px}
-.past-map th{text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);font-weight:400;padding:6px 8px;border-bottom:1px solid var(--line)}
-.past-map td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.65}
-.past-map td:first-child{font-family:var(--mono);font-size:10px;color:var(--red);white-space:nowrap}
-.past-map td:nth-child(2){color:var(--muted);white-space:nowrap}
+/* ---------- 句子库 ---------- */
+.bk-l{padding:11px 0;border-bottom:1px solid #f2ecdd}
+.bk-l:last-child{border-bottom:0}
+.bk-k{display:inline-block;font-size:10.5px;color:var(--red);border:1px solid rgba(179,39,31,.25);
+  padding:0 6px;border-radius:2px;margin-bottom:5px}
+.bk-e{font-family:var(--serif);font-size:14.5px;line-height:1.75}
+.bk-z{font-size:11.5px;color:var(--muted);margin-top:2px}
 
 /* ---------- 默写 ---------- */
-.drill-wrap{padding:22px 0 60px;max-width:820px}
-.drill-box{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px 24px}
-.drill-q{font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--ink)}
-.drill-q .hint{color:var(--faint)}
-.drill-ta{width:100%;min-height:180px;margin-top:16px;font-family:var(--serif);font-size:14px;line-height:1.95;
-  border:1px solid var(--line-mid);background:var(--surface-2);padding:12px 14px;resize:vertical}
-.drill-ta:focus{outline:2px solid var(--red);outline-offset:0;background:#fff}
-.drill-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
-.drill-ans{display:none;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-mid)}
-.drill-ans.on{display:block}
-.drill-ans .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--red);margin-bottom:8px;display:block}
-.drill-ans p{font-family:var(--serif);font-size:14px;line-height:2;margin:0 0 10px;color:var(--ink)}
+.drill{padding:20px 0 60px}
+.dq{font-size:14px;line-height:1.9;color:var(--ink2);margin-bottom:14px}
+.dq b{color:var(--ink)}
+.dta{width:100%;min-height:170px;font-family:var(--serif);font-size:15px;line-height:1.95;
+  border:1px solid var(--line2);background:var(--card);padding:13px;resize:vertical}
+.dta:focus{outline:2px solid var(--red);outline-offset:0}
+.da{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.da.on{display:block}
+.da .lb{font-size:10.5px;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:10px}
+.rate{display:flex;gap:8px;margin-left:auto}
+.rate button{padding:5px 12px;font-size:12px;border:1px solid var(--line2);border-radius:2px}
+.rate .ok:hover{border-color:#2f6b4f;color:#2f6b4f}
+.rate .mid:hover{border-color:#8a6d1f;color:#8a6d1f}
+.rate .no:hover{border-color:var(--red);color:var(--red)}
+.wl{margin-top:14px}
+.wi{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);
+  border:1px solid var(--line);margin-bottom:8px;font-size:12.5px}
+.wi .lv{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:2px;background:#f6efe0;color:#8a6d1f}
+.wi .lv.no{background:var(--red-soft);color:var(--red)}
+.empty{color:var(--faint);font-size:13px;padding:24px 0;text-align:center}
 
-.wrong-empty{font-size:13px;color:var(--faint);padding:26px 0;text-align:center}
-
-/* 顶部小提示条 */
-.tipbar{background:var(--ink);color:#f6f3ea;font-size:12px;line-height:1.7;padding:9px 18px;display:flex;gap:8px;align-items:flex-start}
-.tipbar b{color:#f3ead6;font-weight:700;white-space:nowrap}
-.tipbar .x{margin-left:auto;cursor:pointer;color:rgba(246,243,234,.5);padding:0 4px}
-.tipbar .x:hover{color:#fff}
-
-/* ---------- 填空版裸模板 ---------- */
-.bl-sec{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--red);
-  margin:24px 0 4px;display:flex;align-items:center;gap:8px}
-.bl-sec::after{content:"";flex:1;height:1px;background:var(--line)}
-.bl-sec:first-child{margin-top:6px}
-.bl-row{display:grid;grid-template-columns:30px 56px minmax(0,1fr);gap:12px;padding:13px 0;
-  border-bottom:1px dashed var(--line);align-items:start}
-.bl-row:last-child{border-bottom:0}
-@media(max-width:640px){.bl-row{grid-template-columns:26px minmax(0,1fr)}.bl-func{display:none}}
-.bl-no{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:4px}
-.bl-func{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--red);
-  border:1px solid rgba(179,18,27,.3);padding:3px 0;text-align:center;border-radius:2px;margin-top:2px;background:var(--red-soft)}
-.bl-en{font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink)}
-.bl-zh{font-size:11.5px;line-height:1.8;color:var(--muted);margin-top:4px}
-.bl{display:inline-block;min-width:92px;border-bottom:1.5px solid var(--red);height:1.02em;
-  vertical-align:-2px;margin:0 3px}
-.bl-note{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 8px;padding-left:11px;border-left:2px solid var(--line-mid)}
-.sk-opt.st{color:var(--red);border-color:rgba(179,18,27,.35);background:var(--red-soft);margin-left:3px}
-.bl-budget{font-size:12px;line-height:1.8;color:var(--muted);background:var(--surface-2);
-  border-left:2px solid var(--red);padding:7px 11px;margin:0 0 16px}
-.bl-budget b{color:var(--ink);font-weight:700}
-.bl-fill{font-size:10.5px;color:var(--red);margin-top:3px;opacity:.85}
-.bl-warn{font-size:10.5px;color:#8a4a17;margin-top:2px;line-height:1.7;opacity:.9}
-
-/* 填好的范文卡 */
-.sm-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
-  padding:18px 22px 20px;margin-bottom:14px}
-.sm-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sm-wc{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
-
-/* 折叠区 */
-.fold{border-top:1px solid var(--line);padding:16px 0}
-.fold>summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:16px;font-weight:700;
-  display:flex;align-items:baseline;gap:10px;color:var(--ink)}
-.fold>summary::-webkit-details-marker{display:none}
-.fold>summary::before{content:"▸";color:var(--red);font-size:12px;transition:transform .15s;display:inline-block}
-.fold[open]>summary::before{content:"▾"}
-.fold-hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint);font-weight:400}
-
-/* 打印 */
+/* ---------- 打印 ---------- */
 @media print{
-  .appbar,.toolbar,.ctrl,.to-top,.readbar,.tipbar,.nav,.hero-art,.btn{display:none!important}
-  .build-grid{display:block;padding:0}
-  .paper{box-shadow:none;border:0;padding:0}
-  .essay{font-size:12pt;line-height:1.9}
+  .top,.tabs,.foot,.fold>summary,.btn{display:none!important}
   .view{display:none!important}
   .view.on{display:block!important}
-  .bl{border-bottom:1px solid #000;min-width:110px}
-  .bl-func{border-color:#000;color:#000;background:#fff}
-  .bl-sec{margin-top:18px}
+  body{background:#fff}
+  .card,.tpl-note,.legend{box-shadow:none}
+  .tl{break-inside:avoid}
+}
+
+@media(max-width:700px){
+  .head h1{font-size:25px}
+  .tl-en{font-size:16.5px}
+  .essay{font-size:16px;line-height:1.9}
+  .ch{padding:13px 14px}
+  .cb{padding:14px}
+  .wrap{padding:0 15px}
+  .top-in{padding:0 15px;gap:10px}
+  .logo-t{font-size:13px}
 }
 
 </style>
 </head>
 <body>
 
-<header class="appbar" id="appbar">
-  <div class="appbar-in">
-    <div class="brand">
-      <div class="seal">文</div>
-      <div class="brand-txt">
-        <span class="brand-title">英语一作文 · 模板与套用</span>
-        <span class="brand-sub">2027 · 模板 / 真题 / 预测</span>
-      </div>
-    </div>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">文</div>
+    <span class="logo-t">英语一作文 · 模板与套用</span>
     <nav class="nav" id="nav">
-      <button class="nav-btn on" data-view="tpl">模板</button>
-      <button class="nav-btn" data-view="past">近十年真题套用</button>
-      <button class="nav-btn" data-view="predict">预测套用</button>
+      <button class="on" data-v="tpl">模板</button>
+      <button data-v="past">近五年真题</button>
+      <button data-v="pred">预测</button>
     </nav>
   </div>
 </header>
 
 <main>
 
-<!-- ============ 一、模板 ============ -->
-<section class="view on" id="view-tpl">
-
-  <div class="hero">
-    <div class="hero-in">
-      <div>
-        <span class="eyebrow">2027 考研英语一 · 大作文 20 分 + 小作文 10 分</span>
-        <h1>作文模板<span class="thin">背这一套，够用</span></h1>
-        <p class="hero-desc">
-          大作文 4 套（稳妥 / 基础 / 进阶 / 图表）、小作文 2 套（书信 / 通知）。
-          每句都标了<b>填什么词性</b>和<b>最容易错在哪</b>，下面挂着按真题填好的范文。
-          <b>稳妥版</b>是推荐路线：只换 3 句，0 风险。
-        </p>
-        <div class="stats">
-          <div class="stat"><div class="n">6<i>套</i></div><div class="l">模板</div></div>
-          <div class="stat"><div class="n">10<i>年</i></div><div class="l">真题套用</div></div>
-          <div class="stat"><div class="n">6<i>个</i></div><div class="l">预测方向</div></div>
-          <div class="stat"><div class="n">27<i>篇</i></div><div class="l">填好的范文</div></div>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="ring2"></div>
-        <div class="big">文</div>
-        <div class="cap">TEMPLATE</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <div class="toolbar-in">
-      <span class="tb-label">选模板</span>
-      <div class="seg" id="blankSeg">
-        <button data-blank="big3" class="on">大作文 · 稳妥</button>
-        <button data-blank="big">大作文 · 基础</button>
-        <button data-blank="big2">大作文 · 进阶</button>
-        <button data-blank="chart">图表</button>
-        <button data-blank="letter">书信</button>
-        <button data-blank="notice">通知</button>
-      </div>
-      <div class="grow"></div>
-      <button class="btn" id="printBlank">打印</button>
-      <button class="btn primary" id="copyBlank">复制纯英文</button>
-    </div>
-  </div>
-
+<!-- ================= 模板 ================= -->
+<section class="view on" id="v-tpl">
   <div class="wrap">
-    <div id="blankRoot" style="padding-top:18px"></div>
+    <div class="head">
+      <h1>作文模板</h1>
+      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线；进阶版 13 种结构，写对了更高，写错了更低。</p>
+    </div>
 
-    <details class="fold" open>
-      <summary>衔接词轮换表 <span class="fold-hint">同一个位置换着说，降低雷同</span></summary>
-      <div class="tbl-wrap" style="margin:14px 0 4px">
-        <table>
-          <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
-          <tbody>
-            <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
-            <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
-            <tr><td>让步</td><td>5</td><td>This is by no means a rare scene…</td><td>Such scenes are far from rare…</td></tr>
-            <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
-            <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
-            <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
-            <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
-            <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
-          </tbody>
-        </table>
+    <div class="tabs" id="tplTabs">
+      <button data-t="big3" class="on">大作文 · 稳妥</button>
+      <button data-t="big">大作文 · 基础</button>
+      <button data-t="big2">大作文 · 进阶</button>
+      <button data-t="chart">图表</button>
+      <button data-t="letter">书信</button>
+      <button data-t="notice">通知</button>
+      <span class="sp"></span>
+      <button class="act" id="printBtn">打印</button>
+      <button class="act" id="copyBtn">复制纯英文</button>
+    </div>
+
+    <div id="tplRoot"></div>
+
+    <details class="fold">
+      <summary>衔接词轮换表 <span class="hint">同一位置换着说，降低雷同</span></summary>
+      <table class="map" style="margin-top:14px">
+        <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
+        <tbody>
+          <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
+          <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
+          <tr><td>承接</td><td>5</td><td>This is by no means a rare scene…</td><td>Such scenes are far from rare…</td></tr>
+          <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
+          <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
+          <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
+          <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
+          <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="fold">
+      <summary>六套骨架 <span class="hint">逐句中英对照，看每句为什么这么写</span></summary>
+      <div id="skRoot" style="padding-top:14px"></div>
+    </details>
+
+    <details class="fold">
+      <summary>功能句库 <span class="hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
+      <div id="bkRoot" style="padding-top:10px"></div>
+    </details>
+
+    <details class="fold">
+      <summary>默写自测 <span class="hint">抽一篇，凭记忆写完再对照</span></summary>
+      <div class="drill">
+        <div class="dq" id="dq">正在抽题…</div>
+        <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
+        <div class="tabs" style="border-bottom:0;padding:14px 0 0">
+          <button class="act" id="dNew">换一篇</button>
+          <button class="act" id="dShow" style="background:#1a1a1a;color:#f6f2e9;border-color:#1a1a1a">对照原文</button>
+          <span class="sp"></span>
+          <div class="rate" id="dRate" hidden>
+            <button class="ok" data-lv="背下来了">背下来了</button>
+            <button class="mid" data-lv="模糊">模糊</button>
+            <button class="no" data-lv="忘了">忘了</button>
+          </div>
+        </div>
+        <div class="da" id="dAns"><span class="lb">参考成文</span><div id="dAnsBody"></div></div>
+        <div style="display:flex;align-items:center;margin-top:26px">
+          <span style="font-size:11px;letter-spacing:.14em;color:var(--faint)">复习清单</span>
+          <button class="btn" id="wrongClear" style="margin-left:auto">清空</button>
+        </div>
+        <div class="wl" id="wrongRoot"></div>
       </div>
     </details>
 
-    <details class="fold">
-      <summary>六套骨架 · 逐句中英对照 <span class="fold-hint">想知道每句为什么这么写，看这里</span></summary>
-      <div id="skelRoot" style="padding:10px 0"></div>
-    </details>
-
-    <details class="fold">
-      <summary>功能句库 <span class="fold-hint">图表数据句 / 开头 / 衔接 / 结尾</span></summary>
-      <div id="bankRoot" style="padding:10px 0"></div>
-    </details>
-
-    <details class="fold">
-      <summary>默写自测 <span class="fold-hint">抽一个主题，凭记忆默写，再对照原文</span></summary>
-      <div class="drill-wrap">
-        <div class="drill-box">
-          <div class="drill-q" id="drillQ">正在抽题…</div>
-          <textarea class="drill-ta" id="drillTa" placeholder="在这里默写英文全文。先写骨架，再往里填主题词。"></textarea>
-          <div class="drill-acts">
-            <button class="btn" id="drillNew">换一题</button>
-            <button class="btn primary" id="drillShow">对照原文</button>
-            <div class="grow"></div>
-            <div class="rate" id="drillRate" hidden>
-              <button class="ok" data-lv="背下来了">背下来了</button>
-              <button class="mid" data-lv="模糊">模糊</button>
-              <button class="no" data-lv="忘了">忘了</button>
-            </div>
-          </div>
-          <div class="drill-ans" id="drillAns">
-            <span class="lbl">参考成文</span>
-            <div id="drillAnsBody"></div>
-          </div>
-        </div>
-        <div class="q-head" style="margin-top:22px">
-          <span class="q-idx">REVIEW</span>
-          <span class="tb-label">评「模糊」「忘了」的主题会攒在这里</span>
-          <div class="grow" style="flex:1"></div>
-          <button class="btn red" id="wrongClear">清空</button>
-        </div>
-        <div class="wrong-list" id="wrongRoot"></div>
-      </div>
-    </details>
-
-    <div style="height:60px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ============ 二、近十年真题套用 ============ -->
-<section class="view" id="view-past">
-  <div class="wrap" style="padding-top:30px">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="sec-idx">真</span>
-      <span class="sec-title">近十年真题 · 逐篇套用示范</span>
-      <span class="sec-page">2017–2026 英语一</span>
+<!-- ================= 近五年真题 ================= -->
+<section class="view" id="v-past">
+  <div class="wrap">
+    <div class="head">
+      <h1>近五年真题 · 逐句拆解</h1>
+      <p>红字是骨架，黑字是当年填进去的内容。看清哪些是背的、哪些是临场写的，你就知道考场上该动哪里。</p>
     </div>
-    <p class="tbl-note" style="margin-top:12px">
-      每篇三样东西：<b>图画要点</b>、<b>套用对照表</b>（哪段用哪句、槽里填什么）、<b>套出来的成文</b>，另附一个自评分。
-      题目按公开回忆版整理，图画细节以真题原文为准。
-    </p>
-    <div style="padding:14px 0">
-      <div class="seg" id="pastSeg">
-        <button data-past="big" class="on">大作文 · 10 年</button>
-        <button data-past="small">小作文 · 书信与通知</button>
-      </div>
+    <div class="tabs" id="pastTabs">
+      <button data-p="big" class="on">大作文 · 2022–2026</button>
+      <button data-p="small">小作文 · 2024–2026</button>
     </div>
-    <div id="pastBig" style="padding-bottom:60px"></div>
-    <div id="pastSmall" hidden style="padding-bottom:60px"></div>
+    <div id="pastBig" style="padding-top:20px"></div>
+    <div id="pastSmall" hidden style="padding-top:20px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ============ 三、预测套用 ============ -->
-<section class="view" id="view-predict">
-  <div class="wrap" style="padding-top:30px">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="sec-idx">预</span>
-      <span class="sec-title">2027 预测方向 · 提前把模板装进去</span>
-      <span class="sec-page">6 个大作文 + 2 篇小作文</span>
+<!-- ================= 预测 ================= -->
+<section class="view" id="v-pred">
+  <div class="wrap">
+    <div class="head">
+      <h1>2027 预测方向</h1>
+      <p>不押原题，只押需要准备的方向。依据近三年三条线：科技与人文（2024 公园数量、2026 养老机器人）、代际关系（2025 父子）、传统文化的新表达（2023 龙舟）。</p>
     </div>
-    <p class="tbl-note" style="margin-top:12px">
-      不押原题，只押<b>需要准备的方向</b>。判断依据是近三年的三条线：科技与人文（2024 公园数量、2026 养老机器人）、
-      代际关系（2025 父子）、传统文化的新表达（2023 龙舟、2021 戏曲）。
-      每个方向都给了"图上会出现什么—用哪句—填什么"，考场上换图不换骨架。
-    </p>
-    <div style="padding:14px 0">
-      <div class="seg" id="predSeg">
-        <button data-pred="big" class="on">大作文 · 6 个方向</button>
-        <button data-pred="small">小作文 · 2 个方向</button>
-      </div>
+    <div class="tabs" id="predTabs">
+      <button data-p="big" class="on">大作文 · 6 个方向</button>
+      <button data-p="small">小作文 · 2 个方向</button>
     </div>
-    <div id="predBig" style="padding-bottom:60px"></div>
-    <div id="predSmall" hidden style="padding-bottom:60px"></div>
+    <div id="predBig" style="padding-top:20px"></div>
+    <div id="predSmall" hidden style="padding-top:20px"></div>
+    <div style="height:50px"></div>
   </div>
 </section>
 
 </main>
 
-<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
 
 
 <script>
@@ -1148,11 +757,11 @@ window.BLANK = {
     ],
     samples: [
       {
-        tag: "正面题材 · 坚持",
+        tag: "正面题材 · 坚持", seg: "s-pos",
         en: "Drawn in a simple but revealing way, the picture shows a young man climbing a steep mountain alone. To be concrete, he is moving upward step by step, and sweat is running down his face. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, persistence is what ultimately decides whether we can reach the goal we have set for ourselves. For another, the fast pace of modern life makes it increasingly difficult for people to stay with one thing long enough to see any result. It is my roommate's three-year running plan that best illustrates this point.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
       },
       {
-        tag: "负面题材 · 手机",
+        tag: "负面题材 · 手机", seg: "s-neg",
         en: "Drawn in a simple but revealing way, the picture shows a family sitting around a dinner table and looking at their phones. To be concrete, nobody looks up or says a word to the others. Obviously, what the drawer intends to convey is the importance of the proper use of technology.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, self-control is what ultimately decides whether we can keep the people we love close to us. For another, endless entertainment on our phones makes it increasingly difficult for people to put them down at the dinner table. It is what happens at my own dinner table every night that best illustrates this point.\n\nIn my view, the proper use of technology is something we can no longer afford to ignore. Therefore, it is advisable for us to set a fixed time every day to put our phones away. Only in this way can we let technology serve us instead of controlling us."
       }
     ]
@@ -1298,11 +907,11 @@ window.BLANK = {
     ],
     samples: [
       {
-        tag: "2026 真题 · 手写信件",
+        tag: "2026 真题 · 手写信件", seg: "l2026",
         en: "Dear Paul,\n\nI am glad to receive your email, and I would like to tell you more about the hand-written letters of Chinese families.\n\nTo begin with, most of them were written between parents and children who lived far apart, so every line carries worry, advice and love. In addition, they show how people expressed feelings when a letter might take weeks to arrive. Besides, some of them are now on display in the city library until the end of this month.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
       },
       {
-        tag: "2024 真题 · 给建议",
+        tag: "2024 真题 · 给建议", seg: "l2024",
         en: "Dear Paul,\n\nI am glad to receive your email, and I would like to share a few suggestions on your oral report.\n\nTo begin with, choose an ancient scientist you are really curious about, because interest makes a report far more attractive. In addition, read both his life story and his major achievements, and focus on two or three of them. Besides, prepare a simple outline and practise it aloud twice before the class.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
       }
     ]
@@ -1587,6 +1196,274 @@ window.BANK = [
 </script>
 <script>
 /* ============================================================
+   分句数据：每篇成文 = 骨架（红） + 填入内容（黑）
+   FRAME 里的 {} 就是学生的填写位，按出现顺序对应 fills
+   ============================================================ */
+
+(function () {
+  var TAIL = [
+    { p: 2, t: "This is by no means a rare scene in our daily life, and it deserves a second thought." },
+    { p: 2, t: "For one thing, {} is what ultimately decides whether we can {}." },
+    { p: 2, t: "For another, {} makes it increasingly difficult for people to {}." },
+    { p: 2, t: "It is {} that best illustrates this point." },
+    { p: 2, t: "If we fail to realize this, we may sooner or later {}.", opt: true },
+    { p: 3, t: "In my view, {} is something we can no longer afford to ignore." },
+    { p: 3, t: "Therefore, it is advisable for us to {}." },
+    { p: 3, t: "Only in this way can we {}." }
+  ];
+
+  var HEADS = {
+    pic: [
+      { p: 1, t: "Drawn in a simple but revealing way, the picture shows {}." },
+      { p: 1, t: "To be concrete, {}." },
+      { p: 1, t: "Below the picture, a caption reads \"{}\", which further confirms this idea.", opt: true },
+      { p: 1, t: "Obviously, what the drawer intends to convey is the importance of {}." }
+    ],
+    two: [
+      { p: 1, t: "Drawn in a simple but revealing way, the two pictures form a sharp contrast." },
+      { p: 1, t: "In the left one, {}." },
+      { p: 1, t: "By contrast, in the right one, {}." },
+      { p: 1, t: "Obviously, the contrast is meant to remind us of the importance of {}." }
+    ],
+    chart: [
+      { p: 1, t: "The chart above clearly presents {}." },
+      { p: 1, t: "As can be seen, {}." },
+      { p: 1, t: "What deserves our attention is that {}." },
+      { p: 1, t: "Obviously, the figures reveal something worth thinking about: {}." }
+    ],
+    picChart: [
+      { p: 1, t: "Drawn in a simple but revealing way, the picture on the left shows {}." },
+      { p: 1, t: "Meanwhile, the chart on the right presents {}." },
+      { p: 1, t: "As can be seen, {}." },
+      { p: 1, t: "Obviously, both the picture and the chart point to the same trend: {}." }
+    ]
+  };
+
+  var FRAME = {};
+  Object.keys(HEADS).forEach(function (k) { FRAME[k] = HEADS[k].concat(TAIL); });
+
+  FRAME.letter = [
+    { p: 0, t: "Dear {},", cls: "greet" },
+    { p: 1, t: "I am glad to receive your email, and I would like to {}." },
+    { p: 2, t: "To begin with, {}." },
+    { p: 2, t: "In addition, {}." },
+    { p: 2, t: "Besides, {}." },
+    { p: 3, t: "I hope the above information is helpful to you." },
+    { p: 3, t: "Looking forward to your reply." },
+    { p: 4, t: "Yours sincerely,\nLi Ming", cls: "sign" }
+  ];
+
+  window.FRAME = FRAME;
+
+  /* 大作文：2022–2026（近五年）+ 模板页两篇范例 */
+  window.SEG = [
+    {
+      id: "s-pos", year: "范例", type: "pic", theme: "正面 · 坚持", score: "15–16",
+      brief: "模板页范例：正面题材。第 1、2 句和第 8 句是三处真正决定分差的填写位。",
+      map: [],
+      fills: [
+        "a young man climbing a steep mountain alone",
+        "he is moving upward step by step, and sweat is running down his face",
+        null,
+        "persistence",
+        "persistence",
+        "reach the goal we have set for ourselves",
+        "the fast pace of modern life",
+        "stay with one thing long enough to see any result",
+        "my roommate's three-year running plan",
+        null,
+        "persistence",
+        "set a clear goal and keep moving towards it, however slow we may be",
+        "turn our daily efforts into real achievements"
+      ]
+    },
+    {
+      id: "s-neg", year: "范例", type: "pic", theme: "负面 · 手机", score: "15",
+      brief: "模板页范例：负面题材。同一套骨架，只换了原因和例子。",
+      map: [],
+      fills: [
+        "a family sitting around a dinner table and looking at their phones",
+        "nobody looks up or says a word to the others",
+        null,
+        "the proper use of technology",
+        "self-control",
+        "keep the people we love close to us",
+        "endless entertainment on our phones",
+        "put them down at the dinner table",
+        "what happens at my own dinner table every night",
+        null,
+        "the proper use of technology",
+        "set a fixed time every day to put our phones away",
+        "let technology serve us instead of controlling us"
+      ]
+    },
+    {
+      id: "y2026", year: 2026, type: "chart", theme: "图表 · 科技养老", score: "15",
+      brief: "养老机器人消费者接受度调查：不接受 46.3%，部分接受 24.9%，完全接受 27.9%；首要关注点：便利 39.3%、安全 32.8%、价格 10.7%。",
+      map: [
+        ["第 1 段", "图表四句", "谁接受 / 关注点排序 / 点题：科技进入养老"],
+        ["第 2 段", "原因一", "老龄化带来照护需求，人手不够"],
+        ["第 2 段", "原因二", "AI 成熟，机器能承担日常照护"],
+        ["第 3 段", "建议＋升华", "用技术支撑照护，但以人的温度为中"]
+      ],
+      fills: [
+        "a survey on people's attitudes towards care robots for the elderly",
+        "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",
+        "convenience ranks first at 39.3%, followed by safety at 32.8% and price at 10.7%",
+        "technology in elderly care is drawing more and more attention",
+        "an ageing population",
+        "meet the growing need for care",
+        "the rapid advance of artificial intelligence",
+        "tell which machine deserves an old man's trust",
+        "my grandmother's first care robot",
+        null,
+        "the application of technology in elderly care",
+        "test every device with the people who will use it",
+        "give the elderly both safety and dignity"
+      ]
+    },
+    {
+      id: "y2025", year: 2025, type: "two", theme: "双图 · 家庭教育", score: "16",
+      brief: "左图：父亲自己看电视，却训儿子要用功；右图：父亲坐在儿子身旁一起读书。提示语意为“身教胜于言传”。",
+      map: [
+        ["第 1 段", "双图三句", "左：说一套；右：做一套"],
+        ["第 2 段", "原因一", "孩子学的是父母做的，不是说的"],
+        ["第 2 段", "原因二", "父母太忙，挤不出时间陪"],
+        ["第 3 段", "建议＋升华", "放下手机，先成为你希望孩子成为的人"]
+      ],
+      fills: [
+        "a father watches TV while shouting at his son to study harder",
+        "the same father sits quietly beside his son, reading",
+        "the influence of a parent's example",
+        "what parents actually do",
+        "a child grows up believing that effort pays off",
+        "the long hours parents spend at work",
+        "find time to sit down with their children",
+        "my uncle's evening reading habit",
+        null,
+        "the influence of a parent's example",
+        "put down the phone and become the person we want them to be",
+        "raise children who trust us and follow willingly"
+      ]
+    },
+    {
+      id: "y2024", year: 2024, type: "picChart", theme: "图文 · 全民健身", score: "15",
+      brief: "左图：两位市民在新修的公园里慢跑；右图柱状图：某市公园数量从 2020 年 406 座增至 2022 年 607 座。",
+      map: [
+        ["第 1 段", "先图后表", "图：慢跑；表：406→607，涨近五成"],
+        ["第 2 段", "原因一", "运动让身心都保持良好状态"],
+        ["第 2 段", "原因二", "工作压力大，挤不出半小时"],
+        ["第 3 段", "建议＋升华", "每天一次短走，别断"]
+      ],
+      fills: [
+        "two citizens jogging along a path in a newly built park",
+        "the number of parks in one city, which rose from 406 in 2020 to 607 in 2022",
+        "the figure climbed by nearly fifty percent in only two years",
+        "keeping fit is becoming part of daily life",
+        "regular exercise",
+        "keep both body and mind in shape",
+        "daily work pressure",
+        "find half an hour for themselves",
+        "my neighbour's evening run",
+        null,
+        "keeping fit",
+        "turn one short walk a day into a habit",
+        "enjoy a healthier and happier life"
+      ]
+    },
+    {
+      id: "y2023", year: 2023, type: "pic", theme: "单图 · 传统文化", score: "15",
+      brief: "一群人在河上划龙舟，穿节日服装，奋力向前。",
+      map: [
+        ["第 1 段", "单图两句", "众人划桨，节奏一致"],
+        ["第 2 段", "原因一", "人与人之间的信任决定能否合力"],
+        ["第 2 段", "原因二", "单打独斗的习惯让人开不了口求助"],
+        ["第 3 段", "建议＋升华", "说清自己擅长什么、需要什么"]
+      ],
+      fills: [
+        "a group of young people rowing a dragon boat together, each of them pulling the oar to the same rhythm",
+        "every face is turned forward, and nobody looks at the shore",
+        null,
+        "cooperation",
+        "trust between people",
+        "finish something bigger than any of us could manage alone",
+        "the habit of working alone",
+        "ask for help before the deadline rather than after it",
+        "our class's four-day robot project",
+        null,
+        "cooperation",
+        "say clearly what we are good at and what we need from others",
+        "achieve far more than we ever could on our own"
+      ]
+    },
+    {
+      id: "y2022", year: 2022, type: "pic", theme: "单图 · 开放学习", score: "15",
+      brief: "两个学生站在校园讲座海报前：一个说“不是我们专业的，听了也没多大用”，另一个说“听听总会有好处”。",
+      map: [
+        ["第 1 段", "单图两句", "一人摇头，一人已拿起传单"],
+        ["第 2 段", "原因一", "好奇心决定你能否遇见改变方向的那个想法"],
+        ["第 2 段", "原因二", "被要求专精一门，就不敢进别的教室"],
+        ["第 3 段", "建议＋升华", "每月听一场本专业以外的讲座"]
+      ],
+      fills: [
+        "two students standing in front of a poster for a campus lecture, one of them already holding the door open",
+        "the one on the left shakes his head, while the other has already picked up a leaflet",
+        null,
+        "an open mind towards knowledge",
+        "curiosity",
+        "meet the idea that later changes our direction",
+        "the pressure to master one narrow skill",
+        "step into a lecture hall that has nothing to do with their major",
+        "a talk on astronomy I nearly skipped last term",
+        null,
+        "an open mind towards knowledge",
+        "attend one lecture outside our own field every month",
+        "see connections that others simply miss"
+      ]
+    }
+  ];
+
+  /* 小作文：2024–2026（有可靠出处的三年） */
+  window.SEGL = [
+    {
+      id: "l2026", year: 2026, type: "letter", theme: "回复邮件 · 手写信件", score: "7–8",
+      brief: "Paul 说你分享的中国家庭手写信件很打动人，想了解更多，并问这些信是否公开展出。",
+      fills: [
+        "Paul",
+        "tell you more about the hand-written letters of Chinese families",
+        "most of them were written between parents and children who lived far apart, so every line carries worry, advice and love",
+        "they show how people expressed feelings when a letter might take weeks to arrive",
+        "some of them are now on display in the city library until the end of this month"
+      ]
+    },
+    {
+      id: "l2025", year: 2025, type: "letter", theme: "回复邮件 · 说明并回应", score: "7–8",
+      brief: "Paul 得知你要邀请青年工匠来校展示创新手作，想了解会展示什么，并表示愿意帮忙筹备。",
+      fills: [
+        "Paul",
+        "tell you what the young craftsmen will show on campus",
+        "they will bring traditional skills such as paper cutting, pottery and embroidery, and explain how each piece is made",
+        "they will also present new works that combine these skills with 3D printing and recycled materials",
+        "I am grateful that you would like to help, and I hope you can take charge of the exhibition boards on that day"
+      ]
+    },
+    {
+      id: "l2024", year: 2024, type: "letter", theme: "回复邮件 · 给建议", score: "7–8",
+      brief: "国际学生 Paul 有一项课堂作业：做一场关于古代科学家的口头报告，不知如何准备，向你征求建议。",
+      fills: [
+        "Paul",
+        "share a few suggestions on your oral report about an ancient scientist",
+        "choose a scientist you are really curious about, because genuine interest makes a report far more attractive",
+        "read both his life story and his major achievements, and pick two or three of them as the focus",
+        "prepare a simple outline and practise it aloud twice, and you will feel much more confident on stage"
+      ]
+    }
+  ];
+})();
+
+</script>
+<script>
+/* ============================================================
    预测套用 · 2027 考前 6 个大作文方向 + 2 篇小作文
    判断依据：2024 图画+柱状图（全民健身）、2025 双图（家庭教育）、
    2026 图表（养老机器人）。三年三条线：科技与人文、代际关系、
@@ -1693,7 +1570,7 @@ window.PAST_SCORE = {
 </script>
 <script>
 /* ============================================================
-   英语作文站 · 交互
+   交互 v2
    ============================================================ */
 (function () {
   "use strict";
@@ -1705,305 +1582,247 @@ window.PAST_SCORE = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   };
-  var LSK = "yw_essay_station_v1";
+  var LSK = "yw_essay_v2";
+  var state = { tpl: "big3", seg: null };
 
-  var SIGN = { s7: 1, s8: 1 };   // 书信落款行
-  var CENTER = { t: 1 };         // NOTICE 标题
+  /* ---------------- 分句渲染：骨架红 + 内容黑 ---------------- */
+  function segHTML(seg) {
+    var frames = window.FRAME[seg.type];
+    var fi = 0, paras = [], cur = [], skipP = 1;
+    if (seg.type === "letter") skipP = 0;
 
-  var state = {
-    type: "pic",
-    themeId: "persist",
-    full: false,
-    zh: false,
-    chart: JSON.parse(JSON.stringify(window.CHART_DEFAULT)),
-    letter: {
-      name: "Paul",
-      topic: "the hand-written letters of Chinese families",
-      point1: "most of them were written between parents and children who lived far apart",
-      point2: "they show how people expressed feelings when a letter took weeks to arrive",
-      point3: "some of them are now on display in the city library until the end of this month"
-    },
-    notice: {
-      purpose: "help students understand traditional Chinese culture",
-      activity: "a lecture on Peking opera",
-      place: "Lecture Hall 3",
-      time: "7 p.m. on December 15",
-      contact: "the office of the Student Union",
-      deadline: "December 10"
-    }
-  };
+    frames.forEach(function (f) {
+      var parts = f.t.split("{}");
+      var need = parts.length - 1;
+      var vals = [];
+      var miss = false;
+      for (var i = 0; i < need; i++) {
+        var v = seg.fills[fi++];
+        if (v == null) { miss = true; break; }
+        vals.push(v);
+      }
+      if (miss) { fi += (need - vals.length - 1); return; }
+      if (f.opt && vals.length === 0) return;
 
-  function themeById(id) {
-    for (var i = 0; i < window.THEMES.length; i++) if (window.THEMES[i].id === id) return window.THEMES[i];
-    return window.THEMES[0];
-  }
-
-  /* 该主题能否用于该题型（槽位字段是否齐全） */
-  function usable(type, t) {
-    var sk = window.SKEL[type];
-    if (!sk || !sk.need.length) return true;
-    for (var i = 0; i < sk.need.length; i++) {
-      var k = sk.need[i];
-      if (["cap", "chartIntro", "data1", "data2"].indexOf(k) >= 0) continue;
-      if (t[k] == null) return false;
-    }
-    return true;
-  }
-
-  /* 取一个槽位的值 → {v, kind}，kind: fill(主题) / u(用户输入) / q(占位) */
-  function slotValue(type, t, k) {
-    if (k === "cap") return { v: "This is exactly what we need", kind: "q" };
-    if (type === "letter") {
-      if (k === "name") return { v: state.letter.name, kind: "u" };
-      if (k === "topic") return { v: state.letter.topic, kind: "u" };
-      if (/^point[123]$/.test(k)) return { v: state.letter[k], kind: "u" };
-    }
-    if (type === "notice" && state.notice[k] != null) return { v: state.notice[k], kind: "u" };
-    if ((k === "chartIntro" || k === "data1" || k === "data2") && state.chart[k] != null) {
-      return { v: state.chart[k], kind: "u" };
-    }
-    if (t[k] != null) return { v: t[k], kind: "fill" };
-    return null;
-  }
-
-  /* 渲染一句：返回 {p,k,enH,enP,zhP} 或 null（槽位缺失） */
-  function renderLine(type, t, line) {
-    var val = {};
-    var miss = false;
-    var re = /\{(\w+)\}/g, m;
-    while ((m = re.exec(line.en))) {
-      var sv = slotValue(type, t, m[1]);
-      if (!sv) { miss = true; break; }
-      val[m[1]] = sv;
-    }
-    if (miss) return null;
-
-    var enH = line.en.replace(/\{(\w+)\}/g, function (_, k) {
-      var sv = val[k];
-      var cls = sv.kind === "u" ? " u" : sv.kind === "q" ? " q" : "";
-      return '<em class="fill' + cls + '">' + esc(sv.v) + "</em>";
+      var html = "";
+      for (var j = 0; j < parts.length; j++) {
+        html += '<span class="fr">' + esc(parts[j]) + "</span>";
+        if (j < vals.length) html += '<span class="ct">' + esc(vals[j]) + "</span>";
+      }
+      if (f.cls === "greet") html += "";
+      (paras[f.p] = paras[f.p] || []).push(html);
     });
-    var enP = line.en.replace(/\{(\w+)\}/g, function (_, k) { return val[k].v; });
-    var zhP = line.zh.replace(/\{(\w+)\}/g, function (m2, k) {
-      return val[k] ? val[k].v : m2;
-    });
-    return { p: line.p, k: line.k, enH: enH, enP: enP, zhP: zhP };
-  }
 
-  function buildDoc(type, t, full) {
-    var sk = window.SKEL[type];
-    var paras = [], signs = [], center = null;
-    sk.lines.forEach(function (line) {
-      if (line.opt && !full) return;
-      var r = renderLine(type, t, line);
-      if (!r) return;
-      if (CENTER[r.k]) { center = r; return; }
-      if (SIGN[r.k]) { signs.push(r); return; }
-      (paras[r.p] = paras[r.p] || []).push(r);
-    });
-    return { paras: paras, signs: signs, center: center };
-  }
-
-  function plainDoc(doc) {
     var out = [];
-    if (doc.center) out.push(doc.center.enP);
-    doc.paras.forEach(function (p) {
-      if (!p || !p.length) return;
-      out.push(p.map(function (r) { return r.enP; }).join(" "));
+    for (var p = 0; p <= 4; p++) {
+      if (!paras[p] || !paras[p].length) continue;
+      if (p === 0) out.push('<p class="greet">' + paras[p].join("") + "</p>");
+      else if (p === 4) out.push('<p class="sign">' + paras[p].join("") + "</p>");
+      else out.push("<p>" + paras[p].join(" ") + "</p>");
+    }
+    return out.join("");
+  }
+
+  function segPlain(seg) {
+    var frames = window.FRAME[seg.type], fi = 0, out = [], cur = [];
+    frames.forEach(function (f) {
+      var parts = f.t.split("{}"), need = parts.length - 1, vals = [], miss = false;
+      for (var i = 0; i < need; i++) {
+        var v = seg.fills[fi++];
+        if (v == null) { miss = true; break; }
+        vals.push(v);
+      }
+      if (miss) return;
+      var s = parts[0];
+      for (var j = 0; j < vals.length; j++) s += vals[j] + parts[j + 1];
+      cur.push(s);
     });
-    if (doc.signs.length) out.push(doc.signs.map(function (r) { return r.enP; }).join("\n"));
-    return out.join("\n\n");
+    return cur.join("\n\n");
   }
 
   function countWords(s) {
     return s.replace(/\n+/g, " ").trim().split(/\s+/).filter(Boolean).length;
   }
 
-  /* ---------------- 填空版裸模板 ---------------- */
-  function blankPlain(key) {
-    var b = window.BLANK[key], paras = [], lastP = null;
-    b.lines.forEach(function (l) {
-      if (l.p !== lastP) { paras.push([]); lastP = l.p; }
-      paras[paras.length - 1].push(l.en);
-    });
-    return paras.map(function (p) { return p.join(" "); }).join("\n\n");
-  }
-
-  function renderBlank(key) {
+  /* ---------------- 模板页 ---------------- */
+  function renderTpl(key) {
     var b = window.BLANK[key];
-    var html = '<div style="font-family:var(--serif);font-size:17px;font-weight:700">' + esc(b.title) + "</div>" +
-      '<div style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;margin:3px 0 14px">' + esc(b.sub) + "</div>";
-    if (b.note) html += '<p class="bl-note">' + esc(b.note) + "</p>";
+    var html = '<div class="tpl"><h2 class="tpl-t">' + esc(b.title) + "</h2>" +
+      '<p class="tpl-s">' + esc(b.sub) + "</p>";
+    if (b.note) html += '<div class="tpl-note">' + esc(b.note) + "</div>";
 
-    var lastP = null;
-    var hints = (window.FILL_HINT && window.FILL_HINT[key]) || {};
-    var names = b.secNames || {};
-    b.lines.forEach(function (l) {
-      if (l.p !== lastP) {
-        if (l.p >= 1) html += '<div class="bl-sec">' + esc(names[l.p] || ("第 " + l.p + " 段")) + "</div>";
-        lastP = l.p;
-      }
-      var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
-      var hint = l.fill || hints[l.no];
-      html += '<div class="bl-row"><span class="bl-no">' + String(l.no).padStart(2, "0") + "</span>" +
-        '<span class="bl-func">' + esc(l.func) + "</span>" +
-        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
-        (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
-        '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
-        (hint ? '<div class="bl-fill">填：' + esc(hint) + "</div>" : "") +
-        (l.warn ? '<div class="bl-warn">⚠ ' + esc(l.warn) + "</div>" : "") +
-        "</div></div>";
-    });
-    // 字数预算：只按必填句算
     var fixed = 0, blanks = 0;
     b.lines.forEach(function (l) {
       if (l.must === false) return;
       blanks += (l.en.match(/______/g) || []).length;
       fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
     });
-    var w5 = fixed + blanks * 5, w6 = fixed + blanks * 6, w7 = fixed + blanks * 7;
     var isBig = /^big|^chart/.test(key);
     var lo = isBig ? 160 : 90, hi = isBig ? 200 : 120;
-    var minW = Math.max(1, Math.ceil((lo - fixed) / blanks));
-    var maxW = Math.max(minW, Math.floor((hi - fixed) / blanks));
-    var budget = "字数预算：固定 <b>" + fixed + "</b> 词 + <b>" + blanks + "</b> 个空 → 每空 <b>" +
-      minW + "–" + maxW + "</b> 词，全文 <b>" + (fixed + blanks * minW) + "–" + (fixed + blanks * maxW) + "</b> 词";
-    budget += isBig ? "（要求 160–200）" : "（要求约 100，别超过 120）";
-    if (!isBig) budget += "　·　三个要点各写 10–12 词就够";
-    html += '<div class="bl-budget">' + budget + "</div>";
+    var minW = Math.max(1, Math.ceil((lo - fixed) / Math.max(blanks, 1)));
+    var maxW = Math.max(minW, Math.floor((hi - fixed) / Math.max(blanks, 1)));
+    html += '<div class="budget">固定 <b>' + fixed + "</b> 词 + <b>" + blanks +
+      "</b> 个空 → 每空 <b>" + minW + "–" + maxW + "</b> 词，全文 <b>" +
+      (fixed + blanks * minW) + "–" + (fixed + blanks * maxW) + "</b> 词" +
+      (isBig ? "（要求 160–200）" : "（要求约 100）") + "</div>";
+
+    var lastP = null, names = b.secNames || {};
+    b.lines.forEach(function (l) {
+      if (l.p !== lastP) {
+        if (l.p >= 1) html += '<div class="psec">' + esc(names[l.p] || ("第 " + l.p + " 段")) + "</div>";
+        lastP = l.p;
+      }
+      var en = esc(l.en)
+        .replace(/______/g, '<span class="blk"></span>')
+        .replace(/\n/g, "<br>");
+      html += '<div class="tl"><span class="tl-no">' + String(l.no).padStart(2, "0") + "</span><div>" +
+        '<div class="tl-en">' + en +
+        (l.s ? '<span class="tag st">' + esc(l.s) + "</span>" : "") +
+        (l.must === false ? '<span class="tag op">可选</span>' : "") + "</div>" +
+        '<div class="tl-cn">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
+        (l.fill ? '<div class="tl-tip">填：' + esc(l.fill) + "</div>" : "") +
+        (l.warn ? '<div class="tl-warn">⚠ ' + esc(l.warn) + "</div>" : "") +
+        "</div></div>";
+    });
 
     if (b.samples && b.samples.length) {
-      html += '<div class="bl-sec">填好的范文</div>';
+      html += '<div class="psec" style="margin-top:36px">填好的范文</div>' +
+        '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
+        '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
       b.samples.forEach(function (sp) {
-        html += '<div class="sm-card"><div class="sm-h"><span class="sk-opt st">' + esc(sp.tag) + "</span>" +
-          '<span class="sm-wc">' + countWords(sp.en) + " 词</span></div>" +
-          '<div class="essay">' + essayHTML(sp.en) + "</div></div>";
+        var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
+        var body;
+        if (seg) body = segHTML(seg);
+        else body = sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+        html += '<div class="card open"><div class="ch" style="cursor:default">' +
+          '<span class="ch-t">' + esc(sp.tag) + "</span>" +
+          '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en)) + " 词</span></div>" +
+          '<div class="cb" style="display:block">' +
+          '<div class="essay">' + body + "</div></div></div>";
       });
     }
 
-    $("#blankRoot").innerHTML = html;
-    state.blank = key;
+    html += "</div>";
+    $("#tplRoot").innerHTML = html;
+    state.tpl = key;
   }
 
   /* ---------------- 骨架 ---------------- */
   function renderSkel() {
-    var root = $("#skelRoot"), html = "";
-    Object.keys(window.SKEL).forEach(function (type, ti) {
-      var sk = window.SKEL[type];
-      var fixed = sk.lines.filter(function (l) { return !l.opt; }).length;
-      html += '<div class="sk-card' + (ti === 0 ? " open" : "") + '">' +
-        '<div class="sk-h"><span class="sk-type">' + esc(sk.name) + "</span>" +
-        '<span class="sk-hint">' + esc(sk.hint) + "</span>" +
-        '<span class="sk-count">' + fixed + " 句固定 / " + sk.lines.length + " 句总</span></div>" +
-        '<div class="sk-b">';
-      var lastP = 0;
-      sk.lines.forEach(function (l, i) {
-        if (l.p !== lastP) {
-          html += '<div class="sk-para">第 ' + l.p + " 段</div>";
-          lastP = l.p;
-        }
-        var en = esc(l.en).replace(/\{(\w+)\}/g, function (m, k) {
-          return '<em class="fill q">{' + k + "}</em>";
-        });
-        html += '<div class="sk-line"><span class="sk-no">' + (i + 1) + "</span><div>" +
-          '<div class="sk-en">' + en + (l.opt ? '<span class="sk-opt">可选</span>' : "") + "</div>" +
-          '<div class="sk-zh">' + esc(l.zh) + "</div></div></div>";
+    var html = "";
+    Object.keys(window.SKEL).forEach(function (k, i) {
+      var sk = window.SKEL[k];
+      html += '<div class="sk' + (i === 0 ? " open" : "") + '"><div class="sk-h">' +
+        '<span class="sk-n">' + esc(sk.name) + "</span>" +
+        '<span class="sk-d">' + esc(sk.hint) + "</span></div>";
+      html += '<div class="sk-b">';
+      var lp = 0;
+      sk.lines.forEach(function (l, n) {
+        if (l.p !== lp) { html += '<div class="psec">第 ' + l.p + " 段</div>"; lp = l.p; }
+        var en = esc(l.en).replace(/\{(\w+)\}/g, '<span class="blk" style="min-width:64px"></span>');
+        html += '<div class="sk-l"><span class="sk-i">' + (n + 1) + "</span><div>" +
+          '<div class="sk-e">' + en + (l.opt ? '<span class="tag op">可选</span>' : "") + "</div>" +
+          '<div class="sk-z">' + esc(l.zh) + "</div></div></div>";
       });
       html += "</div></div>";
     });
-    root.innerHTML = html;
-    $$(".sk-h", root).forEach(function (h) {
+    $("#skRoot").innerHTML = html;
+    $$(".sk-h", $("#skRoot")).forEach(function (h) {
       h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
     });
   }
 
-  /* ---------------- 主题库 ---------------- */
-  var FIELDS = [
-    ["scene", "单图描述句"], ["left", "双图 · 左"], ["right", "双图 · 右"],
-    ["cause1", "原因一"], ["cause2", "原因二"], ["example", "举例"],
-    ["negative", "反面后果"], ["suggestion", "建议动作"], ["result", "升华结果"]
-  ];
+  /* ---------------- 句库 ---------------- */
+  function renderBank() {
+    var html = "";
+    window.BANK.forEach(function (g) {
+      html += '<div class="psec">' + esc(g.title) + "　<span style=\"color:var(--faint);letter-spacing:0\">" + esc(g.sub) + "</span></div>";
+      g.items.forEach(function (it) {
+        html += '<div class="bk-l"><span class="bk-k">' + esc(it[0]) + "</span>" +
+          '<div class="bk-e">' + esc(it[1]) + "</div>" +
+          '<div class="bk-z">' + esc(it[2]) + "</div></div>";
+      });
+    });
+    $("#bkRoot").innerHTML = html;
+  }
 
-  /* ---------------- 真题 ---------------- */
-  function essayHTML(text) {
-    return text.split(/\n\n/).map(function (p) {
-      return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
+  /* ---------------- 近五年真题 ---------------- */
+  function segCard(seg, open) {
+    var map = (seg.map || []).map(function (r) {
+      return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
     }).join("");
+    return '<div class="card' + (open ? " open" : "") + '">' +
+      '<div class="ch"><span class="cy">' + esc(String(seg.year)) + "</span>" +
+      '<span class="ch-t">' + esc(seg.theme) + "</span>" +
+      '<span class="badge sc">自评 ' + esc(seg.score) + "</span>" +
+      '<span class="badge">' + countWords(segPlain(seg)) + " 词</span>" +
+      '<span class="car">›</span></div>' +
+      '<div class="cb">' +
+      (seg.brief ? '<p class="cbrief">' + esc(seg.brief) + "</p>" : "") +
+      (map ? '<table class="map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" : "") +
+      '<div class="legend"><span><i class="r"></i>骨架</span><span><i class="k"></i>填入内容</span></div>' +
+      '<div class="essay">' + segHTML(seg) + "</div>" +
+      '<div class="foot"><button class="btn copy-seg" data-id="' + seg.id + '">复制这篇</button></div>' +
+      "</div></div>";
+  }
+
+  function letterCard(l) {
+    return '<div class="card"><div class="ch"><span class="cy">' + esc(String(l.year)) + "</span>" +
+      '<span class="ch-t">' + esc(l.theme) + "</span>" +
+      '<span class="badge sc">自评 ' + esc(l.score) + "</span>" +
+      '<span class="badge">' + countWords(segPlain(l)) + " 词</span>" +
+      '<span class="car">›</span></div>' +
+      '<div class="cb">' + (l.brief ? '<p class="cbrief">' + esc(l.brief) + "</p>" : "") +
+      '<div class="legend"><span><i class="r"></i>格式与骨架</span><span><i class="k"></i>三个要点</span></div>' +
+      '<div class="essay">' + segHTML(l) + "</div>" +
+      '<div class="foot"><button class="btn copy-seg" data-id="' + l.id + '">复制这封</button></div>' +
+      "</div></div>";
   }
 
   function renderPast() {
-    $("#pastBig").innerHTML = window.PAST.big.map(function (e, i) {
-      var map = e.map.map(function (r) {
-        return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
-      }).join("");
-      return '<div class="past-card' + (i === 0 ? " open" : "") + '">' +
-        '<div class="past-h"><span class="past-y">' + e.year + "</span>" +
-        '<span class="past-meta"><span class="chip len">' + esc(e.type) + '</span><span class="chip trig">' + esc(e.theme) + "</span>" +
-        (window.PAST_SCORE && window.PAST_SCORE[e.year] ? '<span class="chip len">自评 ' + esc(window.PAST_SCORE[e.year]) + "</span>" : "") +
-        "</span></div>" +
-        '<div class="past-b"><p class="past-brief">' + esc(e.brief) + "</p>" +
-        '<table class="past-map"><thead><tr><th>位置</th><th>用哪句</th><th>槽里填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
-        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-past" data-big="' + e.year + '">复制这篇</button>' +
-        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
-    }).join("");
-
-    $("#pastSmall").innerHTML = window.PAST.small.map(function (e) {
-      return '<div class="past-card">' +
-        '<div class="past-h"><span class="past-y">' + esc(String(e.year)) + "</span>" +
-        '<span class="past-meta"><span class="chip len">' + esc(e.kind) + "</span></span></div>" +
-        '<div class="past-b"><p class="past-brief">' + esc(e.brief) + "</p>" +
-        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-past" data-small="' + esc(String(e.year)) + '">复制这篇</button>' +
-        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
-    }).join("");
-
-    $$(".past-h").forEach(function (h) {
-      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
-    });
-    $$(".copy-past").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var txt = "", k = b.dataset.big, s = b.dataset.small;
-        if (k) {
-          window.PAST.big.forEach(function (x) { if (String(x.year) === k) txt = x.essay; });
-        } else {
-          window.PAST.small.forEach(function (x) { if (String(x.year) === s) txt = x.essay; });
-        }
-        if (txt) copy(txt, b);
-      });
-    });
+    var big = window.SEG.filter(function (s) { return typeof s.year === "number"; })
+      .sort(function (a, b) { return b.year - a.year; });
+    $("#pastBig").innerHTML = big.map(function (s, i) { return segCard(s, i === 0); }).join("");
+    $("#pastSmall").innerHTML = window.SEGL.map(function (l) { return letterCard(l); }).join("");
+    bindCards();
   }
 
-  /* ---------------- 预测套用 ---------------- */
-  function renderPredict() {
+  /* ---------------- 预测 ---------------- */
+  function essayHTML(t) {
+    return t.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  }
+
+  function renderPred() {
     $("#predBig").innerHTML = window.PREDICT.big.map(function (e, i) {
-      var map = e.map.map(function (r) {
+      var map = (e.map || []).map(function (r) {
         return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
       }).join("");
-      return '<div class="past-card' + (i === 0 ? " open" : "") + '">' +
-        '<div class="past-h"><span class="past-y">' + esc(e.type) + "</span>" +
-        '<span class="past-meta"><span class="chip trig">' + esc(e.tag) + "</span>" +
-        '<span class="chip len">自评 ' + esc(e.score) + "</span></span></div>" +
-        '<div class="past-b"><p class="past-brief">' + esc(e.why) + "</p>" +
-        '<table class="past-map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
+      return '<div class="card' + (i === 0 ? " open" : "") + '"><div class="ch">' +
+        '<span class="ch-t" style="font-size:15px;font-weight:700;color:var(--ink)">' + esc(e.tag) + "</span>" +
+        '<span class="badge">' + esc(e.type) + "</span>" +
+        '<span class="badge sc">自评 ' + esc(e.score) + "</span>" +
+        '<span class="badge">' + countWords(e.essay) + " 词</span>" +
+        '<span class="car">›</span></div><div class="cb">' +
+        '<p class="cbrief">' + esc(e.why) + "</p>" +
+        '<table class="map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
         '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
-        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+        '<div class="foot"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
+        '<span style="font-size:11.5px;color:var(--faint)">逐句红黑拆解见「近五年真题」页</span></div>' +
+        "</div></div>";
     }).join("");
 
     $("#predSmall").innerHTML = window.PREDICT.small.map(function (e) {
-      return '<div class="past-card">' +
-        '<div class="past-h"><span class="past-y">' + esc(e.type) + "</span>" +
-        '<span class="past-meta"><span class="chip trig">' + esc(e.tag) + "</span></span></div>" +
-        '<div class="past-b"><p class="past-brief">' + esc(e.why) + "</p>" +
+      return '<div class="card"><div class="ch">' +
+        '<span class="ch-t" style="font-size:15px;font-weight:700;color:var(--ink)">' + esc(e.tag) + "</span>" +
+        '<span class="badge">' + esc(e.type) + "</span>" +
+        '<span class="badge">' + countWords(e.essay) + " 词</span>" +
+        '<span class="car">›</span></div><div class="cb">' +
+        '<p class="cbrief">' + esc(e.why) + "</p>" +
         '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
-        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+        '<div class="foot"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这封</button></div>' +
+        "</div></div>";
     }).join("");
 
-    $$(".past-h").forEach(function (h) {
-      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
-    });
     $$(".copy-pred").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.dataset.id, txt = "";
@@ -2011,51 +1830,46 @@ window.PAST_SCORE = {
         if (txt) copy(txt, b);
       });
     });
+    bindCards();
   }
 
-  /* ---------------- 句子库 ---------------- */
-  function renderBank() {
-    var root = $("#bankRoot"), html = "";
-    window.BANK.forEach(function (g, gi) {
-      html += '<div class="sk-card' + (gi === 0 ? " open" : "") + '">' +
-        '<div class="sk-h"><span class="sk-type">' + esc(g.title) + "</span>" +
-        '<span class="sk-hint">' + esc(g.sub) + "</span>" +
-        '<span class="sk-count">' + g.items.length + " 句</span></div>" +
-        '<div class="sk-b">';
-      g.items.forEach(function (it, i) {
-        html += '<div class="sk-line"><span class="sk-no">' + (i + 1) + "</span><div>" +
-          '<div class="sk-en"><span class="sk-opt">' + esc(it[0]) + "</span> " + esc(it[1]) + "</div>" +
-          '<div class="sk-zh">' + esc(it[2]) + "</div></div></div>";
-      });
-      html += "</div></div>";
-    });
-    root.innerHTML = html;
-    $$(".sk-h", root).forEach(function (h) {
+  function bindCards() {
+    $$(".ch").forEach(function (h) {
+      if (h.dataset.bound) return;
+      h.dataset.bound = "1";
       h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
+    });
+    $$(".copy-seg").forEach(function (b) {
+      if (b.dataset.bound) return;
+      b.dataset.bound = "1";
+      b.addEventListener("click", function () {
+        var id = b.dataset.id, txt = "";
+        window.SEG.concat(window.SEGL).forEach(function (x) { if (x.id === id) txt = segPlain(x); });
+        if (txt) copy(txt, b);
+      });
     });
   }
 
   /* ---------------- 默写 ---------------- */
-  var drill = { theme: null };
-
+  var drill = { seg: null };
   function newDrill() {
-    var pool = window.THEMES.filter(function (t) { return usable("pic", t); });
-    drill.theme = pool[Math.floor(Math.random() * pool.length)];
-    $("#drillQ").innerHTML = "以 <b>" + esc(drill.theme.tag) + "</b> 为题，用「单图图画」骨架写一篇 160–200 词。" +
-      '<br><span class="hint">主题词 <i>' + esc(drill.theme.topic) + "</i> · 先说图上发生什么，再给两个原因、一个例子，最后建议收尾。</span>";
-    $("#drillTa").value = "";
-    $("#drillAns").classList.remove("on");
-    $("#drillAnsBody").innerHTML = "";
-    $("#drillRate").hidden = true;
+    var pool = window.SEG.filter(function (s) { return typeof s.year === "number"; });
+    drill.seg = pool[Math.floor(Math.random() * pool.length)];
+    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用稳妥版骨架写一篇 160–200 词。" +
+      '<br><span style="color:var(--faint)">先默骨架，再填第一段的细节和第二段的例子。</span>';
+    $("#dta").value = "";
+    $("#dAns").classList.remove("on");
+    $("#dAnsBody").innerHTML = "";
+    $("#dRate").hidden = true;
   }
 
-  function revealDrill() {
-    var txt = plainDoc(buildDoc("pic", drill.theme, true));
-    $("#drillAnsBody").innerHTML = txt.split(/\n\n/).map(function (p) {
-      return "<p>" + esc(p) + "</p>";
-    }).join("") + '<p style="font-family:var(--mono);font-size:10px;color:var(--faint);margin:0">参考长度 ' + countWords(txt) + " 词</p>";
-    $("#drillAns").classList.add("on");
-    $("#drillRate").hidden = false;
+  function showDrill() {
+    $("#dAnsBody").innerHTML =
+      '<div class="legend"><span><i class="r"></i>骨架</span><span><i class="k"></i>填入内容</span></div>' +
+      '<div class="essay">' + segHTML(drill.seg) + "</div>" +
+      '<div style="font-size:11px;color:var(--faint);margin-top:12px">参考长度 ' + countWords(segPlain(drill.seg)) + " 词</div>";
+    $("#dAns").classList.add("on");
+    $("#dRate").hidden = false;
   }
 
   /* ---------------- 本地记录 ---------------- */
@@ -2064,17 +1878,17 @@ window.PAST_SCORE = {
     catch (e) { return { wrong: [] }; }
   }
   function saveStore(s) { try { localStorage.setItem(LSK, JSON.stringify(s)); } catch (e) { } }
-
   function renderWrong() {
-    var s = loadStore(), root = $("#wrongRoot");
+    var s = loadStore();
     if (!s.wrong.length) {
-      root.innerHTML = '<div class="wrong-empty">还没有记录。默写后点「模糊」「忘了」，这里会攒成复习清单。</div>';
+      $("#wrongRoot").innerHTML = '<div class="empty">还没有记录。默写后点「模糊」「忘了」，会攒在这里。</div>';
       return;
     }
-    root.innerHTML = s.wrong.map(function (w) {
-      return '<div class="wrong-item"><span class="w-no">' + esc(w.tag) + "</span>" +
-        '<div class="w-t"><h4>' + esc(w.topic) + "</h4><span>" + esc(w.date) + "</span></div>" +
-        '<span class="w-lv ' + (w.lv === "忘了" ? "no" : "mid") + '">' + esc(w.lv) + "</span></div>";
+    $("#wrongRoot").innerHTML = s.wrong.map(function (w) {
+      return '<div class="wi"><span style="font-weight:700">' + esc(w.year) + "</span>" +
+        "<span>" + esc(w.theme) + "</span>" +
+        '<span style="color:var(--faint);margin-left:8px">' + esc(w.date) + "</span>" +
+        '<span class="lv ' + (w.lv === "忘了" ? "no" : "") + '">' + esc(w.lv) + "</span></div>";
     }).join("");
   }
 
@@ -2087,97 +1901,79 @@ window.PAST_SCORE = {
     };
     var fb = function () {
       var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); done(); } catch (e) { }
       document.body.removeChild(ta);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fb);
-    } else fb();
-  }
-
-  /* ---------------- 视图切换 ---------------- */
-  function switchView(name) {
-    $$(".view").forEach(function (v) { v.classList.toggle("on", v.id === "view-" + name); });
-    $$(".nav-btn").forEach(function (b) { b.classList.toggle("on", b.dataset.view === name); });
-    window.scrollTo(0, 0);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb);
+    else fb();
   }
 
   /* ---------------- 初始化 ---------------- */
   function init() {
-    $$(".nav-btn").forEach(function (b) {
-      b.addEventListener("click", function () { switchView(b.dataset.view); });
-    });
-
-    $$("#predSeg button").forEach(function (b) {
+    $$("#nav button").forEach(function (b) {
       b.addEventListener("click", function () {
-        $$("#predSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        var k = b.dataset.pred;
-        $("#predBig").hidden = k !== "big";
-        $("#predSmall").hidden = k !== "small";
+        $$("#nav button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        $$(".view").forEach(function (v) { v.classList.toggle("on", v.id === "v-" + b.dataset.v); });
+        window.scrollTo(0, 0);
       });
     });
 
-    $$("#pastSeg button").forEach(function (b) {
+    $$("#tplTabs button[data-t]").forEach(function (b) {
       b.addEventListener("click", function () {
-        $$("#pastSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        var k = b.dataset.past;
-        $("#pastBig").hidden = k !== "big";
-        $("#pastSmall").hidden = k !== "small";
+        $$("#tplTabs button[data-t]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        renderTpl(b.dataset.t);
       });
     });
 
-    $$("#blankSeg button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        $$("#blankSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        renderBlank(b.dataset.blank);
+    ["pastTabs", "predTabs"].forEach(function (id) {
+      $$("#" + id + " button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          $$("#" + id + " button").forEach(function (x) { x.classList.toggle("on", x === b); });
+          var k = b.dataset.p;
+          var pre = id === "pastTabs" ? "#past" : "#pred";
+          $(pre + "Big").hidden = k !== "big";
+          $(pre + "Small").hidden = k !== "small";
+        });
       });
     });
-    $("#printBlank").addEventListener("click", function () { window.print(); });
-    $("#copyBlank").addEventListener("click", function () {
-      copy(blankPlain(state.blank || "big"), this);
+
+    $("#printBtn").addEventListener("click", function () { window.print(); });
+    $("#copyBtn").addEventListener("click", function () {
+      var b = window.BLANK[state.tpl];
+      var txt = b.lines.map(function (l) { return l.en; }).join("\n");
+      copy(txt, this);
     });
 
-    $("#drillNew").addEventListener("click", newDrill);    $("#drillShow").addEventListener("click", revealDrill);
-    $$("#drillRate button").forEach(function (b) {
+    $("#dNew").addEventListener("click", newDrill);
+    $("#dShow").addEventListener("click", showDrill);
+    $$("#dRate button").forEach(function (b) {
       b.addEventListener("click", function () {
         var s = loadStore();
         s.wrong.unshift({
-          tag: drill.theme.tag,
-          topic: drill.theme.topic,
-          lv: b.dataset.lv,
+          year: drill.seg.year, theme: drill.seg.theme, lv: b.dataset.lv,
           date: new Date().toLocaleDateString("zh-CN")
         });
         s.wrong = s.wrong.slice(0, 60);
-        saveStore(s);
-        renderWrong();
-        newDrill();
+        saveStore(s); renderWrong(); newDrill();
       });
     });
     $("#wrongClear").addEventListener("click", function () {
-      if (!confirm("清空默写记录？")) return;
-      saveStore({ wrong: [] });
-      renderWrong();
+      if (!confirm("清空复习清单？")) return;
+      saveStore({ wrong: [] }); renderWrong();
     });
 
     window.addEventListener("scroll", function () {
-      var y = window.scrollY || document.documentElement.scrollTop;
-      $("#appbar").classList.toggle("lift", y > 8);
-      $("#toTop").classList.toggle("on", y > 520);
+      $("#toTop").classList.toggle("on", (window.scrollY || 0) > 600);
     }, { passive: true });
-    $("#toTop").addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    $("#toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
+    renderTpl("big3");
     renderSkel();
-    renderPast();
-    renderPredict();
     renderBank();
-    renderBlank("big3");
+    renderPast();
+    renderPred();
     newDrill();
     renderWrong();
   }
