@@ -307,6 +307,73 @@ window.BLANK = {
       { no: 12, p: 3, func: "升华", en: "Only in this way can we ______.", zh: "只有这样，我们才能 ______。", must: true }
     ]
   },
+  big2: {
+    title: "大作文 · 图画（进阶版）",
+    sub: "12 句 · 13 种结构 · 固定部分 110 词左右",
+    note: "和基础版句数、位置完全一样：第几句说什么没变，变的只是每句的句法。但句法一密字数就涨，所以进阶版建议只写 10 句——第 3、9 句（标「可选」的）跳过，否则容易顶到 200 词上限。",
+    lines: [
+      {
+        no: 1, p: 1, func: "引入", s: "过去分词作状语",
+        en: "Drawn in a simple but revealing way, the picture shows ______.",
+        zh: "这幅画以简单却意味深长的方式画成，呈现的是 ______。", must: true
+      },
+      {
+        no: 2, p: 1, func: "细节", s: "独立主格 with",
+        en: "To be concrete, ______ , with ______.",
+        zh: "具体来说，______，______ 伴随其间。", must: true
+      },
+      {
+        no: 3, p: 1, func: "文字", s: "完全倒装＋定语从句",
+        en: "Below the picture runs a caption which reads \"______\", a line that further confirms this idea.",
+        zh: "图画下方有一行说明文字“______”，这句话进一步印证了这一点。", must: false
+      },
+      {
+        no: 4, p: 1, func: "点题", s: "what 主语从句",
+        en: "Obviously, what the drawer intends to convey is nothing other than the importance of ______.",
+        zh: "显然，画者想传达的正是 ______ 的重要性。", must: true
+      },
+      {
+        no: 5, p: 2, func: "承接", s: "让步插入语",
+        en: "Such a scene, though familiar to us all, is by no means rare in our daily life.",
+        zh: "这样的场景虽然我们都熟悉，在日常生活中却绝非罕见。", must: true
+      },
+      {
+        no: 6, p: 2, func: "原因一", s: "表语从句＋whether 从句",
+        en: "For one thing, ______ is what ultimately decides whether we can ______.",
+        zh: "一方面，______ 才是最终决定我们能否 ______ 的东西。", must: true
+      },
+      {
+        no: 7, p: 2, func: "原因二", s: "as 原因状语＋it 形式主语",
+        en: "For another, as ______ , it has become increasingly difficult for us to ______.",
+        zh: "另一方面，随着 ______，我们要 ______ 已变得越来越难。", must: true
+      },
+      {
+        no: 8, p: 2, func: "举例", s: "强调句 It is…that",
+        en: "It is ______ that best illustrates this point.",
+        zh: "最能说明这一点的正是 ______。", must: true
+      },
+      {
+        no: 9, p: 2, func: "反面", s: "条件状语＋时间状语",
+        en: "If we fail to realize this, we may ______ sooner or later.",
+        zh: "如果我们意识不到这一点，早晚可能会 ______。", must: false
+      },
+      {
+        no: 10, p: 3, func: "观点", s: "介词＋关系代词",
+        en: "In my view, ______ , without which ______ , is something we can no longer afford to ignore.",
+        zh: "在我看来，______——没有它，______——已是我们不能再忽视的事。", must: true
+      },
+      {
+        no: 11, p: 3, func: "建议", s: "虚拟语气 It is high time",
+        en: "Therefore, it is high time that we ______.",
+        zh: "因此，我们早该 ______ 了。（that 从句用过去式，或 should + 动词原形）", must: true
+      },
+      {
+        no: 12, p: 3, func: "升华", s: "Only 倒装",
+        en: "Only in this way can we ______.",
+        zh: "只有这样，我们才能 ______。", must: true
+      }
+    ]
+  },
   chart: {
     title: "大作文 · 图表（换掉前四句即可）",
     sub: "第 4 句之后与上面完全一样",

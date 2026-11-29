@@ -253,9 +253,24 @@
       var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
       html += '<div class="bl-row"><span class="bl-no">' + String(l.no).padStart(2, "0") + "</span>" +
         '<span class="bl-func">' + esc(l.func) + "</span>" +
-        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') + "</div>" +
+        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
+        (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
         '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div></div></div>";
     });
+    // 字数预算：只按必填句算
+    var fixed = 0, blanks = 0;
+    b.lines.forEach(function (l) {
+      if (l.must === false) return;
+      blanks += (l.en.match(/______/g) || []).length;
+      fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    });
+    var lo = fixed + blanks * 4, hi = fixed + blanks * 6;
+    var budget = "字数预算：必填句固定 <b>" + fixed + "</b> 词 + <b>" + blanks +
+      "</b> 个空，每空 4–6 词 → <b>" + lo + "–" + hi + "</b> 词";
+    if (lo > 195) budget += "　·　已在上限边缘，空里少写两个字";
+    else if (hi < 160) budget += "　·　不够 160，每空再补一两个词";
+    html += '<div class="bl-budget">' + budget + "</div>";
+
     $("#blankRoot").innerHTML = html;
     state.blank = key;
   }

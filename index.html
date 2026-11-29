@@ -523,6 +523,10 @@ tr.linkable:hover td.name{background:var(--red-soft)}
 .bl{display:inline-block;min-width:92px;border-bottom:1.5px solid var(--red);height:1.02em;
   vertical-align:-2px;margin:0 3px}
 .bl-note{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 8px;padding-left:11px;border-left:2px solid var(--line-mid)}
+.sk-opt.st{color:var(--red);border-color:rgba(179,18,27,.35);background:var(--red-soft);margin-left:3px}
+.bl-budget{font-size:12px;line-height:1.8;color:var(--muted);background:var(--surface-2);
+  border-left:2px solid var(--red);padding:7px 11px;margin:0 0 16px}
+.bl-budget b{color:var(--ink);font-weight:700}
 
 /* 打印 */
 @media print{
@@ -659,15 +663,42 @@ tr.linkable:hover td.name{background:var(--red-soft)}
     </p>
     <div class="btn-row" style="padding:14px 0;align-items:center">
       <div class="seg" id="blankSeg">
-        <button data-blank="big" class="on">大作文 · 图画</button>
-        <button data-blank="chart">大作文 · 图表</button>
-        <button data-blank="letter">小作文 · 书信</button>
+        <button data-blank="big" class="on">大作文 · 基础</button>
+        <button data-blank="big2">大作文 · 进阶</button>
+        <button data-blank="chart">图表</button>
+        <button data-blank="letter">小作文</button>
       </div>
       <div class="grow"></div>
       <button class="btn" id="printBlank">打印这一页</button>
       <button class="btn primary" id="copyBlank">复制纯英文</button>
     </div>
-    <div id="blankRoot" style="padding-bottom:60px"></div>
+    <div id="blankRoot" style="padding-bottom:16px"></div>
+
+    <div class="sec-head" style="margin-bottom:0;margin-top:30px">
+      <span class="sec-idx">接</span>
+      <span class="sec-title">衔接词轮换表</span>
+      <span class="sec-page">同一个位置，换着说</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      阅卷老师真正反感的不是模板，是**每篇都一模一样**。同一位置轮换使用，雷同感会掉一大半。
+      右边一栏是替身，两个都记住就够用。
+    </p>
+    <div class="tbl-wrap" style="margin-bottom:60px">
+      <table>
+        <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
+        <tbody>
+          <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
+          <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
+          <tr><td>让步</td><td>5</td><td>Such a scene, though familiar to us all,</td><td>Familiar as such a scene is,</td></tr>
+          <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
+          <tr><td>原因</td><td>7</td><td>as ……</td><td>now that …… / given that ……</td></tr>
+          <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
+          <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
+          <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
+          <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -1096,6 +1127,73 @@ window.BLANK = {
       { no: 10, p: 3, func: "观点", en: "In my view, ______ is something we can no longer afford to ignore.", zh: "在我看来，______ 已是我们不能再忽视的事。", must: true },
       { no: 11, p: 3, func: "建议", en: "Therefore, it is advisable for us to ______.", zh: "因此，建议我们 ______。", must: true },
       { no: 12, p: 3, func: "升华", en: "Only in this way can we ______.", zh: "只有这样，我们才能 ______。", must: true }
+    ]
+  },
+  big2: {
+    title: "大作文 · 图画（进阶版）",
+    sub: "12 句 · 13 种结构 · 固定部分 110 词左右",
+    note: "和基础版句数、位置完全一样：第几句说什么没变，变的只是每句的句法。但句法一密字数就涨，所以进阶版建议只写 10 句——第 3、9 句（标「可选」的）跳过，否则容易顶到 200 词上限。",
+    lines: [
+      {
+        no: 1, p: 1, func: "引入", s: "过去分词作状语",
+        en: "Drawn in a simple but revealing way, the picture shows ______.",
+        zh: "这幅画以简单却意味深长的方式画成，呈现的是 ______。", must: true
+      },
+      {
+        no: 2, p: 1, func: "细节", s: "独立主格 with",
+        en: "To be concrete, ______ , with ______.",
+        zh: "具体来说，______，______ 伴随其间。", must: true
+      },
+      {
+        no: 3, p: 1, func: "文字", s: "完全倒装＋定语从句",
+        en: "Below the picture runs a caption which reads \"______\", a line that further confirms this idea.",
+        zh: "图画下方有一行说明文字“______”，这句话进一步印证了这一点。", must: false
+      },
+      {
+        no: 4, p: 1, func: "点题", s: "what 主语从句",
+        en: "Obviously, what the drawer intends to convey is nothing other than the importance of ______.",
+        zh: "显然，画者想传达的正是 ______ 的重要性。", must: true
+      },
+      {
+        no: 5, p: 2, func: "承接", s: "让步插入语",
+        en: "Such a scene, though familiar to us all, is by no means rare in our daily life.",
+        zh: "这样的场景虽然我们都熟悉，在日常生活中却绝非罕见。", must: true
+      },
+      {
+        no: 6, p: 2, func: "原因一", s: "表语从句＋whether 从句",
+        en: "For one thing, ______ is what ultimately decides whether we can ______.",
+        zh: "一方面，______ 才是最终决定我们能否 ______ 的东西。", must: true
+      },
+      {
+        no: 7, p: 2, func: "原因二", s: "as 原因状语＋it 形式主语",
+        en: "For another, as ______ , it has become increasingly difficult for us to ______.",
+        zh: "另一方面，随着 ______，我们要 ______ 已变得越来越难。", must: true
+      },
+      {
+        no: 8, p: 2, func: "举例", s: "强调句 It is…that",
+        en: "It is ______ that best illustrates this point.",
+        zh: "最能说明这一点的正是 ______。", must: true
+      },
+      {
+        no: 9, p: 2, func: "反面", s: "条件状语＋时间状语",
+        en: "If we fail to realize this, we may ______ sooner or later.",
+        zh: "如果我们意识不到这一点，早晚可能会 ______。", must: false
+      },
+      {
+        no: 10, p: 3, func: "观点", s: "介词＋关系代词",
+        en: "In my view, ______ , without which ______ , is something we can no longer afford to ignore.",
+        zh: "在我看来，______——没有它，______——已是我们不能再忽视的事。", must: true
+      },
+      {
+        no: 11, p: 3, func: "建议", s: "虚拟语气 It is high time",
+        en: "Therefore, it is high time that we ______.",
+        zh: "因此，我们早该 ______ 了。（that 从句用过去式，或 should + 动词原形）", must: true
+      },
+      {
+        no: 12, p: 3, func: "升华", s: "Only 倒装",
+        en: "Only in this way can we ______.",
+        zh: "只有这样，我们才能 ______。", must: true
+      }
     ]
   },
   chart: {
@@ -1577,9 +1675,24 @@ window.BANK = [
       var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
       html += '<div class="bl-row"><span class="bl-no">' + String(l.no).padStart(2, "0") + "</span>" +
         '<span class="bl-func">' + esc(l.func) + "</span>" +
-        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') + "</div>" +
+        '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
+        (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
         '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div></div></div>";
     });
+    // 字数预算：只按必填句算
+    var fixed = 0, blanks = 0;
+    b.lines.forEach(function (l) {
+      if (l.must === false) return;
+      blanks += (l.en.match(/______/g) || []).length;
+      fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    });
+    var lo = fixed + blanks * 4, hi = fixed + blanks * 6;
+    var budget = "字数预算：必填句固定 <b>" + fixed + "</b> 词 + <b>" + blanks +
+      "</b> 个空，每空 4–6 词 → <b>" + lo + "–" + hi + "</b> 词";
+    if (lo > 195) budget += "　·　已在上限边缘，空里少写两个字";
+    else if (hi < 160) budget += "　·　不够 160，每空再补一两个词";
+    html += '<div class="bl-budget">' + budget + "</div>";
+
     $("#blankRoot").innerHTML = html;
     state.blank = key;
   }
