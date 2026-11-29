@@ -307,6 +307,107 @@ window.BLANK = {
       { no: 12, p: 3, func: "升华", en: "Only in this way can we ______.", zh: "只有这样，我们才能 ______。", must: true }
     ]
   },
+  big3: {
+    title: "大作文 · 图画（稳妥版 · 推荐）",
+    sub: "12 句 · 8 种结构 · 只升级 5 句",
+    note: "在基础版上只动第 1、4、6、7、8 五句，其余七句保持最笨最安全的写法。结构从 3 种变 8 种，每一句都写得对得起「不会写错」四个字。注意固定部分只有 100 词，所以每个空都要填到 6 个词左右，下面两篇范文分别是 168 和 173 词，照着那个密度填。",
+    lines: [
+      {
+        no: 1, p: 1, func: "引入", s: "过去分词作状语", must: true,
+        en: "Drawn in a simple but revealing way, the picture shows ______.",
+        zh: "这幅画以简单却意味深长的方式画成，呈现的是 ______。",
+        fill: "一句话：谁在做什么",
+        warn: "开头是 Drawn，不是 Drawing。Drawing 会变成“画自己在画”，必错。"
+      },
+      {
+        no: 2, p: 1, func: "细节", must: true,
+        en: "To be concrete, ______.",
+        zh: "具体来说，______。",
+        fill: "一句话：表情、动作、手里的东西",
+        warn: "这里必须出现图上特有的东西，写“很认真”“很努力”等于没写。"
+      },
+      {
+        no: 3, p: 1, func: "文字", must: false,
+        en: "Below the picture, a caption reads \"______\", which further confirms this idea.",
+        zh: "图画下方有一行说明文字“______”，进一步印证了这一点。",
+        fill: "那句话的英文意译，不要加引号",
+        warn: "图上有文字才写；没有这句就整句删掉。"
+      },
+      {
+        no: 4, p: 1, func: "点题", s: "what 主语从句", must: true,
+        en: "Obviously, what the drawer intends to convey is the importance of ______.",
+        zh: "显然，画者想传达的是 ______ 的重要性。",
+        fill: "名词短语：主题词",
+        warn: "what 从句里不要再塞 that；convey 后面直接 is，别加 it。"
+      },
+      {
+        no: 5, p: 2, func: "承接", must: true,
+        en: "This is by no means a rare scene in our daily life, and it deserves a second thought.",
+        zh: "这在日常生活中绝非罕见，也值得我们多想一层。",
+        fill: "不用填",
+        warn: "背死，一个字不改。"
+      },
+      {
+        no: 6, p: 2, func: "原因一", s: "表语从句＋whether 从句", must: true,
+        en: "For one thing, ______ is what ultimately decides whether we can ______.",
+        zh: "一方面，______ 才是最终决定我们能否 ______ 的东西。",
+        fill: "空1 名词短语；空2 动词原形短语",
+        warn: "空 2 只能写动词短语，写成完整句子就错。"
+      },
+      {
+        no: 7, p: 2, func: "原因二", s: "形式宾语 it", must: true,
+        en: "For another, ______ makes it increasingly difficult for people to ______.",
+        zh: "另一方面，______ 使人们越来越难以 ______。",
+        fill: "空1 名词短语（外部原因）；空2 动词原形短语",
+        warn: "it 不能省。积极类主题改成 makes it much easier for people to，去掉 increasingly。"
+      },
+      {
+        no: 8, p: 2, func: "举例", s: "强调句 It is…that", must: true,
+        en: "It is ______ that best illustrates this point.",
+        zh: "最能说明这一点的正是 ______。",
+        fill: "名词短语：一个人、一件事或一段经历",
+        warn: "that 后面直接跟 best，不能再加主语；强调人也可以用 who，但用 that 最保险。"
+      },
+      {
+        no: 9, p: 2, func: "反面", must: false,
+        en: "If we fail to realize this, we may ______.",
+        zh: "如果我们意识不到这一点，我们可能会 ______。",
+        fill: "动词原形短语",
+        warn: "字数不够时再开，开了大约多 15 词。"
+      },
+      {
+        no: 10, p: 3, func: "观点", must: true,
+        en: "In my view, ______ is something we can no longer afford to ignore.",
+        zh: "在我看来，______ 已是我们不能再忽视的事。",
+        fill: "名词短语：主题词",
+        warn: "afford to ignore 一起背，别拆开。"
+      },
+      {
+        no: 11, p: 3, func: "建议", s: "形式主语 it", must: true,
+        en: "Therefore, it is advisable for us to ______.",
+        zh: "因此，建议我们 ______。",
+        fill: "动词原形短语：一个具体动作",
+        warn: "写“重视”“加强”这类空话不加分，要写能立刻做出来的动作。"
+      },
+      {
+        no: 12, p: 3, func: "升华", s: "Only 倒装", must: true,
+        en: "Only in this way can we ______.",
+        zh: "只有这样，我们才能 ______。",
+        fill: "动词原形短语",
+        warn: "can 后面是原形，别写 can we achieved。"
+      }
+    ],
+    samples: [
+      {
+        tag: "正面题材 · 坚持",
+        en: "Drawn in a simple but revealing way, the picture shows a young man climbing a steep mountain alone. To be concrete, he is moving upward step by step, and sweat is running down his face. Obviously, what the drawer intends to convey is the importance of persistence.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, persistence is what ultimately decides whether we can reach the goal we have set for ourselves. For another, the fast pace of modern life makes it increasingly difficult for people to stay with one thing long enough to see any result. It is the story of my roommate that best illustrates this point.\n\nIn my view, persistence is something we can no longer afford to ignore. Therefore, it is advisable for us to set a clear goal and keep moving towards it, however slow we may be. Only in this way can we turn our daily efforts into real achievements."
+      },
+      {
+        tag: "负面题材 · 手机",
+        en: "Drawn in a simple but revealing way, the picture shows a family sitting around a dinner table, each of them staring at a phone. To be concrete, nobody looks up or says a word to the others. Obviously, what the drawer intends to convey is the importance of the proper use of technology.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, self-control is what ultimately decides whether we can keep the people we love close to us. For another, endless entertainment on our phones makes it increasingly difficult for people to put them down at the dinner table. It is a scene from my own family that best illustrates this point.\n\nIn my view, the proper use of technology is something we can no longer afford to ignore. Therefore, it is advisable for us to set a fixed time every day to put our phones away. Only in this way can we let technology serve us instead of controlling us."
+      }
+    ]
+  },
   big2: {
     title: "大作文 · 图画（进阶版）",
     sub: "12 句 · 13 种结构 · 固定部分 110 词左右",

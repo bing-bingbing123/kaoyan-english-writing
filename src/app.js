@@ -252,12 +252,14 @@
         lastP = l.p;
       }
       var en = esc(l.en).replace(/______/g, '<span class="bl"></span>').replace(/\n/g, "<br>");
+      var hint = l.fill || hints[l.no];
       html += '<div class="bl-row"><span class="bl-no">' + String(l.no).padStart(2, "0") + "</span>" +
         '<span class="bl-func">' + esc(l.func) + "</span>" +
         '<div><div class="bl-en">' + en + (l.must ? "" : ' <span class="sk-opt">可选</span>') +
         (l.s ? ' <span class="sk-opt st">' + esc(l.s) + "</span>" : "") + "</div>" +
         '<div class="bl-zh">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
-        (hints[l.no] ? '<div class="bl-fill">填：' + esc(hints[l.no]) + "</div>" : "") +
+        (hint ? '<div class="bl-fill">填：' + esc(hint) + "</div>" : "") +
+        (l.warn ? '<div class="bl-warn">⚠ ' + esc(l.warn) + "</div>" : "") +
         "</div></div>";
     });
     // 字数预算：只按必填句算
@@ -267,12 +269,22 @@
       blanks += (l.en.match(/______/g) || []).length;
       fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
     });
-    var lo = fixed + blanks * 4, hi = fixed + blanks * 6;
-    var budget = "字数预算：必填句固定 <b>" + fixed + "</b> 词 + <b>" + blanks +
-      "</b> 个空，每空 4–6 词 → <b>" + lo + "–" + hi + "</b> 词";
-    if (lo > 195) budget += "　·　已在上限边缘，空里少写两个字";
-    else if (hi < 160) budget += "　·　不够 160，每空再补一两个词";
+    var w5 = fixed + blanks * 5, w6 = fixed + blanks * 6, w7 = fixed + blanks * 7;
+    var budget = "字数预算：固定 <b>" + fixed + "</b> 词 + <b>" + blanks + "</b> 个空 → 每空 5 词 <b>" +
+      w5 + "</b>，6 词 <b>" + w6 + "</b>，7 词 <b>" + w7 + "</b>";
+    if (w6 < 160) budget += "　·　<b>每空要写到 6 词以上才够 160</b>";
+    else if (w5 > 200) budget += "　·　每空写 5 词就顶上限，别再补";
+    else budget += "　·　每空 5–6 词最稳";
     html += '<div class="bl-budget">' + budget + "</div>";
+
+    if (b.samples && b.samples.length) {
+      html += '<div class="bl-sec">填好的范文</div>';
+      b.samples.forEach(function (sp) {
+        html += '<div class="sm-card"><div class="sm-h"><span class="sk-opt st">' + esc(sp.tag) + "</span>" +
+          '<span class="sm-wc">' + countWords(sp.en) + " 词</span></div>" +
+          '<div class="essay">' + essayHTML(sp.en) + "</div></div>";
+      });
+    }
 
     $("#blankRoot").innerHTML = html;
     state.blank = key;
@@ -580,7 +592,7 @@
     renderPast();
     renderBank();
     renderBuild();
-    renderBlank("big");
+    renderBlank("big3");
     newDrill();
     renderWrong();
   }

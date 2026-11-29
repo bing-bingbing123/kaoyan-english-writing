@@ -148,6 +148,13 @@
   border-left:2px solid var(--red);padding:7px 11px;margin:0 0 16px}
 .bl-budget b{color:var(--ink);font-weight:700}
 .bl-fill{font-size:10.5px;color:var(--red);margin-top:3px;opacity:.85}
+.bl-warn{font-size:10.5px;color:#8a4a17;margin-top:2px;line-height:1.7;opacity:.9}
+
+/* 填好的范文卡 */
+.sm-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:18px 22px 20px;margin-bottom:14px}
+.sm-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sm-wc{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
 
 /* 打印 */
 @media print{
