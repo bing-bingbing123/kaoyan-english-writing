@@ -125,109 +125,6 @@
     return s.replace(/\n+/g, " ").trim().split(/\s+/).filter(Boolean).length;
   }
 
-  /* ---------------- 拼装器：成文区 ---------------- */
-  function renderPaper() {
-    var t = themeById(state.themeId);
-    var type = state.type;
-    var doc = buildDoc(type, t, state.full);
-    var isLetter = type === "letter", isNotice = type === "notice";
-
-    var html = "";
-    if (doc.center) html += '<p class="center">' + doc.center.enH + "</p>";
-    doc.paras.forEach(function (p, idx) {
-      if (!p || !p.length) return;
-      html += '<p data-p="' + idx + '">' + p.map(function (r) { return r.enH; }).join(" ") + "</p>";
-      if (state.zh) {
-        html += '<p class="tr">' + p.map(function (r) { return esc(r.zhP); }).join(" ") + "</p>";
-      }
-    });
-    if (doc.signs.length) {
-      html += '<div class="sign">' + doc.signs.map(function (r) { return r.enH; }).join("<br>") + "</div>";
-    }
-    $("#paperBody").innerHTML = html;
-
-    var plain = plainDoc(doc);
-    var n = countWords(plain);
-    var isSmall = isLetter || isNotice;
-    var lo = isSmall ? 90 : 160, hi = isSmall ? 120 : 200;
-
-    var wc = $("#wc");
-    wc.innerHTML = "<b>" + n + "</b><span>词 / 建议 " + lo + "–" + hi + "</span>";
-    wc.className = "wc" + (n > hi ? " over" : "");
-
-    var note = $("#wcNote");
-    if (n > hi) note.innerHTML = "超出 " + (n - hi) + " 词。关掉「完整版」，或删掉 If we fail… 那一句。";
-    else if (n < lo) note.innerHTML = "还差 " + (lo - n) + " 词。打开「完整版」，会补上两句可选句。";
-    else note.innerHTML = "字数在安全区间，考场上照这个长度写。";
-
-    $("#paperTitle").textContent = isSmall
-      ? (isLetter ? "书信 · 回复型" : "通知")
-      : "大作文 · " + window.SKEL[type].name;
-    $("#skHint").textContent = window.SKEL[type].hint;
-  }
-
-  /* ---------------- 拼装器：控制区（只在切题型时重建） ---------------- */
-  function field(k, label, val) {
-    return '<div class="field"><label>' + esc(label) + "</label>" +
-      '<input data-k="' + k + '" value="' + esc(val) + '"></div>';
-  }
-
-  function renderCtrl() {
-    var type = state.type;
-    var t = themeById(state.themeId);
-    var isLetter = type === "letter", isNotice = type === "notice";
-
-    $("#themeName").textContent = t.tag + " · " + t.topic;
-    $("#themeBox").hidden = isLetter || isNotice;
-
-    var extra = $("#ctrlExtra");
-    if (type === "chart" || type === "picChart") {
-      extra.innerHTML = '<div class="ctrl-t">图表数据</div>' +
-        field("chartIntro", "图表讲的是什么", state.chart.chartIntro) +
-        field("data1", "数据 1（占比 / 变化）", state.chart.data1) +
-        field("data2", "数据 2（关注点 / 排序）", state.chart.data2);
-    } else if (isLetter) {
-      extra.innerHTML = '<div class="ctrl-t">书信要点</div>' +
-        field("name", "收信人", state.letter.name) +
-        field("topic", "主题（一句话）", state.letter.topic) +
-        field("point1", "要点 1", state.letter.point1) +
-        field("point2", "要点 2", state.letter.point2) +
-        field("point3", "要点 3", state.letter.point3);
-    } else if (isNotice) {
-      extra.innerHTML = '<div class="ctrl-t">通知要素</div>' +
-        field("purpose", "目的", state.notice.purpose) +
-        field("activity", "活动", state.notice.activity) +
-        field("place", "地点", state.notice.place) +
-        field("time", "时间", state.notice.time) +
-        field("contact", "报名处", state.notice.contact) +
-        field("deadline", "截止", state.notice.deadline);
-    } else {
-      extra.innerHTML = "";
-    }
-
-    var group = isLetter ? state.letter : isNotice ? state.notice : state.chart;
-    extra.hidden = !extra.innerHTML.trim();
-    $$("input", extra).forEach(function (inp) {
-      inp.addEventListener("input", function () {
-        group[inp.dataset.k] = inp.value;
-        renderPaper();           // 只重绘成文，不动输入框，焦点不丢
-      });
-    });
-  }
-
-  function renderBuild() {
-    var t = themeById(state.themeId);
-    if (!usable(state.type, t)) {
-      var pool = window.THEMES.filter(function (x) { return usable(state.type, x); });
-      if (pool.length) state.themeId = pool[0].id;
-    }
-    renderCtrl();
-    renderPaper();
-    $$("#themeList .th-btn").forEach(function (b) {
-      b.classList.toggle("on", b.dataset.id === state.themeId);
-    });
-  }
-
   /* ---------------- 填空版裸模板 ---------------- */
   function blankPlain(key) {
     var b = window.BLANK[key], paras = [], lastP = null;
@@ -333,43 +230,6 @@
     ["negative", "反面后果"], ["suggestion", "建议动作"], ["result", "升华结果"]
   ];
 
-  function renderThemes() {
-    var root = $("#themeRoot"), html = "";
-    window.THEMES.forEach(function (t) {
-      html += '<div class="theme-card" data-id="' + t.id + '">' +
-        '<div class="tc-h"><span class="tc-tag">' + esc(t.tag) + '</span><span class="tc-tone">' + esc(t.tone) + "</span></div>" +
-        '<div class="tc-topic">' + esc(t.topic) + "</div>" +
-        '<div class="tc-body">';
-      FIELDS.forEach(function (f) {
-        if (t[f[0]] == null) return;
-        html += '<div class="tc-row"><span class="k">' + esc(f[1]) + '</span><span class="v">' + esc(t[f[0]]) + "</span></div>";
-      });
-      html += "</div>" +
-        '<div class="tc-f"><button class="btn th-btn" data-id="' + t.id + '">展开</button>' +
-        '<button class="btn primary use-btn" data-id="' + t.id + '">拿去拼装</button></div></div>';
-    });
-    root.innerHTML = html;
-
-    $$(".theme-card .th-btn", root).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var card = b.closest(".theme-card");
-        card.classList.toggle("open");
-        b.textContent = card.classList.contains("open") ? "收起" : "展开";
-      });
-    });
-    $$(".use-btn", root).forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.themeId = b.dataset.id;
-        if (state.type === "letter" || state.type === "notice") {
-          state.type = "pic";
-          $$("#typeSeg button").forEach(function (x) { x.classList.toggle("on", x.dataset.type === "pic"); });
-        }
-        switchView("build");
-        renderBuild();
-      });
-    });
-  }
-
   /* ---------------- 真题 ---------------- */
   function essayHTML(text) {
     return text.split(/\n\n/).map(function (p) {
@@ -384,7 +244,9 @@
       }).join("");
       return '<div class="past-card' + (i === 0 ? " open" : "") + '">' +
         '<div class="past-h"><span class="past-y">' + e.year + "</span>" +
-        '<span class="past-meta"><span class="chip len">' + esc(e.type) + '</span><span class="chip trig">' + esc(e.theme) + "</span></span></div>" +
+        '<span class="past-meta"><span class="chip len">' + esc(e.type) + '</span><span class="chip trig">' + esc(e.theme) + "</span>" +
+        (window.PAST_SCORE && window.PAST_SCORE[e.year] ? '<span class="chip len">自评 ' + esc(window.PAST_SCORE[e.year]) + "</span>" : "") +
+        "</span></div>" +
         '<div class="past-b"><p class="past-brief">' + esc(e.brief) + "</p>" +
         '<table class="past-map"><thead><tr><th>位置</th><th>用哪句</th><th>槽里填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
         '<div class="essay">' + essayHTML(e.essay) + "</div>" +
@@ -413,6 +275,45 @@
         } else {
           window.PAST.small.forEach(function (x) { if (String(x.year) === s) txt = x.essay; });
         }
+        if (txt) copy(txt, b);
+      });
+    });
+  }
+
+  /* ---------------- 预测套用 ---------------- */
+  function renderPredict() {
+    $("#predBig").innerHTML = window.PREDICT.big.map(function (e, i) {
+      var map = e.map.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
+      }).join("");
+      return '<div class="past-card' + (i === 0 ? " open" : "") + '">' +
+        '<div class="past-h"><span class="past-y">' + esc(e.type) + "</span>" +
+        '<span class="past-meta"><span class="chip trig">' + esc(e.tag) + "</span>" +
+        '<span class="chip len">自评 ' + esc(e.score) + "</span></span></div>" +
+        '<div class="past-b"><p class="past-brief">' + esc(e.why) + "</p>" +
+        '<table class="past-map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
+        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
+        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+    }).join("");
+
+    $("#predSmall").innerHTML = window.PREDICT.small.map(function (e) {
+      return '<div class="past-card">' +
+        '<div class="past-h"><span class="past-y">' + esc(e.type) + "</span>" +
+        '<span class="past-meta"><span class="chip trig">' + esc(e.tag) + "</span></span></div>" +
+        '<div class="past-b"><p class="past-brief">' + esc(e.why) + "</p>" +
+        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
+        '<span class="bar-txt">' + countWords(e.essay) + " 词</span></div></div></div>";
+    }).join("");
+
+    $$(".past-h").forEach(function (h) {
+      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
+    });
+    $$(".copy-pred").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.id, txt = "";
+        window.PREDICT.big.concat(window.PREDICT.small).forEach(function (x) { if (x.id === id) txt = x.essay; });
         if (txt) copy(txt, b);
       });
     });
@@ -518,26 +419,13 @@
       b.addEventListener("click", function () { switchView(b.dataset.view); });
     });
 
-    $$("#typeSeg button").forEach(function (b) {
+    $$("#predSeg button").forEach(function (b) {
       b.addEventListener("click", function () {
-        state.type = b.dataset.type;
-        $$("#typeSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        renderBuild();
+        $$("#predSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        var k = b.dataset.pred;
+        $("#predBig").hidden = k !== "big";
+        $("#predSmall").hidden = k !== "small";
       });
-    });
-
-    $("#fullToggle").addEventListener("change", function (e) { state.full = e.target.checked; renderPaper(); });
-    $("#zhToggle").addEventListener("change", function (e) { state.zh = e.target.checked; renderPaper(); });
-
-    $("#copyEssay").addEventListener("click", function () {
-      copy(plainDoc(buildDoc(state.type, themeById(state.themeId), state.full)), this);
-    });
-
-    $("#themeList").innerHTML = window.THEMES.map(function (t) {
-      return '<button class="chip trig th-btn" data-id="' + t.id + '">' + esc(t.tag) + "</button>";
-    }).join("");
-    $$("#themeList .th-btn").forEach(function (b) {
-      b.addEventListener("click", function () { state.themeId = b.dataset.id; renderBuild(); });
     });
 
     $$("#pastSeg button").forEach(function (b) {
@@ -592,10 +480,9 @@
     });
 
     renderSkel();
-    renderThemes();
     renderPast();
+    renderPredict();
     renderBank();
-    renderBuild();
     renderBlank("big3");
     newDrill();
     renderWrong();

@@ -13,6 +13,7 @@ const legacyCss = read('legacy.css');
 const extraCss = read('extra.css');
 const body = read('body.html');
 const data = read('data.js');
+const predict = read('predict.js');
 const app = read('app.js');
 
 const HEAD = `<!doctype html>
@@ -38,6 +39,8 @@ const out =
   body +
   '\n<script>\n' +
   data +
+  '\n</script>\n<script>\n' +
+  predict +
   '\n</script>\n<script>\n' +
   app +
   '\n</script>\n</body>\n</html>\n';
