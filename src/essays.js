@@ -5,7 +5,7 @@
 
 (function () {
   var TAIL = [
-    { p: 2, t: "This is by no means a rare scene in our daily life, and it deserves a second thought." },
+    { p: 2, t: "Such scenes are far from rare in real life: {}." },
     { p: 2, t: "For one thing, {} is what ultimately decides whether we can {}." },
     { p: 2, t: "For another, {} makes it increasingly difficult for people to {}." },
     { p: 2, t: "It is {} that best illustrates this point." },
@@ -69,6 +69,7 @@
         "he is moving upward step by step, and sweat is running down his face",
         null,
         "persistence",
+        "a classmate of mine trained for the marathon for a whole year without missing a morning",
         "persistence",
         "reach the goal we have set for ourselves",
         "the fast pace of modern life",
@@ -89,6 +90,7 @@
         "nobody looks up or says a word to the others",
         null,
         "the proper use of technology",
+        "at almost every dinner table I know, three people are looking at three screens",
         "self-control",
         "keep the people we love close to us",
         "endless entertainment on our phones",
@@ -114,6 +116,7 @@
         "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",
         "convenience ranks first at 39.3%, followed by safety at 32.8% and price at 10.7%",
         "technology in elderly care is drawing more and more attention",
+        "every family I know has bought some device for an elderly parent",
         "an ageing population",
         "meet the growing need for care",
         "the rapid advance of artificial intelligence",
@@ -121,7 +124,7 @@
         "my grandmother's first care robot",
         null,
         "the application of technology in elderly care",
-        "test every device with the people who will use it",
+        "test every device with the people who use it",
         "give the elderly both safety and dignity"
       ]
     },
@@ -138,6 +141,7 @@
         "a father watches TV while shouting at his son to study harder",
         "the same father sits quietly beside his son, reading",
         "the influence of a parent's example",
+        "in many families the father's words and his evenings point in opposite directions",
         "what parents actually do",
         "a child grows up believing that effort pays off",
         "the long hours parents spend at work",
@@ -163,6 +167,7 @@
         "the number of parks in one city, which rose from 406 in 2020 to 607 in 2022",
         "the figure climbed by nearly fifty percent in only two years",
         "keeping fit is becoming part of daily life",
+        "on weekday evenings the new park is full of people who never exercised before",
         "regular exercise",
         "keep both body and mind in shape",
         "daily work pressure",
@@ -188,6 +193,7 @@
         "every face is turned forward, and nobody looks at the shore",
         null,
         "cooperation",
+        "the rowing team of my university wins every year, and nobody remembers a single star",
         "trust between people",
         "finish something bigger than any of us could manage alone",
         "the habit of working alone",
@@ -213,6 +219,7 @@
         "the one on the left shakes his head, while the other has already picked up a leaflet",
         null,
         "an open mind towards knowledge",
+        "the lecture that changed my direction was one I almost skipped",
         "curiosity",
         "meet the idea that later changes our direction",
         "the pressure to master one narrow skill",

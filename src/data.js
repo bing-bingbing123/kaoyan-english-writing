@@ -297,7 +297,7 @@ window.BLANK = {
       { no: 2, p: 1, func: "细节", en: "To be concrete, ______.", zh: "具体来说，______。", must: true },
       { no: 3, p: 1, func: "文字", en: "Below the picture, a caption reads \"______\", which further confirms this idea.", zh: "图画下方有一句说明文字“______”，进一步印证了这一点。", must: false },
       { no: 4, p: 1, func: "点题", en: "Obviously, what the drawer intends to convey is the importance of ______.", zh: "显然，画者想传达的是______的重要性。", must: true },
-      { no: 5, p: 2, func: "承接", en: "This is by no means a rare scene in our daily life.", zh: "这在日常生活中绝非罕见。", must: true },
+      { no: 5, p: 2, func: "承接", en: "Such scenes are far from rare in real life: ______.", zh: "这样的场景在现实里并不少见：______。", must: true, fill: "一句话，写你在生活里见过的一次（谁、在哪、在做什么）", warn: "别写“大家都知道”“人人都这样”。要具体到一个场景，让老师脑子里有画面。" },
       { no: 6, p: 2, func: "原因一", en: "For one thing, ______ plays a decisive role in ______.", zh: "一方面，______ 在 ______ 中起决定作用。", must: true },
       { no: 7, p: 2, func: "原因二", en: "For another, ______ makes it increasingly difficult for people to ______.", zh: "另一方面，______ 使人们越来越难以 ______。", must: true },
       { no: 8, p: 2, func: "举例", en: "A case in point is that ______.", zh: "一个恰当的例子是，______。", must: true },
@@ -342,10 +342,10 @@ window.BLANK = {
       },
       {
         no: 5, p: 2, func: "承接", must: true,
-        en: "This is by no means a rare scene in our daily life, and it deserves a second thought.",
-        zh: "这在日常生活中绝非罕见，也值得我们多想一层。",
-        fill: "不用填",
-        warn: "背死，一个字不改。"
+        en: "Such scenes are far from rare in real life: ______.",
+        zh: "这样的场景在现实里并不少见：______。",
+        fill: "一句话，写你在生活里见过的一次（谁、在哪、在做什么）",
+        warn: "别写“大家都知道”“人人都这样”。要具体到一个场景，让老师脑子里有画面。"
       },
       {
         no: 6, p: 2, func: "原因一", s: "表语从句＋whether 从句", must: true,
