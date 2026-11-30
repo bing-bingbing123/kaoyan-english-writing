@@ -95,6 +95,18 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .blk{display:inline-block;min-width:96px;height:1.02em;vertical-align:-2px;margin:0 4px;
   border-bottom:2px solid var(--red);background:linear-gradient(180deg,transparent 78%,rgba(179,39,31,.09) 78%)}
 
+/* 新框架：句位 / 写法 / 语法形态 */
+.tl-func{font-size:11px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:7px}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0}
+.opt+.opt{border-top:1px dashed #efe7d6;margin-top:4px}
+.otag{font-size:12px;color:var(--faint);line-height:1.9;text-align:center}
+.opt.main .otag{color:var(--red)}
+.opt:not(.main) .tl-en{color:var(--ink2)}
+.tl-ex{font-size:11.5px;color:#8a6d1f;line-height:1.7;margin-top:3px}
+.slot{display:inline-block;border-bottom:2px solid var(--red);padding:0 5px;margin:0 2px;
+  min-width:40px;background:var(--red-soft);vertical-align:-2px}
+.slot i{font-style:normal;font-size:11px;color:var(--red);letter-spacing:0}
+
 /* ---------- 范文 / 成文 ---------- */
 .essay{font-family:var(--serif);font-size:17px;line-height:2;color:var(--ink);letter-spacing:.01em}
 .essay p{margin:0 0 16px;text-indent:0}
@@ -240,7 +252,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
   <div class="top-in">
     <nav class="nav" id="nav">
       <button class="on" data-v="tpl">模板</button>
-      <button data-v="past">近五年真题</button>
+      <button data-v="past">范文示范</button>
       <button data-v="pred">预测</button>
     </nav>
   </div>
@@ -257,10 +269,10 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
     </div>
 
     <div class="tabs" id="tplTabs">
-      <button data-t="big3" class="on">大作文 · 稳妥</button>
-      <button data-t="big">大作文 · 基础</button>
-      <button data-t="big2">大作文 · 进阶</button>
+      <button data-t="pic" class="on">单图图画</button>
+      <button data-t="two">双图对比</button>
       <button data-t="chart">图表</button>
+      <button data-t="picChart">图画＋图表</button>
       <button data-t="letter">书信</button>
       <button data-t="notice">通知</button>
       <span class="sp"></span>
@@ -341,12 +353,12 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 <section class="view" id="v-past">
   <div class="wrap">
     <div class="head">
-      <h1>近五年真题 · 逐句拆解</h1>
-      <p>红字是骨架，黑字是当年填进去的内容。看清哪些是背的、哪些是临场写的，你就知道考场上该动哪里。</p>
+      <h1>范文示范 · 逐句拆解</h1>
+      <p>红字是骨架，黑字是填进去的内容。四种题型各一篇，2024、2026 用的是真题数据。</p>
     </div>
     <div class="tabs" id="pastTabs">
-      <button data-p="big" class="on">大作文 · 2022–2026</button>
-      <button data-p="small">小作文 · 2024–2026</button>
+      <button data-p="big" class="on">大作文 · 4 套</button>
+      <button data-p="small">小作文 · 3 篇</button>
     </div>
     <div id="pastBig" style="padding-top:20px"></div>
     <div id="pastSmall" hidden style="padding-top:20px"></div>
@@ -1217,52 +1229,130 @@ window.BANK = [
 </script>
 <script>
 /* ============================================================
-   分句数据：每篇成文 = 骨架（红） + 填入内容（黑）
-   FRAME 里的 {} 就是学生的填写位，按出现顺序对应 fills
+   新框架 v3 · 四种题型 × 12 句位 × 每个句位 2 个写法
+   句子骨架取自石雷鹏《大作文必背功能句》（第 102 页起），
+   空位标注语法形态，如 {sb. + doing sth.}
    ============================================================ */
-
 (function () {
-  var TAIL = [
-    { p: 2, t: "Such scenes are far from rare in real life: {}." },
-    { p: 2, t: "For one thing, {} is what ultimately decides whether we can {}." },
-    { p: 2, t: "For another, {} makes it increasingly difficult for people to {}." },
-    { p: 2, t: "It is {} that best illustrates this point." },
-    { p: 2, t: "If we fail to realize this, we may sooner or later {}.", opt: true },
-    { p: 3, t: "In my view, {} is something we can no longer afford to ignore." },
-    { p: 3, t: "Therefore, it is advisable for us to {}." },
-    { p: 3, t: "Only in this way can we {}." }
+  var A = function (t, slots, ex) { return { t: t, slots: slots || [], ex: ex || "" }; };
+  var P = function (p, func, o0, o1, opt) { return { p: p, func: func, opt: !!opt, opts: [o0, o1] }; };
+
+  /* ---------- 第二、三段：四种题型共用 ---------- */
+  var P2 = [
+    P(2, "联系现实", 
+      A("Such a scene, apparently, can be associated with {}.", ["n. 现实中的同类现象"], "the way young people handle pressure today"),
+      A("Actually, {} around us often {} in exactly the same way.", ["sb. 人群", "do 动词短语"], "college students / put off what matters")),
+    P(2, "设问引出原因",
+      A("Then, what resulted in this phenomenon? To my understanding, at least two reasons can account for it."),
+      A("Why is it so common? Two factors deserve attention.")),
+    P(2, "原因一（外部）",
+      A("For one thing, {} is characterized by {}, which has left many young people {}.", ["n. 处境", "n. 特征", "adj. 结果状态"], "the fast pace of modern life / endless deadlines / impatient"),
+      A("For one thing, {} has enabled {} to {}, but at the cost of {}.", ["n. 技术/条件", "sb.", "do", "n. 代价"], "smartphones / us / get answers in seconds / real thinking")),
+    P(2, "原因二（对比/内因）",
+      A("For another, it is {} that drives {} to {}.", ["n. 内因", "sb.", "do"], "the worship of quick results / them / give up at the first setback"),
+      A("For another, compared with {}, {} is far more {}.", ["n. A", "n. B", "adj."], "trying once / trying for years / rewarding")),
+    P(2, "后果（可选）",
+      A("As a matter of fact, this has constituted an obstacle that hinders {} from {}.", ["sb.", "doing"], "them / reaching their potential"),
+      A("If this continues, {} will end up {}.", ["sb.", "doing"]), true),
+    P(3, "亮明观点",
+      A("As a young man, I cling to the idea that {} matters more than {}.", ["n.", "n."], "one honest attempt / ten clever excuses"),
+      A("To my understanding, {} can be linked to {}.", ["n.", "n."], "persistence / the key to real progress")),
+    P(3, "提出建议",
+      A("Therefore, it is of great necessity for us to {}.", ["do 动词短语"], "break a long task into pieces we can finish today"),
+      A("Thus, it is advisable for {} to {}.", ["sb.", "do"], "every student / set one goal a week and keep it")),
+    P(3, "收尾升华",
+      A("Only by doing so can {} {}.", ["sb.", "do"], "we / turn ordinary effort into real progress"),
+      A("It is {} that will finally {}.", ["n.", "do"], "the habit of finishing / carry us further than talent"))
   ];
 
-  var HEADS = {
+  /* ---------- 各题型第一段 ---------- */
+  var HEAD = {
     pic: [
-      { p: 1, t: "Drawn in a simple but revealing way, the picture shows {}." },
-      { p: 1, t: "To be concrete, {}." },
-      { p: 1, t: "Below the picture, a caption reads \"{}\", which further confirms this idea.", opt: true },
-      { p: 1, t: "Obviously, what the drawer intends to convey is the importance of {}." }
+      P(1, "概述图画",
+        A("This is a simple but enlightening cartoon, in which {}.", ["sb. + doing sth."], "a young man, climbing a steep mountain alone"),
+        A("The picture above presents {}, a scene that is anything but rare.", ["sb. + doing sth."], "a family, sitting at one table and staring at five screens")),
+      P(1, "图画细节",
+        A("{}, {}, with {}.", ["方位状语", "sb. + doing sth.", "伴随特征（with + 名词 + 介词短语）"], "In the center of the picture / he is moving upward step by step / with sweat running down his face"),
+        A("{}, there {}, {}, with {}.", ["方位状语", "be (is/are)", "sb. + doing sth.", "伴随特征"], "In front of the school gate / are / two students, arguing about whether to attend / with a poster in hand")),
+      P(1, "文字说明（图上有字才写）",
+        A("Finally, a caption below the picture reads \"{}\", which echoes the scene above.", ["这句话的英文意译"], "the power of action"),
+        A("Below the drawing, several Chinese characters can be noticed, which read \"{}\".", ["同上"], "the power of action"), true),
+      P(1, "点出主题",
+        A("Evidently, the drawer intends to remind us of {}, which {}.", ["n. 主题词", "从句：对主题的一句判断"], "the value of persistence / is easier talked about than practised"),
+        A("It is {} that the picture is trying to highlight.", ["n. 主题词"], "the importance of staying with one thing")),
+      P(1, "联系现实",
+        A("Such a scene, apparently, can be associated with {}.", ["n. 现实中的同类现象"], "the way young people handle pressure today"),
+        A("Actually, {} around us often {} in exactly the same way.", ["sb. 人群", "do 动词短语"]))
     ],
     two: [
-      { p: 1, t: "Drawn in a simple but revealing way, the two pictures form a sharp contrast." },
-      { p: 1, t: "In the left one, {}." },
-      { p: 1, t: "By contrast, in the right one, {}." },
-      { p: 1, t: "Obviously, the contrast is meant to remind us of the importance of {}." }
+      P(1, "概述两图",
+        A("These are two simple but satirical drawings, and the contrast between them is impossible to miss."),
+        A("Two pictures are placed side by side, showing two people handling the same situation in opposite ways.")),
+      P(1, "左图",
+        A("In the left one, {}, with {}.", ["sb. + doing sth.", "伴随特征"], "a father is watching TV and shouting at his son / a remote control in his hand"),
+        A("The left picture shows {}, who {}.", ["sb. + doing sth.", "从句谓语部分"], "a father who keeps telling his son to work harder / never opens a book himself")),
+      P(1, "右图",
+        A("By contrast, in the right one, {}.", ["sb. + doing sth."], "the same father sits quietly beside his son, reading"),
+        A("The right one, however, shows {}.", ["sb. + doing sth."], "the two of them working at the same desk")),
+      P(1, "对比并点题",
+        A("Although {}, {} does not {}.", ["左图处境（从句）", "sb.", "do"], "the son has already sat down to study / the father / put down his phone"),
+        A("Obviously, the contrast is meant to remind us of {}.", ["n. 主题词"], "the influence of a parent's example")),
+      P(1, "联系现实",
+        A("Such a contrast, apparently, can be associated with {}.", ["n."], "what many children see at home every evening"),
+        A("Actually, {} around us often {} in exactly the same way.", ["sb. 人群", "do 动词短语"]))
     ],
     chart: [
-      { p: 1, t: "The chart above clearly presents {}." },
-      { p: 1, t: "As can be seen, {}." },
-      { p: 1, t: "What deserves our attention is that {}." },
-      { p: 1, t: "Obviously, the figures reveal something worth thinking about: {}." }
+      P(1, "概述图表",
+        A("This is a {}, clearly illustrating {} in {}.", ["图表类型", "n. 统计对象", "时间/场合"], "bar chart / how people react to care robots for the elderly / a recent survey"),
+        A("The chart above presents {}, and the figures are worth a close look.", ["n. 统计对象"], "a survey of how students spend their weekends")),
+      P(1, "主要数据",
+        A("To be specific, {} accounts for {}, the largest share among those surveyed.", ["n. 类别", "比例"], "those who refuse to accept them / 46.3%"),
+        A("Among those surveyed, {} takes up {}, ranking first.", ["n.", "比例"])),
+      P(1, "其余数据",
+        A("The remaining answers are divided: {} makes up {}, while {} takes {}.", ["n.", "比例", "n.", "比例"], "partial acceptance / 24.9% / full acceptance / 27.9%"),
+        A("By contrast, {} accounts for only {}.", ["n.", "比例"])),
+      P(1, "值得注意的一点",
+        A("It is particularly noteworthy that {}.", ["从句：交叉点 / 极值 / 反转"], "new-energy cars outsold gasoline ones for the first time in May"),
+        A("What stands out in the chart is that {}.", ["从句"])),
+      P(1, "关联主旨",
+        A("Such statistics, apparently, can be associated with {}.", ["n. 现实中的趋势"], "the growing public interest in low-carbon travel"),
+        A("These figures, evidently, reflect {}.", ["n."]))
     ],
     picChart: [
-      { p: 1, t: "Drawn in a simple but revealing way, the picture on the left shows {}." },
-      { p: 1, t: "Meanwhile, the chart on the right presents {}." },
-      { p: 1, t: "As can be seen, {}." },
-      { p: 1, t: "Obviously, both the picture and the chart point to the same trend: {}." }
+      P(1, "左图描述",
+        A("In the left picture, {}, with {}.", ["sb. + doing sth.", "伴随特征"], "two citizens are jogging along a path / smiles on their faces"),
+        A("The picture on the left shows {}.", ["sb. + doing sth."])),
+      P(1, "右图数据",
+        A("Meanwhile, the chart on the right shows {}, which rose from {} to {}.", ["n. 统计对象", "起始值", "终止值"], "the number of parks in one city / 406 / 607"),
+        A("Meanwhile, the chart on the right presents {}, increasing from {} to {}.", ["n.", "起始值", "终止值"])),
+      P(1, "补充数据",
+        A("To be specific, the figure climbed by {} in only {}.", ["比例/数值", "时间"], "nearly fifty percent / two years"),
+        A("In other words, the number has {} within {}.", ["过去分词（nearly doubled 等）", "时间"])),
+      P(1, "共同指向",
+        A("Obviously, both the picture and the chart point to the same trend: {}.", ["n./从句：共同趋势"], "keeping fit has become part of ordinary life"),
+        A("Clearly, what the picture shows and what the chart records are two sides of {}." , ["n."], "the same change")),
+      P(1, "联系现实",
+        A("Such scenes, apparently, can be associated with {}.", ["n."], "the wider public interest in health"),
+        A("Actually, {} around us often {} nowadays.", ["sb. 人群", "do 动词短语"]))
     ]
   };
 
-  var FRAME = {};
-  Object.keys(HEADS).forEach(function (k) { FRAME[k] = HEADS[k].concat(TAIL); });
+  var TP = {};
+  ["pic", "two", "chart", "picChart"].forEach(function (k) {
+    TP[k] = { name: { pic: "单图图画", two: "双图对比", chart: "图表", picChart: "图画＋图表" }[k],
+      hint: { pic: "英语一最常见", two: "2017 / 2020 / 2025", chart: "2026 已考", picChart: "2024 已考" }[k],
+      positions: HEAD[k].concat(P2) };
+  });
+  TP.letter = null;
+  window.TP = TP;
 
+  /* ---------- 由 TP 生成 FRAME（范文按每句位 ① 套写） ---------- */
+  var FRAME = {};
+  ["pic", "two", "chart", "picChart"].forEach(function (k) {
+    FRAME[k] = TP[k].positions.map(function (pos, i) {
+      return { p: pos.p, t: pos.opts[0].t, opt: !!pos.opt };
+    });
+  });
   FRAME.letter = [
     { p: 0, t: "Dear {},", cls: "greet" },
     { p: 1, t: "I am glad to receive your email, and I would like to {}." },
@@ -1273,185 +1363,143 @@ window.BANK = [
     { p: 3, t: "Looking forward to your reply." },
     { p: 4, t: "Yours sincerely,\nLi Ming", cls: "sign" }
   ];
-
   window.FRAME = FRAME;
 
-  /* 大作文：2022–2026（近五年）+ 模板页两篇范例 */
+  /* ---------- 思路菜单：不知道写什么时直接挑 ---------- */
+  window.MENU = [
+    { title: "原因 · 外部环境", items: [
+      ["the fast pace of modern life", "生活节奏快"],
+      ["endless comparison on social media", "社交媒体上的攀比"],
+      ["the worship of quick results", "崇拜速成"],
+      ["the convenience brought by smartphones", "手机的便利"],
+      ["the absence of guidance from parents and schools", "家庭与学校引导缺失"],
+      ["fiercer competition for good schools and jobs", "升学与就业竞争"]
+    ] },
+    { title: "原因 · 个人内在", items: [
+      ["a lack of patience", "缺乏耐心"],
+      ["the habit of waiting for a perfect moment", "等一个完美时机"],
+      ["the fear of being laughed at", "怕被嘲笑"],
+      ["an unclear goal", "目标不清"],
+      ["the desire to be liked by others", "想被人人喜欢"],
+      ["a weak sense of self-discipline", "自律不足"]
+    ] },
+    { title: "细节 · 图上能看到的动作", items: [
+      ["bending over to pick up a bottle", "弯腰捡瓶子"],
+      ["staring at a phone screen", "盯着手机屏幕"],
+      ["climbing a steep mountain, step by step", "一步步爬陡山"],
+      ["sitting alone at the back of the room", "独自坐在教室后排"],
+      ["holding an umbrella over an old man", "给老人撑伞"],
+      ["rowing with the others to the same rhythm", "与他人同节奏划桨"]
+    ] },
+    { title: "建议 · 具体动作（不要写“重视”）", items: [
+      ["break a long task into pieces we can finish today", "把长任务拆成今天能做完的小块"],
+      ["put the phone in another room for one hour a day", "每天把手机放另一个房间一小时"],
+      ["set one goal a week and keep it", "每周定一个目标并守住"],
+      ["ask for help before the deadline, not after it", "在截止前而不是截止后求助"],
+      ["read twenty pages a day and write one line about them", "每天读二十页并写一行笔记"],
+      ["practise the first thirty seconds of a speech aloud", "把演讲前三句大声练熟"]
+    ] },
+    { title: "升华 · 落点", items: [
+      ["turn ordinary effort into real progress", "把日常努力变成真实进步"],
+      ["carry us further than talent alone", "比单靠天赋走得更远"],
+      ["keep the people we love close to us", "让爱的人留在身边"],
+      ["leave a cleaner city to the next generation", "给下一代留下一座更干净的城市"],
+      ["build a mind that can think on its own", "建立能独立思考的头脑"],
+      ["give the elderly both safety and dignity", "让老人既有安全又有尊严"]
+    ] }
+  ];
+})();
+
+</script>
+<script>
+/* ============================================================
+   范文数据：每篇 = 按 FRAME（每句位 ① 套）依次填入的内容
+   骨架由 tpl2.js 生成，这里只存 fills
+   ============================================================ */
+
+(function () {
   window.SEG = [
     {
-      id: "s-pos", year: "范例", type: "pic", theme: "正面 · 坚持", score: "15–16",
-      brief: "模板页范例：正面题材。第 1、2 句和第 8 句是三处真正决定分差的填写位。",
+      id: "pic", year: "示范", type: "pic", theme: "单图 · 坚持", score: "14–15",
+      brief: "单图框架示范。第 2 句（细节）和第 8 句（原因二）是两处最能拉开差距的填写位。",
       map: [],
       fills: [
-        "a young man climbing a steep mountain alone",
-        "he is moving upward step by step, and sweat is running down his face",
+        "a young man, climbing a steep mountain alone",
+        "In the center of the picture", "he is moving upward step by step", "with sweat running down his face",
         null,
-        "persistence",
-        "a classmate of mine trained for the marathon for a whole year without missing a morning",
-        "persistence",
-        "reach the goal we have set for ourselves",
-        "the fast pace of modern life",
-        "stay with one thing long enough to see any result",
-        "my roommate's three-year running plan",
-        null,
-        "persistence",
-        "set a clear goal and keep moving towards it, however slow we may be",
-        "turn our daily efforts into real achievements"
+        "the value of persistence", "is easier talked about than practised",
+        "the way young people give up at the first setback",
+        "the fast pace of modern life", "endless deadlines", "impatient",
+        "the worship of quick results", "them", "quit before anything has time to work",
+        null, null,
+        "one honest attempt", "ten clever excuses",
+        "break a long task into pieces we can finish today",
+        "we", "turn ordinary effort into real progress"
       ]
     },
     {
-      id: "s-neg", year: "范例", type: "pic", theme: "负面 · 手机", score: "15",
-      brief: "模板页范例：负面题材。同一套骨架，只换了原因和例子。",
+      id: "two", year: "示范", type: "two", theme: "双图 · 家庭教育", score: "15–16",
+      brief: "双图框架示范。第 4 句「Although…, … does not …」是整个题型的关键对比句。",
       map: [],
       fills: [
-        "a family sitting around a dinner table and looking at their phones",
-        "nobody looks up or says a word to the others",
-        null,
-        "the proper use of technology",
-        "at almost every dinner table I know, three people are looking at three screens",
-        "self-control",
-        "keep the people we love close to us",
-        "endless entertainment on our phones",
-        "put them down at the dinner table",
-        "what happens at my own dinner table every night",
-        null,
-        "the proper use of technology",
-        "set a fixed time every day to put our phones away",
-        "let technology serve us instead of controlling us"
-      ]
-    },
-    {
-      id: "y2026", year: 2026, type: "chart", theme: "图表 · 科技养老", score: "15",
-      brief: "养老机器人消费者接受度调查：不接受 46.3%，部分接受 24.9%，完全接受 27.9%；首要关注点：便利 39.3%、安全 32.8%、价格 10.7%。",
-      map: [
-        ["第 1 段", "图表四句", "谁接受 / 关注点排序 / 点题：科技进入养老"],
-        ["第 2 段", "原因一", "老龄化带来照护需求，人手不够"],
-        ["第 2 段", "原因二", "AI 成熟，机器能承担日常照护"],
-        ["第 3 段", "建议＋升华", "用技术支撑照护，但以人的温度为中"]
-      ],
-      fills: [
-        "a survey on people's attitudes towards care robots for the elderly",
-        "those who refuse to accept them account for 46.3%, while 27.9% fully welcome them",
-        "convenience ranks first at 39.3%, followed by safety at 32.8% and price at 10.7%",
-        "technology in elderly care is drawing more and more attention",
-        "every family I know has bought some device for an elderly parent",
-        "an ageing population",
-        "meet the growing need for care",
-        "the rapid advance of artificial intelligence",
-        "tell which machine deserves an old man's trust",
-        "my grandmother's first care robot",
-        null,
-        "the application of technology in elderly care",
-        "test every device with the people who use it",
-        "give the elderly both safety and dignity"
-      ]
-    },
-    {
-      id: "y2025", year: 2025, type: "two", theme: "双图 · 家庭教育", score: "16",
-      brief: "左图：父亲自己看电视，却训儿子要用功；右图：父亲坐在儿子身旁一起读书。提示语意为“身教胜于言传”。",
-      map: [
-        ["第 1 段", "双图三句", "左：说一套；右：做一套"],
-        ["第 2 段", "原因一", "孩子学的是父母做的，不是说的"],
-        ["第 2 段", "原因二", "父母太忙，挤不出时间陪"],
-        ["第 3 段", "建议＋升华", "放下手机，先成为你希望孩子成为的人"]
-      ],
-      fills: [
-        "a father watches TV while shouting at his son to study harder",
+        "a father is watching TV and shouting at his son", "a remote control in his hand",
         "the same father sits quietly beside his son, reading",
-        "the influence of a parent's example",
-        "in many families the father's words and his evenings point in opposite directions",
-        "what parents actually do",
-        "a child grows up believing that effort pays off",
-        "the long hours parents spend at work",
-        "find time to sit down with their children",
-        "my uncle's evening reading habit",
-        null,
-        "the influence of a parent's example",
+        "the son has already sat down to study", "the father", "put down his phone",
+        "what many children see at home every evening",
+        "the long hours parents spend at work", "exhaustion", "unwilling to move",
+        "the gap between what parents say and what they do", "children", "copy the second one",
+        null, null,
+        "a parent's example", "a thousand lectures",
         "put down the phone and become the person we want them to be",
-        "raise children who trust us and follow willingly"
+        "children", "trust us and follow us willingly"
       ]
     },
     {
-      id: "y2024", year: 2024, type: "picChart", theme: "图文 · 全民健身", score: "15",
-      brief: "左图：两位市民在新修的公园里慢跑；右图柱状图：某市公园数量从 2020 年 406 座增至 2022 年 607 座。",
+      id: "chart", year: 2026, type: "chart", theme: "图表 · 科技养老", score: "14–15",
+      brief: "养老机器人接受度调查：不接受 46.3%，部分接受 24.9%，完全接受 27.9%；关注点：便利 39.3%、安全 32.8%、价格 10.7%。",
       map: [
-        ["第 1 段", "先图后表", "图：慢跑；表：406→607，涨近五成"],
-        ["第 2 段", "原因一", "运动让身心都保持良好状态"],
-        ["第 2 段", "原因二", "工作压力大，挤不出半小时"],
-        ["第 3 段", "建议＋升华", "每天一次短走，别断"]
+        ["第 1 段", "概述＋两组数据", "谁接受（三个比例）"],
+        ["第 2 段", "关联主旨＋设问＋两条原因", "老龄化 / 家庭照护压力"],
+        ["第 3 段", "观点＋建议＋升华", "在老人身上实测，而不是在实验室"]
       ],
       fills: [
-        "two citizens jogging along a path in a newly built park",
-        "the number of parks in one city, which rose from 406 in 2020 to 607 in 2022",
-        "the figure climbed by nearly fifty percent in only two years",
-        "keeping fit is becoming part of daily life",
-        "on weekday evenings the new park is full of people who never exercised before",
-        "regular exercise",
-        "keep both body and mind in shape",
-        "daily work pressure",
-        "find half an hour for themselves",
-        "my neighbour's evening run",
-        null,
-        "keeping fit",
+        "bar chart", "how people react to care robots for the elderly", "a recent survey",
+        "those who refuse to accept them", "46.3%",
+        "partial acceptance", "24.9%", "full acceptance", "27.9%",
+        "convenience ranks first among their concerns at 39.3%",
+        "the growing role of technology in elderly care",
+        "an ageing population", "a shortage of carers", "anxious about who will look after them",
+        "the pressure of daily work", "many families", "hand part of the care over to machines",
+        null, null,
+        "a machine that can be trusted", "a machine that is merely clever",
+        "test every device with the people who will use it",
+        "technology", "give the elderly both safety and dignity"
+      ]
+    },
+    {
+      id: "picChart", year: 2024, type: "picChart", theme: "图文 · 全民健身", score: "14–15",
+      brief: "左图：两位市民在新修公园里慢跑；右图柱状图：某市公园数量从 2020 年 406 座增至 2022 年 607 座。",
+      map: [
+        ["第 1 段", "左图＋右表＋补充数据", "慢跑 / 406→607 / 涨近五成"],
+        ["第 2 段", "关联现实＋两条原因", "久坐与工作压力 / 沙发比运动舒服"],
+        ["第 3 段", "观点＋建议＋升华", "每天半小时，把短走变成习惯"]
+      ],
+      fills: [
+        "two citizens are jogging along a park path", "smiles on their faces",
+        "the number of parks in one city", "406", "607",
+        "nearly fifty percent", "two years",
+        "keeping fit has become part of ordinary life",
+        "the wider public interest in health",
+        "the pressure of daily work", "long hours at the desk", "short of breath after one flight of stairs",
+        "the comfort of the sofa", "people", "put off exercise until next Monday",
+        null, null,
+        "half an hour of movement a day", "any diet plan",
         "turn one short walk a day into a habit",
-        "enjoy a healthier and happier life"
-      ]
-    },
-    {
-      id: "y2023", year: 2023, type: "pic", theme: "单图 · 传统文化", score: "15",
-      brief: "一群人在河上划龙舟，穿节日服装，奋力向前。",
-      map: [
-        ["第 1 段", "单图两句", "众人划桨，节奏一致"],
-        ["第 2 段", "原因一", "人与人之间的信任决定能否合力"],
-        ["第 2 段", "原因二", "单打独斗的习惯让人开不了口求助"],
-        ["第 3 段", "建议＋升华", "说清自己擅长什么、需要什么"]
-      ],
-      fills: [
-        "a group of young people rowing a dragon boat together, each of them pulling the oar to the same rhythm",
-        "every face is turned forward, and nobody looks at the shore",
-        null,
-        "cooperation",
-        "the rowing team of my university wins every year, and nobody remembers a single star",
-        "trust between people",
-        "finish something bigger than any of us could manage alone",
-        "the habit of working alone",
-        "ask for help before the deadline rather than after it",
-        "our class's four-day robot project",
-        null,
-        "cooperation",
-        "say clearly what we are good at and what we need from others",
-        "achieve far more than we ever could on our own"
-      ]
-    },
-    {
-      id: "y2022", year: 2022, type: "pic", theme: "单图 · 开放学习", score: "15",
-      brief: "两个学生站在校园讲座海报前：一个说“不是我们专业的，听了也没多大用”，另一个说“听听总会有好处”。",
-      map: [
-        ["第 1 段", "单图两句", "一人摇头，一人已拿起传单"],
-        ["第 2 段", "原因一", "好奇心决定你能否遇见改变方向的那个想法"],
-        ["第 2 段", "原因二", "被要求专精一门，就不敢进别的教室"],
-        ["第 3 段", "建议＋升华", "每月听一场本专业以外的讲座"]
-      ],
-      fills: [
-        "two students standing in front of a poster for a campus lecture, one of them already holding the door open",
-        "the one on the left shakes his head, while the other has already picked up a leaflet",
-        null,
-        "an open mind towards knowledge",
-        "the lecture that changed my direction was one I almost skipped",
-        "curiosity",
-        "meet the idea that later changes our direction",
-        "the pressure to master one narrow skill",
-        "step into a lecture hall that has nothing to do with their major",
-        "a talk on astronomy I nearly skipped last term",
-        null,
-        "an open mind towards knowledge",
-        "attend one lecture outside our own field every month",
-        "see connections that others simply miss"
+        "we", "enjoy a healthier and happier life"
       ]
     }
   ];
 
-  /* 小作文：2024–2026（有可靠出处的三年） */
   window.SEGL = [
     {
       id: "l2026", year: 2026, type: "letter", theme: "回复邮件 · 手写信件", score: "7–8",
@@ -1673,7 +1721,59 @@ window.PAST_SCORE = {
   }
 
   /* ---------------- 模板页 ---------------- */
+  /* ---------------- 模板页入口 ---------------- */
   function renderTpl(key) {
+    if (window.TP && window.TP[key]) return renderTP(key);
+    return renderBLANK(key);
+  }
+
+  /* 新框架：12 个句位，每个 2 个写法 */
+  function renderTP(key) {
+    var t = window.TP[key];
+    var frames = window.FRAME[key];
+    var fixed = 0, blanks = 0;
+    frames.forEach(function (f) {
+      blanks += (f.t.match(/\{\}/g) || []).length;
+      fixed += f.t.replace(/\{\}/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    });
+    var lo = fixed + blanks * 6, hi = fixed + blanks * 8;
+
+    var html = '<div class="tpl"><h2 class="tpl-t">' + esc(t.name) + "</h2>" +
+      '<p class="tpl-s">12 个句位 · 每个 2 个写法 · 固定 ' + fixed + " 词 + " + blanks + " 个空</p>" +
+      '<div class="budget">范文按每句位 <b>①</b> 套写。每空 6–8 词 → 全文约 <b>' + lo + "–" + hi +
+      "</b> 词（要求 160–200）。填空处标的是<b>语法形态</b>，照那个形态填，句子就不会错。</div>";
+
+    var lastP = null;
+    t.positions.forEach(function (pos, idx) {
+      if (pos.p !== lastP) {
+        html += '<div class="psec">第 ' + pos.p + " 段</div>";
+        lastP = pos.p;
+      }
+      html += '<div class="tl"><span class="tl-no">' + String(idx + 1).padStart(2, "0") + "</span><div>" +
+        '<div class="tl-func">' + esc(pos.func) + (pos.opt ? '<span class="tag op">可选</span>' : "") + "</div>";
+      pos.opts.forEach(function (o, oi) {
+        var k = 0;
+        var en = esc(o.t).replace(/\{\}/g, function () {
+          var s = (o.slots && o.slots[k]) || "……";
+          k++;
+          return '<span class="slot"><i>' + esc(s) + "</i></span>";
+        });
+        html += '<div class="opt' + (oi === 0 ? " main" : "") + '">' +
+          '<span class="otag">' + (oi === 0 ? "①" : "②") + "</span>" +
+          '<div><div class="tl-en">' + en + "</div>" +
+          (o.ex ? '<div class="tl-ex">例：' + esc(o.ex) + "</div>" : "") +
+          "</div></div>";
+      });
+      html += "</div></div>";
+    });
+    html += "</div>";
+    $("#tplRoot").innerHTML = html;
+    state.tpl = key;
+    renderSample(key);
+  }
+
+  /* 旧版填空题（书信 / 通知仍在用） */
+  function renderBLANK(key) {
     var b = window.BLANK[key];
     var html = '<div class="tpl"><h2 class="tpl-t">' + esc(b.title) + "</h2>" +
       '<p class="tpl-s">' + esc(b.sub) + "</p>";
@@ -1720,11 +1820,27 @@ window.PAST_SCORE = {
   }
 
   function renderSample(key) {
+    var legend = '<div class="legend"><span><i class="r"></i>红色＝骨架（背死）</span>' +
+      '<span><i class="k"></i>黑底＝考场上填的</span></div>';
+    if (window.TP && window.TP[key]) {
+      var sg = window.SEG.filter(function (s) { return s.id === key; })[0];
+      var h = legend;
+      if (sg) {
+        h += '<div class="card open"><div class="ch" style="cursor:default">' +
+          '<span class="ch-t">' + esc(sg.theme) + "</span>" +
+          '<span class="badge">' + countWords(segPlain(sg)) + " 词</span>" +
+          '<span class="badge sc">自评 ' + esc(sg.score) + "</span></div>" +
+          '<div class="cb" style="display:block">' +
+          (sg.brief ? '<p class="cbrief">' + esc(sg.brief) + "</p>" : "") +
+          '<div class="essay">' + segHTML(sg) + "</div></div></div>";
+      }
+      $("#sampleRoot").innerHTML = h;
+      return;
+    }
     var b = window.BLANK[key];
     var own = b.samples && b.samples.length;
     var list = own ? b.samples : window.SEG.slice(0, 2);
-    var html = '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
-      '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
+    var html = legend;
     if (!own) html += '<p class="pnote">这套没有单独范文，先看稳妥版的两篇范例。</p>';
     list.forEach(function (sp) {
       var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
@@ -1812,8 +1928,8 @@ window.PAST_SCORE = {
   }
 
   function renderPast() {
-    var big = window.SEG.filter(function (s) { return typeof s.year === "number"; })
-      .sort(function (a, b) { return b.year - a.year; });
+    var order = { pic: 0, two: 1, chart: 2, picChart: 3 };
+    var big = window.SEG.slice().sort(function (a, b) { return (order[a.type] || 9) - (order[b.type] || 9); });
     $("#pastBig").innerHTML = big.map(function (s, i) { return segCard(s, i === 0); }).join("");
     $("#pastSmall").innerHTML = window.SEGL.map(function (l) { return letterCard(l); }).join("");
     bindCards();
@@ -1885,10 +2001,10 @@ window.PAST_SCORE = {
   /* ---------------- 默写 ---------------- */
   var drill = { seg: null };
   function newDrill() {
-    var pool = window.SEG.filter(function (s) { return typeof s.year === "number"; });
+    var pool = window.SEG.slice();
     drill.seg = pool[Math.floor(Math.random() * pool.length)];
-    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用稳妥版骨架写一篇 160–200 词。" +
-      '<br><span style="color:var(--faint)">先默骨架，再填第一段的细节和第二段的例子。</span>';
+    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用「" + esc(drill.seg.type === "chart" ? "图表" : drill.seg.type === "two" ? "双图" : drill.seg.type === "picChart" ? "图文" : "单图") + "」框架写一篇 160–200 词。" +
+      '<br><span style="color:var(--faint)">先默 12 个句位，再按〔〕里标的语法形态填。</span>';
     $("#dta").value = "";
     $("#dAns").classList.remove("on");
     $("#dAnsBody").innerHTML = "";
@@ -1983,8 +2099,12 @@ window.PAST_SCORE = {
 
     $("#printBtn").addEventListener("click", function () { window.print(); });
     $("#copyBtn").addEventListener("click", function () {
-      var b = window.BLANK[state.tpl];
-      var txt = b.lines.map(function (l) { return l.en; }).join("\n");
+      var txt;
+      if (window.TP && window.TP[state.tpl]) {
+        txt = window.FRAME[state.tpl].map(function (f) { return f.t; }).join("\n");
+      } else {
+        txt = window.BLANK[state.tpl].lines.map(function (l) { return l.en; }).join("\n");
+      }
       copy(txt, this);
     });
 

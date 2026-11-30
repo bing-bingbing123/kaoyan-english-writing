@@ -2,6 +2,7 @@
 const fs = require('fs');
 global.window = {};
 eval(fs.readFileSync('src/data.js', 'utf8'));
+eval(fs.readFileSync('src/tpl2.js', 'utf8'));
 eval(fs.readFileSync('src/essays.js', 'utf8'));
 const W = global.window;
 

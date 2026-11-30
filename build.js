@@ -12,6 +12,7 @@ const read = (n) => {
 const css = read('ui.css');
 const body = read('body.html');
 const data = read('data.js');
+const tpl2 = read('tpl2.js');
 const essays = read('essays.js');
 const predict = read('predict.js');
 const app = read('app.js');
@@ -37,6 +38,8 @@ const out =
   body +
   '\n<script>\n' +
   data +
+  '\n</script>\n<script>\n' +
+  tpl2 +
   '\n</script>\n<script>\n' +
   essays +
   '\n</script>\n<script>\n' +

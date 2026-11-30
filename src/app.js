@@ -74,7 +74,59 @@
   }
 
   /* ---------------- 模板页 ---------------- */
+  /* ---------------- 模板页入口 ---------------- */
   function renderTpl(key) {
+    if (window.TP && window.TP[key]) return renderTP(key);
+    return renderBLANK(key);
+  }
+
+  /* 新框架：12 个句位，每个 2 个写法 */
+  function renderTP(key) {
+    var t = window.TP[key];
+    var frames = window.FRAME[key];
+    var fixed = 0, blanks = 0;
+    frames.forEach(function (f) {
+      blanks += (f.t.match(/\{\}/g) || []).length;
+      fixed += f.t.replace(/\{\}/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    });
+    var lo = fixed + blanks * 6, hi = fixed + blanks * 8;
+
+    var html = '<div class="tpl"><h2 class="tpl-t">' + esc(t.name) + "</h2>" +
+      '<p class="tpl-s">12 个句位 · 每个 2 个写法 · 固定 ' + fixed + " 词 + " + blanks + " 个空</p>" +
+      '<div class="budget">范文按每句位 <b>①</b> 套写。每空 6–8 词 → 全文约 <b>' + lo + "–" + hi +
+      "</b> 词（要求 160–200）。填空处标的是<b>语法形态</b>，照那个形态填，句子就不会错。</div>";
+
+    var lastP = null;
+    t.positions.forEach(function (pos, idx) {
+      if (pos.p !== lastP) {
+        html += '<div class="psec">第 ' + pos.p + " 段</div>";
+        lastP = pos.p;
+      }
+      html += '<div class="tl"><span class="tl-no">' + String(idx + 1).padStart(2, "0") + "</span><div>" +
+        '<div class="tl-func">' + esc(pos.func) + (pos.opt ? '<span class="tag op">可选</span>' : "") + "</div>";
+      pos.opts.forEach(function (o, oi) {
+        var k = 0;
+        var en = esc(o.t).replace(/\{\}/g, function () {
+          var s = (o.slots && o.slots[k]) || "……";
+          k++;
+          return '<span class="slot"><i>' + esc(s) + "</i></span>";
+        });
+        html += '<div class="opt' + (oi === 0 ? " main" : "") + '">' +
+          '<span class="otag">' + (oi === 0 ? "①" : "②") + "</span>" +
+          '<div><div class="tl-en">' + en + "</div>" +
+          (o.ex ? '<div class="tl-ex">例：' + esc(o.ex) + "</div>" : "") +
+          "</div></div>";
+      });
+      html += "</div></div>";
+    });
+    html += "</div>";
+    $("#tplRoot").innerHTML = html;
+    state.tpl = key;
+    renderSample(key);
+  }
+
+  /* 旧版填空题（书信 / 通知仍在用） */
+  function renderBLANK(key) {
     var b = window.BLANK[key];
     var html = '<div class="tpl"><h2 class="tpl-t">' + esc(b.title) + "</h2>" +
       '<p class="tpl-s">' + esc(b.sub) + "</p>";
@@ -121,11 +173,27 @@
   }
 
   function renderSample(key) {
+    var legend = '<div class="legend"><span><i class="r"></i>红色＝骨架（背死）</span>' +
+      '<span><i class="k"></i>黑底＝考场上填的</span></div>';
+    if (window.TP && window.TP[key]) {
+      var sg = window.SEG.filter(function (s) { return s.id === key; })[0];
+      var h = legend;
+      if (sg) {
+        h += '<div class="card open"><div class="ch" style="cursor:default">' +
+          '<span class="ch-t">' + esc(sg.theme) + "</span>" +
+          '<span class="badge">' + countWords(segPlain(sg)) + " 词</span>" +
+          '<span class="badge sc">自评 ' + esc(sg.score) + "</span></div>" +
+          '<div class="cb" style="display:block">' +
+          (sg.brief ? '<p class="cbrief">' + esc(sg.brief) + "</p>" : "") +
+          '<div class="essay">' + segHTML(sg) + "</div></div></div>";
+      }
+      $("#sampleRoot").innerHTML = h;
+      return;
+    }
     var b = window.BLANK[key];
     var own = b.samples && b.samples.length;
     var list = own ? b.samples : window.SEG.slice(0, 2);
-    var html = '<div class="legend"><span><i class="r"></i>红色＝背死的骨架</span>' +
-      '<span><i class="k"></i>黑底＝考场上要填的</span></div>';
+    var html = legend;
     if (!own) html += '<p class="pnote">这套没有单独范文，先看稳妥版的两篇范例。</p>';
     list.forEach(function (sp) {
       var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
@@ -213,8 +281,8 @@
   }
 
   function renderPast() {
-    var big = window.SEG.filter(function (s) { return typeof s.year === "number"; })
-      .sort(function (a, b) { return b.year - a.year; });
+    var order = { pic: 0, two: 1, chart: 2, picChart: 3 };
+    var big = window.SEG.slice().sort(function (a, b) { return (order[a.type] || 9) - (order[b.type] || 9); });
     $("#pastBig").innerHTML = big.map(function (s, i) { return segCard(s, i === 0); }).join("");
     $("#pastSmall").innerHTML = window.SEGL.map(function (l) { return letterCard(l); }).join("");
     bindCards();
@@ -286,10 +354,10 @@
   /* ---------------- 默写 ---------------- */
   var drill = { seg: null };
   function newDrill() {
-    var pool = window.SEG.filter(function (s) { return typeof s.year === "number"; });
+    var pool = window.SEG.slice();
     drill.seg = pool[Math.floor(Math.random() * pool.length)];
-    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用稳妥版骨架写一篇 160–200 词。" +
-      '<br><span style="color:var(--faint)">先默骨架，再填第一段的细节和第二段的例子。</span>';
+    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用「" + esc(drill.seg.type === "chart" ? "图表" : drill.seg.type === "two" ? "双图" : drill.seg.type === "picChart" ? "图文" : "单图") + "」框架写一篇 160–200 词。" +
+      '<br><span style="color:var(--faint)">先默 12 个句位，再按〔〕里标的语法形态填。</span>';
     $("#dta").value = "";
     $("#dAns").classList.remove("on");
     $("#dAnsBody").innerHTML = "";
@@ -384,8 +452,12 @@
 
     $("#printBtn").addEventListener("click", function () { window.print(); });
     $("#copyBtn").addEventListener("click", function () {
-      var b = window.BLANK[state.tpl];
-      var txt = b.lines.map(function (l) { return l.en; }).join("\n");
+      var txt;
+      if (window.TP && window.TP[state.tpl]) {
+        txt = window.FRAME[state.tpl].map(function (f) { return f.t; }).join("\n");
+      } else {
+        txt = window.BLANK[state.tpl].lines.map(function (l) { return l.en; }).join("\n");
+      }
       copy(txt, this);
     });
 
