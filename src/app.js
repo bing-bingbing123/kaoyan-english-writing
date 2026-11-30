@@ -209,6 +209,19 @@
   }
 
   /* ---------------- 骨架 ---------------- */
+  /* ---------------- 思路菜单 ---------------- */
+  function renderMenu() {
+    var root = $("#menuRoot");
+    if (!root) return;
+    root.innerHTML = (window.MENU || []).map(function (g) {
+      return '<div class="psec">' + esc(g.title) + "</div>" +
+        g.items.map(function (it) {
+          return '<div class="bk-l"><div class="bk-e">' + esc(it[0]) + "</div>" +
+            '<div class="bk-z">' + esc(it[1]) + "</div></div>";
+        }).join("");
+    }).join("");
+  }
+
   function renderSkel() {
     var html = "";
     Object.keys(window.SKEL).forEach(function (k, i) {
@@ -484,8 +497,9 @@
     }, { passive: true });
     $("#toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    renderTpl("big3");
+    renderTpl("pic");
     renderSkel();
+    renderMenu();
     renderBank();
     renderPast();
     renderPred();

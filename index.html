@@ -283,6 +283,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
     <div class="sub" id="subTabs">
       <button data-pane="main" class="on">句式</button>
       <button data-pane="sample">范文</button>
+      <button data-pane="menu">思路</button>
       <button data-pane="link">衔接词</button>
       <button data-pane="skel">骨架</button>
       <button data-pane="bank">句库</button>
@@ -295,6 +296,11 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 
     <div class="pane" id="pane-sample">
       <div id="sampleRoot"></div>
+    </div>
+
+    <div class="pane" id="pane-menu">
+      <p class="pnote">写不出东西时从这里挑。每个空只需要填一个，挑最贴近这幅图的。</p>
+      <div id="menuRoot"></div>
     </div>
 
     <div class="pane" id="pane-link">
@@ -1856,6 +1862,19 @@ window.PAST_SCORE = {
   }
 
   /* ---------------- 骨架 ---------------- */
+  /* ---------------- 思路菜单 ---------------- */
+  function renderMenu() {
+    var root = $("#menuRoot");
+    if (!root) return;
+    root.innerHTML = (window.MENU || []).map(function (g) {
+      return '<div class="psec">' + esc(g.title) + "</div>" +
+        g.items.map(function (it) {
+          return '<div class="bk-l"><div class="bk-e">' + esc(it[0]) + "</div>" +
+            '<div class="bk-z">' + esc(it[1]) + "</div></div>";
+        }).join("");
+    }).join("");
+  }
+
   function renderSkel() {
     var html = "";
     Object.keys(window.SKEL).forEach(function (k, i) {
@@ -2131,8 +2150,9 @@ window.PAST_SCORE = {
     }, { passive: true });
     $("#toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    renderTpl("big3");
+    renderTpl("pic");
     renderSkel();
+    renderMenu();
     renderBank();
     renderPast();
     renderPred();
