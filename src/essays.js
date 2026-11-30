@@ -17,7 +17,7 @@
         "the way young people give up at the first setback",
         "endless deadlines", "impatient",
         "the worship of quick results", "them", "quit at the first setback",
-        null, null,
+        "my roommate's three-year running plan",
         "one honest attempt", "ten clever excuses",
         "break a long task into pieces we can finish today",
         "we", "turn ordinary effort into real progress"
@@ -34,7 +34,7 @@
         "what many children see at home every evening",
         "long working hours", "too tired to move",
         "the gap between what parents say and what they do", "children", "copy the second one",
-        null, null,
+        "my uncle's ten-year evening reading habit",
         "a parent's example", "a thousand lectures",
         "put down the phone and become the person we want them to be",
         "children", "trust us and follow us willingly"
@@ -56,7 +56,7 @@
         "the growing role of technology in elderly care",
         "a shortage of carers", "anxious about who will look after them",
         "the pressure of daily work", "many families", "hand part of the care over to machines",
-        null, null,
+        "my grandmother's first care robot",
         "a machine that can be trusted", "a machine that is merely clever",
         "test every device with the people who will use it",
         "technology", "give the elderly both safety and dignity"
@@ -78,7 +78,7 @@
         "the wider public interest in health",
         "long hours at the desk", "short of breath after one flight of stairs",
         "the comfort of the sofa", "people", "put off exercise until next Monday",
-        null, null,
+        "my neighbour's evening run",
         "half an hour of movement a day", "any diet plan",
         "turn one short walk a day into a habit",
         "we", "enjoy a healthier and happier life"

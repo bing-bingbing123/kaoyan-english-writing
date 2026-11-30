@@ -11,7 +11,7 @@
   /* ---------- 第二、三段：共用 7 个句位 ---------- */
   var P2 = [
     P(2, "设问引出原因",
-      A("Then, what resulted in this phenomenon? Two reasons can account for it."),
+      A("Why? Two reasons stand out."),
       A("Why is it so common? Two factors deserve attention.")),
     P(2, "原因一（外部环境）",
       A("For one thing, today's society is characterized by {}, which has left many people {}.", ["n. 时代特征（写得具体些）", "adj. 结果状态"], "endless deadlines and instant feedback / impatient"),
@@ -19,9 +19,9 @@
     P(2, "原因二（内因 / 对比）",
       A("For another, it is {} that drives {} to {}.", ["n. 内因", "sb.", "do"], "the worship of quick results / them / quit at the first setback"),
       A("For another, compared with {}, {} is far more {}.", ["n. A", "n. B", "adj."], "trying once / trying for years / rewarding")),
-    P(2, "后果（可选）",
-      A("As a matter of fact, this has constituted an obstacle that hinders {} from {}.", ["sb.", "doing"], "them / reaching their potential"),
-      A("If this continues, {} will end up {}.", ["sb.", "doing"]), true),
+    P(2, "举例",
+      A("A case in point is {}.", ["一个具体的人或事（5–10 词）"], "my roommate's three-year running plan"),
+      A("Take {} as an example: {}.", ["sb./n.", "一句说明它说明了什么"], "my roommate / he has run every morning for three years")),
     P(3, "亮明观点",
       A("As a young man, I cling to the idea that {} matters more than {}.", ["n.", "n."], "one honest attempt / ten clever excuses"),
       A("To my understanding, {} can be linked to {}.", ["n.", "n."], "persistence / the key to real progress")),
