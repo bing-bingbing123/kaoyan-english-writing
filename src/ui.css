@@ -115,7 +115,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .legend .r{background:var(--red)}
 .legend .k{background:#cfe0e7}
 
-/* ---------- 卡片（真题 / 预测） ---------- */
+/* ---------- 卡片 ---------- */
 .card{background:var(--card);border:1px solid var(--line);margin-bottom:14px}
 .card.open{box-shadow:0 2px 14px rgba(26,26,26,.06)}
 .ch{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;flex-wrap:wrap}
@@ -187,7 +187,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 .bk-e{font-family:var(--serif);font-size:14.5px;line-height:1.75}
 .bk-z{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* ---------- 默写 ---------- */
+/* ---------- 其他 ---------- */
 .drill{padding:20px 0 60px}
 .dq{font-size:14px;line-height:1.9;color:var(--ink2);margin-bottom:14px}
 .dq b{color:var(--ink)}
