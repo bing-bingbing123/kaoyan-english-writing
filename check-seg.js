@@ -21,7 +21,7 @@ function segText(seg) {
       if (v == null) { miss = true; break; }
       vals.push(v);
     }
-    if (miss) return;
+    if (miss) { fi += (need - vals.length - 1); return; }
     let s = '';
     for (let j = 0; j < parts.length; j++) {
       s += '«' + parts[j] + '»';
@@ -39,7 +39,7 @@ function plain(seg) {
     const parts = f.t.split('{}'), need = parts.length - 1, vals = [];
     let miss = false;
     for (let i = 0; i < need; i++) { const v = seg.fills[fi++]; if (v == null) { miss = true; break; } vals.push(v); }
-    if (miss) return;
+    if (miss) { fi += (need - vals.length - 1); return; }
     let s = parts[0];
     for (let j = 0; j < vals.length; j++) s += vals[j] + parts[j + 1];
     cur.push(s);
