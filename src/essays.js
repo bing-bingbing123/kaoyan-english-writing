@@ -1,22 +1,22 @@
 /* ============================================================
-   范文数据：每篇 = 按 FRAME（每句位 ① 套）依次填入的内容
-   骨架由 tpl2.js 生成，这里只存 fills
+   范文数据：按 FRAME（每句位 ① 套）依次填入内容
+   骨架由 tpl2.js 生成，此处只存 fills
    ============================================================ */
 
 (function () {
   window.SEG = [
     {
       id: "pic", year: "示范", type: "pic", theme: "单图 · 坚持", score: "14–15",
-      brief: "单图框架示范。第 2 句（细节）和第 8 句（原因二）是两处最能拉开差距的填写位。",
+      brief: "单图框架示范。第 1、2 句决定「有没有真的看懂图」，第 7、8 句决定「有没有真的在分析」。",
       map: [],
       fills: [
-        "a young man, climbing a steep mountain alone",
-        "In the center of the picture", "he is moving upward step by step", "with sweat running down his face",
+        "a young man", "climbing a steep mountain alone",
+        "In the center of the picture", "he is moving upward step by step", "sweat running down his face",
         null,
         "the value of persistence", "is easier talked about than practised",
         "the way young people give up at the first setback",
-        "the fast pace of modern life", "endless deadlines", "impatient",
-        "the worship of quick results", "them", "quit before anything has time to work",
+        "endless deadlines", "impatient",
+        "the worship of quick results", "them", "quit at the first setback",
         null, null,
         "one honest attempt", "ten clever excuses",
         "break a long task into pieces we can finish today",
@@ -25,14 +25,14 @@
     },
     {
       id: "two", year: "示范", type: "two", theme: "双图 · 家庭教育", score: "15–16",
-      brief: "双图框架示范。第 4 句「Although…, … does not …」是整个题型的关键对比句。",
+      brief: "双图框架示范。第 4 句「Although…, … does not …」是整个题型的关键：先说左图，再说右图本该怎样而没怎样。",
       map: [],
       fills: [
         "a father is watching TV and shouting at his son", "a remote control in his hand",
         "the same father sits quietly beside his son, reading",
         "the son has already sat down to study", "the father", "put down his phone",
         "what many children see at home every evening",
-        "the long hours parents spend at work", "exhaustion", "unwilling to move",
+        "long working hours", "too tired to move",
         "the gap between what parents say and what they do", "children", "copy the second one",
         null, null,
         "a parent's example", "a thousand lectures",
@@ -44,9 +44,9 @@
       id: "chart", year: 2026, type: "chart", theme: "图表 · 科技养老", score: "14–15",
       brief: "养老机器人接受度调查：不接受 46.3%，部分接受 24.9%，完全接受 27.9%；关注点：便利 39.3%、安全 32.8%、价格 10.7%。",
       map: [
-        ["第 1 段", "概述＋两组数据", "谁接受（三个比例）"],
-        ["第 2 段", "关联主旨＋设问＋两条原因", "老龄化 / 家庭照护压力"],
-        ["第 3 段", "观点＋建议＋升华", "在老人身上实测，而不是在实验室"]
+        ["第 1 段", "概述＋三组比例", "谁接受、谁在观望、谁欢迎"],
+        ["第 2 段", "关联主旨＋设问＋两条原因", "老龄化与护工短缺 / 照护压力"],
+        ["第 3 段", "观点＋建议＋升华", "在真实使用者身上测，而不是在实验室"]
       ],
       fills: [
         "bar chart", "how people react to care robots for the elderly", "a recent survey",
@@ -54,7 +54,7 @@
         "partial acceptance", "24.9%", "full acceptance", "27.9%",
         "convenience ranks first among their concerns at 39.3%",
         "the growing role of technology in elderly care",
-        "an ageing population", "a shortage of carers", "anxious about who will look after them",
+        "a shortage of carers", "anxious about who will look after them",
         "the pressure of daily work", "many families", "hand part of the care over to machines",
         null, null,
         "a machine that can be trusted", "a machine that is merely clever",
@@ -66,7 +66,7 @@
       id: "picChart", year: 2024, type: "picChart", theme: "图文 · 全民健身", score: "14–15",
       brief: "左图：两位市民在新修公园里慢跑；右图柱状图：某市公园数量从 2020 年 406 座增至 2022 年 607 座。",
       map: [
-        ["第 1 段", "左图＋右表＋补充数据", "慢跑 / 406→607 / 涨近五成"],
+        ["第 1 段", "左图＋右表＋补充幅度", "慢跑 / 406→607 / 涨近五成"],
         ["第 2 段", "关联现实＋两条原因", "久坐与工作压力 / 沙发比运动舒服"],
         ["第 3 段", "观点＋建议＋升华", "每天半小时，把短走变成习惯"]
       ],
@@ -76,7 +76,7 @@
         "nearly fifty percent", "two years",
         "keeping fit has become part of ordinary life",
         "the wider public interest in health",
-        "the pressure of daily work", "long hours at the desk", "short of breath after one flight of stairs",
+        "long hours at the desk", "short of breath after one flight of stairs",
         "the comfort of the sofa", "people", "put off exercise until next Monday",
         null, null,
         "half an hour of movement a day", "any diet plan",
