@@ -222,30 +222,6 @@
     }).join("");
   }
 
-  function renderSkel() {
-    var html = "";
-    Object.keys(window.SKEL).forEach(function (k, i) {
-      var sk = window.SKEL[k];
-      html += '<div class="sk' + (i === 0 ? " open" : "") + '"><div class="sk-h">' +
-        '<span class="sk-n">' + esc(sk.name) + "</span>" +
-        '<span class="sk-d">' + esc(sk.hint) + "</span></div>";
-      html += '<div class="sk-b">';
-      var lp = 0;
-      sk.lines.forEach(function (l, n) {
-        if (l.p !== lp) { html += '<div class="psec">第 ' + l.p + " 段</div>"; lp = l.p; }
-        var en = esc(l.en).replace(/\{(\w+)\}/g, '<span class="blk" style="min-width:64px"></span>');
-        html += '<div class="sk-l"><span class="sk-i">' + (n + 1) + "</span><div>" +
-          '<div class="sk-e">' + en + (l.opt ? '<span class="tag op">可选</span>' : "") + "</div>" +
-          '<div class="sk-z">' + esc(l.zh) + "</div></div></div>";
-      });
-      html += "</div></div>";
-    });
-    $("#skRoot").innerHTML = html;
-    $$(".sk-h", $("#skRoot")).forEach(function (h) {
-      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
-    });
-  }
-
   /* ---------------- 句库 ---------------- */
   function renderBank() {
     var html = "";
@@ -498,7 +474,6 @@
     $("#toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     renderTpl("pic");
-    renderSkel();
     renderMenu();
     renderBank();
     renderPast();

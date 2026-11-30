@@ -265,7 +265,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
   <div class="wrap">
     <div class="head">
       <h1>作文模板</h1>
-      <p>红字是背死的骨架，<b>空</b>是考场上要填的。<b>稳妥版</b>只换 3 句、8 种结构，是推荐路线。</p>
+      <p>四种题型各 12 个句位，每个句位 2 个写法。红字是骨架，<b>〔〕</b>里标的是要填的语法形态（如 <b>sb. + doing sth.</b>），照着形态填，句子就不会错。</p>
     </div>
 
     <div class="tabs" id="tplTabs">
@@ -285,7 +285,6 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
       <button data-pane="sample">范文</button>
       <button data-pane="menu">思路</button>
       <button data-pane="link">衔接词</button>
-      <button data-pane="skel">骨架</button>
       <button data-pane="bank">句库</button>
       <button data-pane="drill">默写</button>
     </div>
@@ -308,20 +307,17 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
       <table class="map" style="margin-top:6px">
         <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
         <tbody>
-          <tr><td>具体化</td><td>2</td><td>To be concrete</td><td>More precisely / Specifically</td></tr>
-          <tr><td>点题</td><td>4</td><td>Obviously</td><td>It is clear that / Needless to say</td></tr>
-          <tr><td>承接</td><td>5</td><td>This is by no means a rare scene…</td><td>Such scenes are far from rare…</td></tr>
-          <tr><td>并列</td><td>6 / 7</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
-          <tr><td>举例</td><td>8</td><td>It is …… that best illustrates this point</td><td>Take …… as a case in point</td></tr>
-          <tr><td>观点</td><td>10</td><td>In my view</td><td>From my perspective / As far as I am concerned</td></tr>
-          <tr><td>结论</td><td>11</td><td>Therefore</td><td>Consequently / As a result</td></tr>
-          <tr><td>总结</td><td>12</td><td>Only in this way can we</td><td>In no other way can we</td></tr>
+          <tr><td>细节</td><td>2</td><td>In the center of the picture</td><td>Beside him sits… / In front of…</td></tr>
+          <tr><td>点题</td><td>4</td><td>Evidently, the drawer intends to remind us of…</td><td>It is … that the picture is trying to highlight</td></tr>
+          <tr><td>关联现实</td><td>5</td><td>Such a scene, apparently, can be associated with…</td><td>Actually, … around us often …</td></tr>
+          <tr><td>设问</td><td>6</td><td>Why? Two reasons stand out.</td><td>Why is it so common? Two factors deserve attention.</td></tr>
+          <tr><td>并列</td><td>7 / 8</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
+          <tr><td>举例</td><td>9</td><td>A case in point is…</td><td>Take … as an example</td></tr>
+          <tr><td>观点</td><td>10</td><td>As a young man, I cling to the idea that…</td><td>To my understanding, … can be linked to…</td></tr>
+          <tr><td>结论</td><td>11</td><td>Therefore, it is of great necessity for us to…</td><td>Thus, it is advisable for … to …</td></tr>
+          <tr><td>总结</td><td>12</td><td>Only by doing so can…</td><td>It is … that will finally …</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="pane" id="pane-skel">
-      <div id="skRoot"></div>
     </div>
 
     <div class="pane" id="pane-bank">
@@ -1872,30 +1868,6 @@ window.PAST_SCORE = {
     }).join("");
   }
 
-  function renderSkel() {
-    var html = "";
-    Object.keys(window.SKEL).forEach(function (k, i) {
-      var sk = window.SKEL[k];
-      html += '<div class="sk' + (i === 0 ? " open" : "") + '"><div class="sk-h">' +
-        '<span class="sk-n">' + esc(sk.name) + "</span>" +
-        '<span class="sk-d">' + esc(sk.hint) + "</span></div>";
-      html += '<div class="sk-b">';
-      var lp = 0;
-      sk.lines.forEach(function (l, n) {
-        if (l.p !== lp) { html += '<div class="psec">第 ' + l.p + " 段</div>"; lp = l.p; }
-        var en = esc(l.en).replace(/\{(\w+)\}/g, '<span class="blk" style="min-width:64px"></span>');
-        html += '<div class="sk-l"><span class="sk-i">' + (n + 1) + "</span><div>" +
-          '<div class="sk-e">' + en + (l.opt ? '<span class="tag op">可选</span>' : "") + "</div>" +
-          '<div class="sk-z">' + esc(l.zh) + "</div></div></div>";
-      });
-      html += "</div></div>";
-    });
-    $("#skRoot").innerHTML = html;
-    $$(".sk-h", $("#skRoot")).forEach(function (h) {
-      h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
-    });
-  }
-
   /* ---------------- 句库 ---------------- */
   function renderBank() {
     var html = "";
@@ -2148,7 +2120,6 @@ window.PAST_SCORE = {
     $("#toTop").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     renderTpl("pic");
-    renderSkel();
     renderMenu();
     renderBank();
     renderPast();
