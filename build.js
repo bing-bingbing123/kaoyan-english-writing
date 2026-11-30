@@ -14,7 +14,6 @@ const body = read('body.html');
 const data = read('data.js');
 const tpl2 = read('tpl2.js');
 const essays = read('essays.js');
-const predict = read('predict.js');
 const app = read('app.js');
 
 const HEAD = `<!doctype html>
@@ -25,7 +24,7 @@ const HEAD = `<!doctype html>
 <meta name="format-detection" content="telephone=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#f2efe7" />
-<meta name="description" content="2027 考研英语一作文 · 6 套模板（稳妥 / 基础 / 进阶 / 图表 / 书信 / 通知）+ 近十年真题套用 + 2027 预测套用，逐句标注填什么词性与易错点" />
+<meta name="description" content="2027 考研英语一作文 · 四种题型各 12 个句位、每句位 2 个写法，空位标注语法形态；附四篇逐句拆解范文与思路菜单" />
 <title>考研英语一 · 作文模板与套用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3121b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E文%3C/text%3E%3C/svg%3E" />
 <style>
@@ -42,8 +41,6 @@ const out =
   tpl2 +
   '\n</script>\n<script>\n' +
   essays +
-  '\n</script>\n<script>\n' +
-  predict +
   '\n</script>\n<script>\n' +
   app +
   '\n</script>\n</body>\n</html>\n';

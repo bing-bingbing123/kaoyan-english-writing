@@ -4,8 +4,7 @@
   <div class="top-in">
     <nav class="nav" id="nav">
       <button class="on" data-v="tpl">模板</button>
-      <button data-v="past">范文示范</button>
-      <button data-v="pred">预测</button>
+      <button data-v="past">真题</button>
     </nav>
   </div>
 </header>
@@ -17,7 +16,7 @@
   <div class="wrap">
     <div class="head">
       <h1>作文模板</h1>
-      <p>四种题型各 12 个句位，每个句位 2 个写法。红字是骨架，<b>〔〕</b>里标的是要填的语法形态（如 <b>sb. + doing sth.</b>），照着形态填，句子就不会错。</p>
+      <p>每种题型 12 个句位，每个句位 2 个写法。红字是骨架，<b>〔〕</b>里标的是要填的语法形态（如 <b>sb. + doing sth.</b>），照着形态填，句子就不会错。</p>
     </div>
 
     <div class="tabs" id="tplTabs">
@@ -34,19 +33,11 @@
 
     <div class="sub" id="subTabs">
       <button data-pane="main" class="on">句式</button>
-      <button data-pane="sample">范文</button>
       <button data-pane="menu">思路</button>
-      <button data-pane="link">衔接词</button>
-      <button data-pane="bank">句库</button>
-      <button data-pane="drill">默写</button>
     </div>
 
     <div class="pane on" id="pane-main">
       <div id="tplRoot"></div>
-    </div>
-
-    <div class="pane" id="pane-sample">
-      <div id="sampleRoot"></div>
     </div>
 
     <div class="pane" id="pane-menu">
@@ -54,85 +45,23 @@
       <div id="menuRoot"></div>
     </div>
 
-    <div class="pane" id="pane-link">
-      <p class="pnote">同一个位置换着说。阅卷老师真正反感的不是模板，是每篇都一模一样。</p>
-      <table class="map" style="margin-top:6px">
-        <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
-        <tbody>
-          <tr><td>细节</td><td>2</td><td>In the center of the picture</td><td>Beside him sits… / In front of…</td></tr>
-          <tr><td>点题</td><td>4</td><td>Evidently, the drawer intends to remind us of…</td><td>It is … that the picture is trying to highlight</td></tr>
-          <tr><td>关联现实</td><td>5</td><td>Such a scene, apparently, can be associated with…</td><td>Actually, … around us often …</td></tr>
-          <tr><td>设问</td><td>6</td><td>Why? Two reasons stand out.</td><td>Why is it so common? Two factors deserve attention.</td></tr>
-          <tr><td>并列</td><td>7 / 8</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
-          <tr><td>举例</td><td>9</td><td>A case in point is…</td><td>Take … as an example</td></tr>
-          <tr><td>观点</td><td>10</td><td>As a young man, I cling to the idea that…</td><td>To my understanding, … can be linked to…</td></tr>
-          <tr><td>结论</td><td>11</td><td>Therefore, it is of great necessity for us to…</td><td>Thus, it is advisable for … to …</td></tr>
-          <tr><td>总结</td><td>12</td><td>Only by doing so can…</td><td>It is … that will finally …</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="pane" id="pane-bank">
-      <div id="bkRoot"></div>
-    </div>
-
-    <div class="pane" id="pane-drill">
-      <div class="drill">
-        <div class="dq" id="dq">正在抽题…</div>
-        <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
-        <div class="tabs" style="border-bottom:0;padding:14px 0 0">
-          <button class="act" id="dNew">换一篇</button>
-          <button class="act" id="dShow" style="background:#1a1a1a;color:#f6f2e9;border-color:#1a1a1a">对照原文</button>
-          <span class="sp"></span>
-          <div class="rate" id="dRate" hidden>
-            <button class="ok" data-lv="背下来了">背下来了</button>
-            <button class="mid" data-lv="模糊">模糊</button>
-            <button class="no" data-lv="忘了">忘了</button>
-          </div>
-        </div>
-        <div class="da" id="dAns"><span class="lb">参考成文</span><div id="dAnsBody"></div></div>
-        <div style="display:flex;align-items:center;margin-top:26px">
-          <span style="font-size:11px;letter-spacing:.14em;color:var(--faint)">复习清单</span>
-          <button class="btn" id="wrongClear" style="margin-left:auto">清空</button>
-        </div>
-        <div class="wl" id="wrongRoot"></div>
-      </div>
-    </div>
-
     <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ================= 近五年真题 ================= -->
+<!-- ================= 真题 ================= -->
 <section class="view" id="v-past">
   <div class="wrap">
     <div class="head">
-      <h1>范文示范 · 逐句拆解</h1>
-      <p>红字是骨架，黑字是填进去的内容。四种题型各一篇，2024、2026 用的是真题数据。</p>
+      <h1>真题 · 逐句拆解</h1>
+      <p>红字是骨架，黑字是填进去的内容。2024、2026 用的是真题数据，其余两种题型各给一篇同框架示范。</p>
     </div>
     <div class="tabs" id="pastTabs">
-      <button data-p="big" class="on">大作文 · 4 套</button>
+      <button data-p="big" class="on">大作文 · 4 篇</button>
       <button data-p="small">小作文 · 3 篇</button>
     </div>
     <div id="pastBig" style="padding-top:20px"></div>
     <div id="pastSmall" hidden style="padding-top:20px"></div>
-    <div style="height:50px"></div>
-  </div>
-</section>
-
-<!-- ================= 预测 ================= -->
-<section class="view" id="v-pred">
-  <div class="wrap">
-    <div class="head">
-      <h1>2027 预测方向</h1>
-      <p>不押原题，只押需要准备的方向。依据近三年三条线：科技与人文（2024 公园数量、2026 养老机器人）、代际关系（2025 父子）、传统文化的新表达（2023 龙舟）。</p>
-    </div>
-    <div class="tabs" id="predTabs">
-      <button data-p="big" class="on">大作文 · 6 个方向</button>
-      <button data-p="small">小作文 · 2 个方向</button>
-    </div>
-    <div id="predBig" style="padding-top:20px"></div>
-    <div id="predSmall" hidden style="padding-top:20px"></div>
     <div style="height:50px"></div>
   </div>
 </section>

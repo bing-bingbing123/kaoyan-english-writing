@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#f2efe7" />
-<meta name="description" content="2027 考研英语一作文 · 6 套模板（稳妥 / 基础 / 进阶 / 图表 / 书信 / 通知）+ 近十年真题套用 + 2027 预测套用，逐句标注填什么词性与易错点" />
+<meta name="description" content="2027 考研英语一作文 · 四种题型各 12 个句位、每句位 2 个写法，空位标注语法形态；附四篇逐句拆解范文与思路菜单" />
 <title>考研英语一 · 作文模板与套用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3121b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E文%3C/text%3E%3C/svg%3E" />
 <style>
@@ -252,8 +252,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
   <div class="top-in">
     <nav class="nav" id="nav">
       <button class="on" data-v="tpl">模板</button>
-      <button data-v="past">范文示范</button>
-      <button data-v="pred">预测</button>
+      <button data-v="past">真题</button>
     </nav>
   </div>
 </header>
@@ -265,7 +264,7 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
   <div class="wrap">
     <div class="head">
       <h1>作文模板</h1>
-      <p>四种题型各 12 个句位，每个句位 2 个写法。红字是骨架，<b>〔〕</b>里标的是要填的语法形态（如 <b>sb. + doing sth.</b>），照着形态填，句子就不会错。</p>
+      <p>每种题型 12 个句位，每个句位 2 个写法。红字是骨架，<b>〔〕</b>里标的是要填的语法形态（如 <b>sb. + doing sth.</b>），照着形态填，句子就不会错。</p>
     </div>
 
     <div class="tabs" id="tplTabs">
@@ -282,19 +281,11 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
 
     <div class="sub" id="subTabs">
       <button data-pane="main" class="on">句式</button>
-      <button data-pane="sample">范文</button>
       <button data-pane="menu">思路</button>
-      <button data-pane="link">衔接词</button>
-      <button data-pane="bank">句库</button>
-      <button data-pane="drill">默写</button>
     </div>
 
     <div class="pane on" id="pane-main">
       <div id="tplRoot"></div>
-    </div>
-
-    <div class="pane" id="pane-sample">
-      <div id="sampleRoot"></div>
     </div>
 
     <div class="pane" id="pane-menu">
@@ -302,85 +293,23 @@ table.map td:nth-child(2){color:var(--muted);white-space:nowrap;font-size:11.5px
       <div id="menuRoot"></div>
     </div>
 
-    <div class="pane" id="pane-link">
-      <p class="pnote">同一个位置换着说。阅卷老师真正反感的不是模板，是每篇都一模一样。</p>
-      <table class="map" style="margin-top:6px">
-        <thead><tr><th>功能</th><th>第几句</th><th>基础写法</th><th>进阶替换</th></tr></thead>
-        <tbody>
-          <tr><td>细节</td><td>2</td><td>In the center of the picture</td><td>Beside him sits… / In front of…</td></tr>
-          <tr><td>点题</td><td>4</td><td>Evidently, the drawer intends to remind us of…</td><td>It is … that the picture is trying to highlight</td></tr>
-          <tr><td>关联现实</td><td>5</td><td>Such a scene, apparently, can be associated with…</td><td>Actually, … around us often …</td></tr>
-          <tr><td>设问</td><td>6</td><td>Why? Two reasons stand out.</td><td>Why is it so common? Two factors deserve attention.</td></tr>
-          <tr><td>并列</td><td>7 / 8</td><td>For one thing / For another</td><td>To begin with / What is more</td></tr>
-          <tr><td>举例</td><td>9</td><td>A case in point is…</td><td>Take … as an example</td></tr>
-          <tr><td>观点</td><td>10</td><td>As a young man, I cling to the idea that…</td><td>To my understanding, … can be linked to…</td></tr>
-          <tr><td>结论</td><td>11</td><td>Therefore, it is of great necessity for us to…</td><td>Thus, it is advisable for … to …</td></tr>
-          <tr><td>总结</td><td>12</td><td>Only by doing so can…</td><td>It is … that will finally …</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="pane" id="pane-bank">
-      <div id="bkRoot"></div>
-    </div>
-
-    <div class="pane" id="pane-drill">
-      <div class="drill">
-        <div class="dq" id="dq">正在抽题…</div>
-        <textarea class="dta" id="dta" placeholder="先写骨架，再往里填内容。"></textarea>
-        <div class="tabs" style="border-bottom:0;padding:14px 0 0">
-          <button class="act" id="dNew">换一篇</button>
-          <button class="act" id="dShow" style="background:#1a1a1a;color:#f6f2e9;border-color:#1a1a1a">对照原文</button>
-          <span class="sp"></span>
-          <div class="rate" id="dRate" hidden>
-            <button class="ok" data-lv="背下来了">背下来了</button>
-            <button class="mid" data-lv="模糊">模糊</button>
-            <button class="no" data-lv="忘了">忘了</button>
-          </div>
-        </div>
-        <div class="da" id="dAns"><span class="lb">参考成文</span><div id="dAnsBody"></div></div>
-        <div style="display:flex;align-items:center;margin-top:26px">
-          <span style="font-size:11px;letter-spacing:.14em;color:var(--faint)">复习清单</span>
-          <button class="btn" id="wrongClear" style="margin-left:auto">清空</button>
-        </div>
-        <div class="wl" id="wrongRoot"></div>
-      </div>
-    </div>
-
     <div style="height:50px"></div>
   </div>
 </section>
 
-<!-- ================= 近五年真题 ================= -->
+<!-- ================= 真题 ================= -->
 <section class="view" id="v-past">
   <div class="wrap">
     <div class="head">
-      <h1>范文示范 · 逐句拆解</h1>
-      <p>红字是骨架，黑字是填进去的内容。四种题型各一篇，2024、2026 用的是真题数据。</p>
+      <h1>真题 · 逐句拆解</h1>
+      <p>红字是骨架，黑字是填进去的内容。2024、2026 用的是真题数据，其余两种题型各给一篇同框架示范。</p>
     </div>
     <div class="tabs" id="pastTabs">
-      <button data-p="big" class="on">大作文 · 4 套</button>
+      <button data-p="big" class="on">大作文 · 4 篇</button>
       <button data-p="small">小作文 · 3 篇</button>
     </div>
     <div id="pastBig" style="padding-top:20px"></div>
     <div id="pastSmall" hidden style="padding-top:20px"></div>
-    <div style="height:50px"></div>
-  </div>
-</section>
-
-<!-- ================= 预测 ================= -->
-<section class="view" id="v-pred">
-  <div class="wrap">
-    <div class="head">
-      <h1>2027 预测方向</h1>
-      <p>不押原题，只押需要准备的方向。依据近三年三条线：科技与人文（2024 公园数量、2026 养老机器人）、代际关系（2025 父子）、传统文化的新表达（2023 龙舟）。</p>
-    </div>
-    <div class="tabs" id="predTabs">
-      <button data-p="big" class="on">大作文 · 6 个方向</button>
-      <button data-p="small">小作文 · 2 个方向</button>
-    </div>
-    <div id="predBig" style="padding-top:20px"></div>
-    <div id="predSmall" hidden style="padding-top:20px"></div>
     <div style="height:50px"></div>
   </div>
 </section>
@@ -1539,113 +1468,7 @@ window.BANK = [
 </script>
 <script>
 /* ============================================================
-   预测套用 · 2027 考前 6 个大作文方向 + 2 篇小作文
-   判断依据：2024 图画+柱状图（全民健身）、2025 双图（家庭教育）、
-   2026 图表（养老机器人）。三年三条线：科技与人文、代际关系、
-   传统文化的新表达。预测按这三条线外推，不押原题。
-   ============================================================ */
-
-window.PREDICT = {
-  big: [
-    {
-      id: "ai-homework", tag: "AI 代写作业", type: "单图图画", score: "15–16",
-      why: "2026 已经考了 AI 进养老，AI 进课堂是同一枚硬币的另一面；且“学生+手机/电脑+老师”的构图最容易出图。",
-      map: [
-        ["第 1 段", "第 1、2 句", "学生交打印稿，老师皱眉；他兜里的手机没拿出来，桌上的书没翻"],
-        ["第 2 段", "第 6 句", "诚实决定知识能不能留住"],
-        ["第 2 段", "第 7 句", "AI 太快，年轻人难抵捷径"],
-        ["第 2 段", "第 8 句", "表弟论文答辩没过"],
-        ["第 3 段", "第 11、12 句", "把技术当老师，不当思考的替身"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows a student handing in a neatly printed essay while his teacher reads it with a frown. To be concrete, the boy keeps his phone in his pocket and never opens the book on his desk. Obviously, what the drawer intends to convey is the importance of honest learning.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, honesty is what ultimately decides whether the knowledge we gain will stay with us. For another, the speed of new AI tools makes it increasingly difficult for young people to resist the temptation of a shortcut. It is my cousin's failed defence of his graduation paper that best illustrates this point.\n\nIn my view, honest learning is something we can no longer afford to ignore. Therefore, it is advisable for us to use technology as a teacher rather than a substitute for thinking. Only in this way can we turn our daily efforts into real achievements."
-    },
-    {
-      id: "digital-gap", tag: "老人的数字鸿沟", type: "单图图画", score: "15–16",
-      why: "老龄化 + 科技是 2026 图表题的延长线；换成图画只需“年轻人教老人用手机”，命题成本极低。",
-      map: [
-        ["第 1 段", "第 1、2 句", "孙女握着奶奶的手指划屏幕；老人双手捧机、反复念步骤"],
-        ["第 4 段点题", "第 4 句", "帮老人跨过数字鸿沟"],
-        ["第 2 段", "第 6 句", "耐心决定老人敢不敢再试一次"],
-        ["第 2 段", "第 7 句", "办事全靠扫码，没手机寸步难行"],
-        ["第 2 段", "第 8 句", "奶奶第一次成功网购"],
-        ["第 3 段", "第 11、12 句", "每周十分钟教一个动作"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows a young woman sitting beside her grandmother, guiding her finger across a phone screen. To be concrete, the old lady holds the phone with both hands and repeats each step aloud, while her glasses slide down her nose. Obviously, what the drawer intends to convey is the importance of helping the elderly across the digital gap.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, patience is what ultimately decides whether an old person dares to try again after one mistake. For another, the rush of digital services makes it increasingly difficult for people without a smartphone to see a doctor or take a bus. It is my own grandmother's first online order that best illustrates this point.\n\nIn my view, helping the elderly across the digital gap is something we can no longer afford to ignore. Therefore, it is advisable for us to spend ten minutes a week teaching one small step. Only in this way can we let technology belong to everyone."
-    },
-    {
-      id: "heritage-live", tag: "非遗直播", type: "单图图画", score: "15",
-      why: "2023 龙舟、2021 戏曲都在文化线上，但都考“传承”；把“传承”换成“用新方式传承”，是命题人最省力的升级。",
-      map: [
-        ["第 1 段", "第 1、2 句", "年轻人在手机三脚架前演皮影；屏幕上评论区不断冒出来"],
-        ["第 2 段", "第 6 句", "活的传统才活得过数字时代"],
-        ["第 2 段", "第 7 句", "短视频让年轻人遇见剧院里看不到的艺术（积极类，改 easy）"],
-        ["第 2 段", "第 8 句", "校园汉服热"],
-        ["第 3 段", "第 11、12 句", "学一门手艺，放到自己常用的平台上"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows a young woman performing shadow puppetry in front of a phone fixed on a tripod. To be concrete, comments and hearts keep rising on the screen beside her, and two children in the front row copy her hand movements. Obviously, what the drawer intends to convey is the importance of passing on traditional culture in new ways.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, a living tradition is what ultimately decides whether a culture can survive the digital age. For another, the short-video boom makes it increasingly easy for young people to meet art they would never see in a theatre. It is the hanfu boom among college students that best illustrates this point.\n\nIn my view, passing on traditional culture in new ways is something we can no longer afford to ignore. Therefore, it is advisable for us to learn one traditional craft and show it on the platforms we already use. Only in this way can we keep our culture alive in a fast-changing world."
-    },
-    {
-      id: "pressure", tag: "压力与心理健康", type: "单图图画", score: "14–15",
-      why: "社会话题里唯一还没考过、又被反复讨论的一块；“超重书包爬楼梯”的图一画就有，且不做题也能写。",
-      map: [
-        ["第 1 段", "第 1、2 句", "学生背着比背还大的书包爬长台阶；半路停下、放下包、抬头看"],
-        ["第 2 段", "第 6 句", "平静的心决定压力能不能变成动力"],
-        ["第 2 段", "第 7 句", "社交媒体上的比较让人总觉得不够"],
-        ["第 2 段", "第 8 句", "同学终于开口求助"],
-        ["第 3 段", "第 11、12 句", "每晚放下包，找信得过的人说话"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows a student climbing a long flight of stairs with a schoolbag far bigger than his back. To be concrete, he stops halfway, sets the bag down and looks up at the steps still ahead of him. Obviously, what the drawer intends to convey is the importance of a healthy mind under pressure.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, a calm mind is what ultimately decides whether we can turn pressure into progress. For another, endless comparison on social media makes it increasingly difficult for young people to feel satisfied with what they already have. It is the story of a classmate who finally asked for help that best illustrates this point.\n\nIn my view, a healthy mind under pressure is something we can no longer afford to ignore. Therefore, it is advisable for us to put the bag down every evening and talk to someone we trust. Only in this way can we walk further without breaking down."
-    },
-    {
-      id: "green", tag: "绿色生活", type: "单图图画", score: "14–15",
-      why: "环保是 2011 之后的长空档，碳中和背景一直在；构图简单（骑行/布袋/分类），且与 2024 健康线自然衔接。",
-      map: [
-        ["第 1 段", "第 1、2 句", "年轻夫妻骑车去菜场，车筐里各放布袋；车钥匙留在家里"],
-        ["第 2 段", "第 6 句", "日常小选择决定一座城市的碳排"],
-        ["第 2 段", "第 7 句", "绿色产品变便宜，普通家庭换得起（积极类）"],
-        ["第 2 段", "第 8 句", "我这条街的共享单车习惯"],
-        ["第 3 段", "第 11、12 句", "每周用一次骑车替换开车"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows a young couple riding bicycles to a food market, each with a cloth bag in the basket. To be concrete, the car key is left on the table at home, and both of them are laughing at something the other said. Obviously, what the drawer intends to convey is the importance of a green way of life.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, small daily choices are what ultimately decide whether a city can cut its carbon emissions. For another, the falling price of green products makes it increasingly easy for ordinary families to change. It is the shared-bike habit of my own street that best illustrates this point.\n\nIn my view, a green way of life is something we can no longer afford to ignore. Therefore, it is advisable for us to replace one car trip a week with a bike ride. Only in this way can we leave a cleaner city to the next generation."
-    },
-    {
-      id: "deep-reading", tag: "深度阅读", type: "单图图画", score: "15",
-      why: "2017 考过“有书与读书”，2022 考过“广泛学习”；如今换成“读书 vs 刷短视频”，是同一考点的时代版本。",
-      map: [
-        ["第 1 段", "第 1、2 句", "两人并排，一个翻厚书、页边做笔记，一个刷短视频"],
-        ["第 2 段", "第 6 句", "深度阅读决定能不能在脑子里撑住一个长论证"],
-        ["第 2 段", "第 7 句", "十五秒一条的供应让人连一页都坐不住"],
-        ["第 2 段", "第 8 句", "我自己读《战争与和平》半途而废"],
-        ["第 3 段", "第 11、12 句", "每天二十页，手机放另一个房间"]
-      ],
-      essay: "Drawn in a simple but revealing way, the picture shows two students sitting side by side, one turning the pages of a thick book while the other scrolls through short videos. To be concrete, the reader writes notes in the margin, and the other has watched twenty clips without remembering a single one. Obviously, what the drawer intends to convey is the importance of deep reading in a fragmented age.\n\nThis is by no means a rare scene in our daily life, and it deserves a second thought. For one thing, deep reading is what ultimately decides whether we can hold a long argument in our own head. For another, the endless supply of fifteen-second clips makes it increasingly difficult for people to stay with one page for ten minutes. It is my own failed attempt at War and Peace that best illustrates this point.\n\nIn my view, deep reading in a fragmented age is something we can no longer afford to ignore. Therefore, it is advisable for us to read twenty pages a day with the phone in another room. Only in this way can we build a richer inner world for ourselves."
-    }
-  ],
-
-  small: [
-    {
-      id: "invite", tag: "邀请参加非遗体验", type: "回复邮件",
-      why: "英一小作文连续三年是“回应 Paul 的来信”，其中两年带“回应对方意愿/疑问”。邀请 + 答疑最容易合并成一道题。",
-      essay: "Dear Paul,\n\nI am glad to receive your email, and I would like to invite you to a hands-on event on traditional Chinese crafts.\n\nTo begin with, it will be held in the art building next Saturday morning, and four local craftsmen will teach paper cutting and clay figurines. In addition, you will make one piece yourself and take it home, so no experience is needed at all. Besides, since you asked about the language, everything will be explained in simple English and I will sit beside you.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
-    },
-    {
-      id: "advice", tag: "给建议 · 英语演讲比赛", type: "回复邮件",
-      why: "2024 考的是“给口头报告的建议”，同一功能换个场景即可复用，是最稳的备胎。",
-      essay: "Dear Paul,\n\nI am glad to receive your email, and I would like to share a few suggestions on your English speech contest.\n\nTo begin with, choose a topic you have actually lived through, because a true story sounds far more natural than a perfect one. In addition, write the speech in short sentences and practise the pauses, which matter far more than big words. Besides, record yourself once and listen to it, and you will hear exactly where to slow down.\n\nI hope the above information is helpful to you.\n\nLooking forward to your reply.\n\nYours sincerely,\nLi Ming"
-    }
-  ]
-};
-
-/* 真题成文的自评（按基础版骨架写的，稳妥版通常还能 +1） */
-window.PAST_SCORE = {
-  2026: "15", 2025: "15", 2024: "15", 2023: "15", 2022: "15",
-  2021: "14", 2020: "14", 2019: "15", 2018: "14", 2017: "15"
-};
-
-</script>
-<script>
-/* ============================================================
-   交互 v2
+   交互 v5 · 两个页面：模板 / 真题
    ============================================================ */
 (function () {
   "use strict";
@@ -1657,37 +1480,29 @@ window.PAST_SCORE = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   };
-  var LSK = "yw_essay_v2";
-  var state = { tpl: "big3", seg: null };
+  var state = { tpl: "pic" };
 
-  /* ---------------- 分句渲染：骨架红 + 内容黑 ---------------- */
+  /* ---------- 分句渲染：骨架红 + 内容黑 ---------- */
   function segHTML(seg) {
     var frames = window.FRAME[seg.type];
-    var fi = 0, paras = [], cur = [], skipP = 1;
-    if (seg.type === "letter") skipP = 0;
-
+    var fi = 0, paras = {};
     frames.forEach(function (f) {
       var parts = f.t.split("{}");
       var need = parts.length - 1;
-      var vals = [];
-      var miss = false;
+      var vals = [], miss = false;
       for (var i = 0; i < need; i++) {
         var v = seg.fills[fi++];
         if (v == null) { miss = true; break; }
         vals.push(v);
       }
       if (miss) { fi += (need - vals.length - 1); return; }
-      if (f.opt && vals.length === 0) return;
-
       var html = "";
       for (var j = 0; j < parts.length; j++) {
         html += '<span class="fr">' + esc(parts[j]) + "</span>";
         if (j < vals.length) html += '<span class="ct">' + esc(vals[j]) + "</span>";
       }
-      if (f.cls === "greet") html += "";
       (paras[f.p] = paras[f.p] || []).push(html);
     });
-
     var out = [];
     for (var p = 0; p <= 4; p++) {
       if (!paras[p] || !paras[p].length) continue;
@@ -1699,7 +1514,7 @@ window.PAST_SCORE = {
   }
 
   function segPlain(seg) {
-    var frames = window.FRAME[seg.type], fi = 0, out = [], cur = [];
+    var frames = window.FRAME[seg.type], fi = 0, cur = [];
     frames.forEach(function (f) {
       var parts = f.t.split("{}"), need = parts.length - 1, vals = [], miss = false;
       for (var i = 0; i < need; i++) {
@@ -1707,7 +1522,7 @@ window.PAST_SCORE = {
         if (v == null) { miss = true; break; }
         vals.push(v);
       }
-      if (miss) return;
+      if (miss) { fi += (need - vals.length - 1); return; }
       var s = parts[0];
       for (var j = 0; j < vals.length; j++) s += vals[j] + parts[j + 1];
       cur.push(s);
@@ -1719,35 +1534,23 @@ window.PAST_SCORE = {
     return s.replace(/\n+/g, " ").trim().split(/\s+/).filter(Boolean).length;
   }
 
-  /* ---------------- 模板页 ---------------- */
-  /* ---------------- 模板页入口 ---------------- */
-  function renderTpl(key) {
-    if (window.TP && window.TP[key]) return renderTP(key);
-    return renderBLANK(key);
-  }
-
-  /* 新框架：12 个句位，每个 2 个写法 */
+  /* ---------------- 模板：新框架（12 句位 × 2 写法） ---------------- */
   function renderTP(key) {
-    var t = window.TP[key];
-    var frames = window.FRAME[key];
+    var t = window.TP[key], frames = window.FRAME[key];
     var fixed = 0, blanks = 0;
     frames.forEach(function (f) {
       blanks += (f.t.match(/\{\}/g) || []).length;
       fixed += f.t.replace(/\{\}/g, " ").trim().split(/\s+/).filter(Boolean).length;
     });
-    var lo = fixed + blanks * 6, hi = fixed + blanks * 8;
 
     var html = '<div class="tpl"><h2 class="tpl-t">' + esc(t.name) + "</h2>" +
-      '<p class="tpl-s">12 个句位 · 每个 2 个写法 · 固定 ' + fixed + " 词 + " + blanks + " 个空</p>" +
-      '<div class="budget">范文按每句位 <b>①</b> 套写。每空 6–8 词 → 全文约 <b>' + lo + "–" + hi +
-      "</b> 词（要求 160–200）。填空处标的是<b>语法形态</b>，照那个形态填，句子就不会错。</div>";
+      '<p class="tpl-s">12 个句位 · 每句位 2 个写法 · 固定 ' + fixed + " 词 + " + blanks + " 个空</p>" +
+      '<div class="budget">每空 6–8 词 → 全文约 <b>' + (fixed + blanks * 6) + "–" + (fixed + blanks * 8) +
+      "</b> 词（要求 160–200）。① 和 ② 任选一套，混用也可以，只要每段内部统一。</div>";
 
     var lastP = null;
     t.positions.forEach(function (pos, idx) {
-      if (pos.p !== lastP) {
-        html += '<div class="psec">第 ' + pos.p + " 段</div>";
-        lastP = pos.p;
-      }
+      if (pos.p !== lastP) { html += '<div class="psec">第 ' + pos.p + " 段</div>"; lastP = pos.p; }
       html += '<div class="tl"><span class="tl-no">' + String(idx + 1).padStart(2, "0") + "</span><div>" +
         '<div class="tl-func">' + esc(pos.func) + (pos.opt ? '<span class="tag op">可选</span>' : "") + "</div>";
       pos.opts.forEach(function (o, oi) {
@@ -1768,30 +1571,23 @@ window.PAST_SCORE = {
     html += "</div>";
     $("#tplRoot").innerHTML = html;
     state.tpl = key;
-    renderSample(key);
   }
 
-  /* 旧版填空题（书信 / 通知仍在用） */
+  /* ---------------- 模板：书信 / 通知（旧填空式，仍在使用） ---------------- */
   function renderBLANK(key) {
     var b = window.BLANK[key];
-    var html = '<div class="tpl"><h2 class="tpl-t">' + esc(b.title) + "</h2>" +
-      '<p class="tpl-s">' + esc(b.sub) + "</p>";
-    if (b.note) html += '<div class="tpl-note">' + esc(b.note) + "</div>";
-
     var fixed = 0, blanks = 0;
     b.lines.forEach(function (l) {
-      if (l.must === false) return;
       blanks += (l.en.match(/______/g) || []).length;
       fixed += l.en.replace(/______/g, " ").trim().split(/\s+/).filter(Boolean).length;
     });
-    var isBig = /^big|^chart/.test(key);
-    var lo = isBig ? 160 : 90, hi = isBig ? 200 : 120;
-    var minW = Math.max(1, Math.ceil((lo - fixed) / Math.max(blanks, 1)));
-    var maxW = Math.max(minW, Math.floor((hi - fixed) / Math.max(blanks, 1)));
+    var minW = Math.max(1, Math.ceil((90 - fixed) / Math.max(blanks, 1)));
+
+    var html = '<div class="tpl"><h2 class="tpl-t">' + esc(b.title) + "</h2>" +
+      '<p class="tpl-s">' + esc(b.sub) + "</p>";
+    if (b.note) html += '<div class="tpl-note">' + esc(b.note) + "</div>";
     html += '<div class="budget">固定 <b>' + fixed + "</b> 词 + <b>" + blanks +
-      "</b> 个空 → 每空 <b>" + minW + "–" + maxW + "</b> 词，全文 <b>" +
-      (fixed + blanks * minW) + "–" + (fixed + blanks * maxW) + "</b> 词" +
-      (isBig ? "（要求 160–200）" : "（要求约 100）") + "</div>";
+      "</b> 个空 → 每空至少 <b>" + minW + "</b> 词，全文约 <b>" + (fixed + blanks * minW) + "</b> 词起（要求约 100）。</div>";
 
     var lastP = null, names = b.secNames || {};
     b.lines.forEach(function (l) {
@@ -1799,62 +1595,24 @@ window.PAST_SCORE = {
         if (l.p >= 1) html += '<div class="psec">' + esc(names[l.p] || ("第 " + l.p + " 段")) + "</div>";
         lastP = l.p;
       }
-      var en = esc(l.en)
-        .replace(/______/g, '<span class="blk"></span>')
-        .replace(/\n/g, "<br>");
+      var en = esc(l.en).replace(/______/g, '<span class="blk"></span>').replace(/\n/g, "<br>");
       html += '<div class="tl"><span class="tl-no">' + String(l.no).padStart(2, "0") + "</span><div>" +
-        '<div class="tl-en">' + en +
-        (l.s ? '<span class="tag st">' + esc(l.s) + "</span>" : "") +
-        (l.must === false ? '<span class="tag op">可选</span>' : "") + "</div>" +
+        '<div class="tl-en">' + en + (l.must === false ? '<span class="tag op">可选</span>' : "") + "</div>" +
         '<div class="tl-cn">' + esc(l.zh).replace(/\n/g, "<br>") + "</div>" +
         (l.fill ? '<div class="tl-tip">填：' + esc(l.fill) + "</div>" : "") +
         (l.warn ? '<div class="tl-warn">⚠ ' + esc(l.warn) + "</div>" : "") +
         "</div></div>";
     });
-
     html += "</div>";
     $("#tplRoot").innerHTML = html;
     state.tpl = key;
-    renderSample(key);
   }
 
-  function renderSample(key) {
-    var legend = '<div class="legend"><span><i class="r"></i>红色＝骨架（背死）</span>' +
-      '<span><i class="k"></i>黑底＝考场上填的</span></div>';
-    if (window.TP && window.TP[key]) {
-      var sg = window.SEG.filter(function (s) { return s.id === key; })[0];
-      var h = legend;
-      if (sg) {
-        h += '<div class="card open"><div class="ch" style="cursor:default">' +
-          '<span class="ch-t">' + esc(sg.theme) + "</span>" +
-          '<span class="badge">' + countWords(segPlain(sg)) + " 词</span>" +
-          '<span class="badge sc">自评 ' + esc(sg.score) + "</span></div>" +
-          '<div class="cb" style="display:block">' +
-          (sg.brief ? '<p class="cbrief">' + esc(sg.brief) + "</p>" : "") +
-          '<div class="essay">' + segHTML(sg) + "</div></div></div>";
-      }
-      $("#sampleRoot").innerHTML = h;
-      return;
-    }
-    var b = window.BLANK[key];
-    var own = b.samples && b.samples.length;
-    var list = own ? b.samples : window.SEG.slice(0, 2);
-    var html = legend;
-    if (!own) html += '<p class="pnote">这套没有单独范文，先看稳妥版的两篇范例。</p>';
-    list.forEach(function (sp) {
-      var seg = window.SEG.filter(function (x) { return x.id === sp.seg || x.theme === sp.tag; })[0];
-      if (!seg && own) seg = null;
-      var body = seg ? segHTML(seg)
-        : sp.en.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-      html += '<div class="card open"><div class="ch" style="cursor:default">' +
-        '<span class="ch-t">' + esc(sp.tag || (seg && seg.theme)) + "</span>" +
-        '<span class="badge">' + (seg ? countWords(segPlain(seg)) : countWords(sp.en || "")) + " 词</span></div>" +
-        '<div class="cb" style="display:block"><div class="essay">' + body + "</div></div></div>";
-    });
-    $("#sampleRoot").innerHTML = html;
+  function renderTpl(key) {
+    if (window.TP && window.TP[key]) return renderTP(key);
+    return renderBLANK(key);
   }
 
-  /* ---------------- 骨架 ---------------- */
   /* ---------------- 思路菜单 ---------------- */
   function renderMenu() {
     var root = $("#menuRoot");
@@ -1868,21 +1626,7 @@ window.PAST_SCORE = {
     }).join("");
   }
 
-  /* ---------------- 句库 ---------------- */
-  function renderBank() {
-    var html = "";
-    window.BANK.forEach(function (g) {
-      html += '<div class="psec">' + esc(g.title) + "　<span style=\"color:var(--faint);letter-spacing:0\">" + esc(g.sub) + "</span></div>";
-      g.items.forEach(function (it) {
-        html += '<div class="bk-l"><span class="bk-k">' + esc(it[0]) + "</span>" +
-          '<div class="bk-e">' + esc(it[1]) + "</div>" +
-          '<div class="bk-z">' + esc(it[2]) + "</div></div>";
-      });
-    });
-    $("#bkRoot").innerHTML = html;
-  }
-
-  /* ---------------- 近五年真题 ---------------- */
+  /* ---------------- 真题 ---------------- */
   function segCard(seg, open) {
     var map = (seg.map || []).map(function (r) {
       return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
@@ -1898,7 +1642,7 @@ window.PAST_SCORE = {
       (map ? '<table class="map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" : "") +
       '<div class="legend"><span><i class="r"></i>骨架</span><span><i class="k"></i>填入内容</span></div>' +
       '<div class="essay">' + segHTML(seg) + "</div>" +
-      '<div class="foot"><button class="btn copy-seg" data-id="' + seg.id + '">复制这篇</button></div>' +
+      '<div class="foot"><button class="btn copy-seg" data-id="' + esc(seg.id) + '">复制这篇</button></div>' +
       "</div></div>";
   }
 
@@ -1911,7 +1655,7 @@ window.PAST_SCORE = {
       '<div class="cb">' + (l.brief ? '<p class="cbrief">' + esc(l.brief) + "</p>" : "") +
       '<div class="legend"><span><i class="r"></i>格式与骨架</span><span><i class="k"></i>三个要点</span></div>' +
       '<div class="essay">' + segHTML(l) + "</div>" +
-      '<div class="foot"><button class="btn copy-seg" data-id="' + l.id + '">复制这封</button></div>' +
+      '<div class="foot"><button class="btn copy-seg" data-id="' + esc(l.id) + '">复制这封</button></div>' +
       "</div></div>";
   }
 
@@ -1920,112 +1664,17 @@ window.PAST_SCORE = {
     var big = window.SEG.slice().sort(function (a, b) { return (order[a.type] || 9) - (order[b.type] || 9); });
     $("#pastBig").innerHTML = big.map(function (s, i) { return segCard(s, i === 0); }).join("");
     $("#pastSmall").innerHTML = window.SEGL.map(function (l) { return letterCard(l); }).join("");
-    bindCards();
-  }
 
-  /* ---------------- 预测 ---------------- */
-  function essayHTML(t) {
-    return t.split(/\n\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-  }
-
-  function renderPred() {
-    $("#predBig").innerHTML = window.PREDICT.big.map(function (e, i) {
-      var map = (e.map || []).map(function (r) {
-        return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
-      }).join("");
-      return '<div class="card' + (i === 0 ? " open" : "") + '"><div class="ch">' +
-        '<span class="ch-t" style="font-size:15px;font-weight:700;color:var(--ink)">' + esc(e.tag) + "</span>" +
-        '<span class="badge">' + esc(e.type) + "</span>" +
-        '<span class="badge sc">自评 ' + esc(e.score) + "</span>" +
-        '<span class="badge">' + countWords(e.essay) + " 词</span>" +
-        '<span class="car">›</span></div><div class="cb">' +
-        '<p class="cbrief">' + esc(e.why) + "</p>" +
-        '<table class="map"><thead><tr><th>位置</th><th>用哪句</th><th>填什么</th></tr></thead><tbody>' + map + "</tbody></table>" +
-        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="foot"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这篇</button>' +
-        '<span style="font-size:11.5px;color:var(--faint)">逐句红黑拆解见「近五年真题」页</span></div>' +
-        "</div></div>";
-    }).join("");
-
-    $("#predSmall").innerHTML = window.PREDICT.small.map(function (e) {
-      return '<div class="card"><div class="ch">' +
-        '<span class="ch-t" style="font-size:15px;font-weight:700;color:var(--ink)">' + esc(e.tag) + "</span>" +
-        '<span class="badge">' + esc(e.type) + "</span>" +
-        '<span class="badge">' + countWords(e.essay) + " 词</span>" +
-        '<span class="car">›</span></div><div class="cb">' +
-        '<p class="cbrief">' + esc(e.why) + "</p>" +
-        '<div class="essay">' + essayHTML(e.essay) + "</div>" +
-        '<div class="foot"><button class="btn copy-pred" data-id="' + esc(e.id) + '">复制这封</button></div>' +
-        "</div></div>";
-    }).join("");
-
-    $$(".copy-pred").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var id = b.dataset.id, txt = "";
-        window.PREDICT.big.concat(window.PREDICT.small).forEach(function (x) { if (x.id === id) txt = x.essay; });
-        if (txt) copy(txt, b);
-      });
-    });
-    bindCards();
-  }
-
-  function bindCards() {
     $$(".ch").forEach(function (h) {
-      if (h.dataset.bound) return;
-      h.dataset.bound = "1";
       h.addEventListener("click", function () { h.parentNode.classList.toggle("open"); });
     });
     $$(".copy-seg").forEach(function (b) {
-      if (b.dataset.bound) return;
-      b.dataset.bound = "1";
       b.addEventListener("click", function () {
         var id = b.dataset.id, txt = "";
         window.SEG.concat(window.SEGL).forEach(function (x) { if (x.id === id) txt = segPlain(x); });
         if (txt) copy(txt, b);
       });
     });
-  }
-
-  /* ---------------- 默写 ---------------- */
-  var drill = { seg: null };
-  function newDrill() {
-    var pool = window.SEG.slice();
-    drill.seg = pool[Math.floor(Math.random() * pool.length)];
-    $("#dq").innerHTML = "以 <b>" + esc(drill.seg.theme) + "</b> 为题，用「" + esc(drill.seg.type === "chart" ? "图表" : drill.seg.type === "two" ? "双图" : drill.seg.type === "picChart" ? "图文" : "单图") + "」框架写一篇 160–200 词。" +
-      '<br><span style="color:var(--faint)">先默 12 个句位，再按〔〕里标的语法形态填。</span>';
-    $("#dta").value = "";
-    $("#dAns").classList.remove("on");
-    $("#dAnsBody").innerHTML = "";
-    $("#dRate").hidden = true;
-  }
-
-  function showDrill() {
-    $("#dAnsBody").innerHTML =
-      '<div class="legend"><span><i class="r"></i>骨架</span><span><i class="k"></i>填入内容</span></div>' +
-      '<div class="essay">' + segHTML(drill.seg) + "</div>" +
-      '<div style="font-size:11px;color:var(--faint);margin-top:12px">参考长度 ' + countWords(segPlain(drill.seg)) + " 词</div>";
-    $("#dAns").classList.add("on");
-    $("#dRate").hidden = false;
-  }
-
-  /* ---------------- 本地记录 ---------------- */
-  function loadStore() {
-    try { return JSON.parse(localStorage.getItem(LSK)) || { wrong: [] }; }
-    catch (e) { return { wrong: [] }; }
-  }
-  function saveStore(s) { try { localStorage.setItem(LSK, JSON.stringify(s)); } catch (e) { } }
-  function renderWrong() {
-    var s = loadStore();
-    if (!s.wrong.length) {
-      $("#wrongRoot").innerHTML = '<div class="empty">还没有记录。默写后点「模糊」「忘了」，会攒在这里。</div>';
-      return;
-    }
-    $("#wrongRoot").innerHTML = s.wrong.map(function (w) {
-      return '<div class="wi"><span style="font-weight:700">' + esc(w.year) + "</span>" +
-        "<span>" + esc(w.theme) + "</span>" +
-        '<span style="color:var(--faint);margin-left:8px">' + esc(w.date) + "</span>" +
-        '<span class="lv ' + (w.lv === "忘了" ? "no" : "") + '">' + esc(w.lv) + "</span></div>";
-    }).join("");
   }
 
   /* ---------------- 复制 ---------------- */
@@ -2066,22 +1715,17 @@ window.PAST_SCORE = {
     $$("#subTabs button").forEach(function (b) {
       b.addEventListener("click", function () {
         $$("#subTabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        $$(".pane").forEach(function (p) {
-          p.classList.toggle("on", p.id === "pane-" + b.dataset.pane);
-        });
+        $$(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "pane-" + b.dataset.pane); });
         window.scrollTo(0, 0);
       });
     });
 
-    ["pastTabs", "predTabs"].forEach(function (id) {
-      $$("#" + id + " button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          $$("#" + id + " button").forEach(function (x) { x.classList.toggle("on", x === b); });
-          var k = b.dataset.p;
-          var pre = id === "pastTabs" ? "#past" : "#pred";
-          $(pre + "Big").hidden = k !== "big";
-          $(pre + "Small").hidden = k !== "small";
-        });
+    $$("#pastTabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#pastTabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        var k = b.dataset.p;
+        $("#pastBig").hidden = k !== "big";
+        $("#pastSmall").hidden = k !== "small";
       });
     });
 
@@ -2096,24 +1740,6 @@ window.PAST_SCORE = {
       copy(txt, this);
     });
 
-    $("#dNew").addEventListener("click", newDrill);
-    $("#dShow").addEventListener("click", showDrill);
-    $$("#dRate button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var s = loadStore();
-        s.wrong.unshift({
-          year: drill.seg.year, theme: drill.seg.theme, lv: b.dataset.lv,
-          date: new Date().toLocaleDateString("zh-CN")
-        });
-        s.wrong = s.wrong.slice(0, 60);
-        saveStore(s); renderWrong(); newDrill();
-      });
-    });
-    $("#wrongClear").addEventListener("click", function () {
-      if (!confirm("清空复习清单？")) return;
-      saveStore({ wrong: [] }); renderWrong();
-    });
-
     window.addEventListener("scroll", function () {
       $("#toTop").classList.toggle("on", (window.scrollY || 0) > 600);
     }, { passive: true });
@@ -2121,11 +1747,7 @@ window.PAST_SCORE = {
 
     renderTpl("pic");
     renderMenu();
-    renderBank();
     renderPast();
-    renderPred();
-    newDrill();
-    renderWrong();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
